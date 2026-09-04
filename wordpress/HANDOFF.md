@@ -29,14 +29,14 @@ WordPress is a **projection** of this kit. The kit is the system. A brand pack
 - Page / single / front templates: `main` is default flow. Constrained layout
   lives on `post-content` (and a title wrapper). `alignfull` washes can reach
   the viewport. Do not wrap `post-content` in a second constrained Group.
-- The kit **Sections** page is the catalog (`sections.html`). WordPress
+- The kit **Pages** catalog is `sections.html` (Pieces is `components.html`). WordPress
   projects the same jobs as patterns. The probe stacks them on `/cds-catalog/`.
   Proof is five centered stats on `wide` inside a full-bleed wash. Hero is a
   split: pill, title, lede, one primary, proof cluster, media. Card grid
   uses three paired fills (surface, tint, dark); Playwright checks AA and that
   tint/dark outline hover is not the tile colour. Layout probe
   `/cds-layout/` stacks those jobs like a marketing home (hero, proof, product
-  grid, alert, split, why, quote, path chooser, dark band). Not a ninth section.
+  grid, alert, split, why, quote, path chooser, dark band). Not a ninth page job.
 - Header / footer compose native Site Identity: `core/site-logo`,
   `core/site-title`, `core/site-tagline`, plus `core/navigation` (page list).
   No hardcoded brand strings in the parts. Compiler writes `brand-defaults.json`
@@ -113,7 +113,7 @@ cannot rebrand without editing the parts.
 ## Next (generic kit only)
 
 Showcase walk is live on the kit HTML and the probe (Start → Color → Type →
-Layout → Sections → The site). Header nav is that walk, not a page-list dump.
+Layout → Pieces → Pages → The site). Header nav is that walk, not a page-list dump.
 
 1. **Match kit specimens.** Side-by-side: `sections.html` vs `/cds-catalog/`,
    and `components.html` vs Core blocks. Same radius, button padding, ink.

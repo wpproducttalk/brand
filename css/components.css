@@ -241,7 +241,7 @@
   background: var(--cds-surface);
   border: 1px solid var(--cds-rule);
   border-radius: var(--cds-radius);
-  padding: var(--cds-space-5);
+  padding: var(--cds-inset);
   box-shadow: var(--cds-shadow);
 }
 
@@ -320,6 +320,15 @@
   background: var(--cds-surface);
   color: var(--cds-primary-deep);
   border-color: var(--cds-surface);
+}
+
+/* Thin brand rule from the live site header. 5px, not a wash. */
+.cds-brand-stripe {
+  display: block;
+  block-size: var(--cds-brand-stripe-width);
+  background: var(--cds-brand-stripe);
+  flex: none;
+  pointer-events: none;
 }
 
 /* —— Forms ————————————————————————————————————————————————————————— */

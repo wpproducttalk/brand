@@ -63,7 +63,7 @@ $cds_media_split  = esc_url( get_theme_file_uri( 'assets/media/split.jpg' ) );
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p>Display serif for titles. Body sans for reading. No third family.</p>
+			<p>One sans family for titles and reading. No third family.</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->

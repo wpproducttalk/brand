@@ -3,6 +3,8 @@
 The brand kit for [WP Product Talk](https://wpproducttalk.com): tokens, type,
 components, a browsable reference site, and a WordPress theme projection.
 
+The reference walk is Start, Color, Type, Layout, Pieces, Pages, then **The site**. Assets and Design.md sit under that walk.
+
 **Live reference:** [brand.wpproducttalk.com](https://brand.wpproducttalk.com/)
 
 Forked from the [Roots & Fruit Design System Template](https://github.com/Roots-and-Fruit/design-system-template). This repo is the WP Product Talk identity, not a template for a different brand.

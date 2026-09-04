@@ -178,7 +178,7 @@ Component entries in DESIGN.md are **not** WordPress blocks. Project them as:
 | `button.padding-inline` | spacing | parse `padding` |
 | `input.radius` | border-radius | `rounded.sm` |
 | `surface.radius` | border-radius | `rounded.md` |
-| `surface.padding` | spacing | `1.5rem` / `space-5` |
+| `surface.padding` | spacing | `2.25rem` / `space-6` (`--cds-inset`) |
 | `section.gap` | spacing | `space-5` or `space-6` |
 
 ---

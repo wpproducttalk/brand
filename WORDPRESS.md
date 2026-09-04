@@ -41,7 +41,7 @@ WP slug = semantic name. `info` stays off the marketing palette (Layer B).
 | `ink-soft` | semantic | No — Layer B |
 | `primary` / `primary-deep` / `primary-soft` | semantic | Yes |
 | `accent` / `accent-soft` | semantic | Yes — one CTA fill, never a theme |
-| `surface-dark` | semantic | Yes — dark callout |
+| `surface-dark` | semantic | Yes — dark callout, header chrome |
 | `success` / `warning` / `danger` (+ soft) | semantic | Yes — status |
 | `on-primary` / `on-accent` / `on-dark` / `on-dark-muted` | component | No — pairing |
 | `rule` | semantic | No — default border |
@@ -89,6 +89,7 @@ or five centered tracks. Do not auto-fit four or five tiles into a leftover.
 **Visual locks (`npm run test:wp`):** these are layout facts, not a screenshot
 suite. Fail the build if they drift. A landing wash is wider than the hero and
 reaches the viewport. Hero is two tracks (copy plus media) with a pill eyebrow.
+The copy column is `.cds-copy` (proximity, not an even stack gap).
 Hero and proof stats share `wideSize`. Proof has five tracks and five children.
 Proof numbers are centered in their track. Card-grid
 tiles use three different fills; heading, body, and outline label meet WCAG AA
@@ -116,8 +117,8 @@ Family *files* are a brand pack. Do not commit licensed WOFF2s.
 
 ## Recipes
 
-Authors start from sections. Pages compose them. Markup: `wordpress/cds/patterns/`.
-Specimens in the kit: `sections.html`.
+Authors start from the eight page jobs (kit Pages). WordPress Pages compose them.
+Markup: `wordpress/cds/patterns/`. Specimens in the kit: `sections.html`.
 
 ### Sections
 
@@ -160,7 +161,8 @@ templates. No page-builder blocks. No custom HTML unless a recipe names it.
 size from the scale; spacing from `space-1`–`space-8`; Group style (surface /
 tint / panel / dark); paragraph style Pill.
 
-**May not:** custom hex; WP default palette or gradients; custom font size;
+**May not:** custom hex; WP default palette or gradients (use
+`--cds-brand-stripe` for the 5px header rule); custom font size;
 fluid type; `info` on marketing; accent as a background theme; pairing colours
 as free fills; more than one primary button or one accent CTA per view.
 

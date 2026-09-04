@@ -160,13 +160,26 @@ function yamlQuote(value) {
   return JSON.stringify(s);
 }
 
+function cssStackForYaml(stack, fallback) {
+  return yamlQuote(String(stack || fallback).replaceAll('"', ""));
+}
+
 function applyDesignMd(brand) {
   const c = brand.colors;
   const f = brand.fonts;
   const r = brand.rounded;
-  const displayStack = `${f.displayName}, Georgia, Times New Roman, serif`;
-  const bodyStack = `${f.bodyName}, system-ui, sans-serif`;
-  const monoStack = `${f.monoName}, ui-monospace, Consolas, monospace`;
+  const displayStack = cssStackForYaml(
+    f.displayStack,
+    `${f.displayName}, Georgia, Times New Roman, serif`,
+  );
+  const bodyStack = cssStackForYaml(
+    f.bodyStack,
+    `${f.bodyName}, system-ui, sans-serif`,
+  );
+  const monoStack = cssStackForYaml(
+    f.monoStack,
+    `${f.monoName}, ui-monospace, Consolas, monospace`,
+  );
 
   const head = `version: 1.0.0
 name: ${brand.name}
@@ -274,9 +287,10 @@ rounded:
   if (!keep) throw new Error("DESIGN.md front matter missing spacing: block");
 
   let next = `---\n${head}\n${keep[1]}\n---\n${prose}`;
+  const displayRole = f.displayName === f.bodyName ? "Display" : "Display serif";
   next = next.replace(
-    /\*\*Display serif\*\* \(`[^`]+`\)/,
-    `**Display serif** (\`${f.displayName}\`)`,
+    /\*\*Display(?: serif)?\*\* \(`[^`]+`\)/,
+    `**${displayRole}** (\`${f.displayName}\`)`,
   );
   next = next.replace(
     /\*\*Body sans\*\* \(`[^`]+`\)/,

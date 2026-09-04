@@ -12,8 +12,8 @@ $cds_media_hero = esc_url( get_theme_file_uri( 'assets/media/hero.jpg' ) );
 <div class="wp-block-group alignwide cds-hero" style="padding-top:var(--wp--preset--spacing--space-7);padding-bottom:var(--wp--preset--spacing--space-6)">
 	<!-- wp:columns {"verticalAlignment":"center","className":"is-style-cds-split"} -->
 	<div class="wp-block-columns are-vertically-aligned-center is-style-cds-split">
-		<!-- wp:column {"verticalAlignment":"center"} -->
-		<div class="wp-block-column is-vertically-aligned-center">
+		<!-- wp:column {"verticalAlignment":"center","className":"cds-copy","style":{"spacing":{"blockGap":"0"}}} -->
+		<div class="wp-block-column is-vertically-aligned-center cds-copy">
 			<!-- wp:paragraph {"className":"is-style-cds-pill"} -->
 			<p class="is-style-cds-pill">Trusted by teams like yours</p>
 			<!-- /wp:paragraph -->

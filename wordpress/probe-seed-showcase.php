@@ -50,7 +50,7 @@ $pages = array(
 	),
 	array(
 		'slug'     => 'sections',
-		'title'    => 'Sections',
+		'title'    => 'Pages',
 		'file'     => 'sections.html',
 		'front'    => false,
 		'template' => '',
