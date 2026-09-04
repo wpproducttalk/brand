@@ -3,14 +3,14 @@
 The brand kit for [WP Product Talk](https://wpproducttalk.com): tokens, type,
 components, a browsable reference site, and a WordPress theme projection.
 
-**Live reference:** [wpproducttalk.github.io/brand](https://wpproducttalk.github.io/brand/)
+**Live reference:** [brand.wpproducttalk.com](https://brand.wpproducttalk.com/)
 
 Forked from the [Roots & Fruit Design System Template](https://github.com/Roots-and-Fruit/design-system-template). This repo is the WP Product Talk identity, not a template for a different brand.
 
 ## Use it
 
 ```html
-<link rel="stylesheet" href="https://wpproducttalk.github.io/brand/css/cds.css">
+<link rel="stylesheet" href="https://brand.wpproducttalk.com/css/cds.css">
 ```
 
 Already have styles for headings and links? Import `tokens.css`, `layouts.css`, and `components.css`, and skip `base.css`.

@@ -2,7 +2,7 @@
   "name": "wp-product-talk-brand",
   "private": true,
   "description": "WP Product Talk design system. Tokens, reference site, and WordPress projection.",
-  "homepage": "https://wpproducttalk.github.io/brand/",
+  "homepage": "https://brand.wpproducttalk.com/",
   "repository": {
     "type": "git",
     "url": "https://github.com/wpproducttalk/brand.git"
