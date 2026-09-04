@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-brand-title="Typography">Typography — WP Product Talk Design System</title>
+    <meta
+      name="description"
+      content="Type families, the size ladder, optical line-height, and reading measure for the design system template."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/cds.css" />
+    <link rel="stylesheet" href="css/kit.css" />
+  </head>
+  <body>
+    <div class="kit-shell">
+      <aside class="kit-sidebar">
+        <div class="kit-sidebar__brand">
+          <a class="kit-brand" href="index.html">
+            <img src="assets/mark.svg" alt="" width="40" height="40" />
+            <span data-brand="name">WP Product Talk</span>
+          </a>
+          <p class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</p>
+        </div>
+                <nav class="kit-nav" aria-label="What the system does">
+          <a href="index.html">Start</a>
+          <a href="colors.html">Color</a>
+          <a href="typography.html" aria-current="page">Type</a>
+          <a href="layout.html">Layout</a>
+          <a href="sections.html">Sections</a>
+          <a href="the-site.html">The site</a>
+        </nav>
+        <nav class="kit-nav kit-nav--more" aria-label="Builder pages">
+          <a href="components.html">Pieces</a>
+          <a href="media-kit.html">Assets</a>
+          <a href="design-md.html">Contract</a>
+        </nav>
+        <div class="kit-credit">
+          <p class="kit-credit__line">
+            <!-- Roots & Fruit mark: part of the credit, not part of the system. -->
+            <svg class="kit-credit__mark" viewBox="0 0 227 222" aria-hidden="true" focusable="false">
+              <path fill="#B4B865" d="M4.21125 77.5705C12.5801 88.0863 48.7496 81.0849 72.0102 61.8993C96.2827 41.8797 105.787 18.3456 102.012 3.9872C99.3868 -6.00898 54.575 5.49141 32.2033 25.6068C14.4672 41.5515 -4.15764 67.0547 4.21125 77.5705Z" />
+              <path fill="#62744D" d="M6.4677 95.2245C11.8282 93.5288 22.932 91.7784 29.0582 91.2862C31.9983 91.04 32.2034 91.6007 29.2497 94.6501C24.026 100.024 12.8401 111.88 5.42843 117.528C2.98066 119.388 1.43543 117.405 1.32603 115.285C0.5329 111.224 0.820068 105.248 1.21663 101.706C1.95506 98.1098 3.21313 96.2774 6.4677 95.2518V95.2245Z" />
+              <path fill="#62744D" d="M12.9632 129.835C19.7731 112.646 54.4247 87.7444 69.9318 76.5722C72.0377 75.0543 78.7382 71.5536 80.1878 73.9467C86.0132 83.519 74.0478 113.425 68.6463 125.623C62.7115 139.038 51.7445 165.936 41.7346 177.97C39.9432 180.13 37.1673 178.421 35.1298 176.479C25.0379 166.839 18.2963 156.473 14.8229 149.171C12.717 144.74 10.912 134.977 12.9495 129.835H12.9632Z" />
+              <path fill="#89866D" d="M74.1162 135.578C75.9896 131.367 79.6681 129.985 81.1587 137.192C84.1944 151.906 82.9364 178.271 82.5808 189.251C82.4304 193.914 80.051 202.092 74.5128 200.82C70.5335 199.904 64.1474 196.307 61.0159 193.832C57.1733 190.81 56.2708 185.409 56.8998 181.785C58.6092 171.912 70.0001 144.809 74.1162 135.578Z" />
+              <path fill="#505A49" d="M99.5784 66.6855C104.255 53.8313 114.019 53.1613 124.671 60.108C136.049 67.5196 143.542 77.9807 144.691 97.1663C145.512 110.759 143.31 130.136 140.452 158.087C139.057 171.679 140.302 191.002 142.517 204.088C143.16 207.849 127.543 216.573 119.831 220.635C117.164 222.043 113.992 222.112 111.243 220.867C103.435 217.312 88.9806 210.31 90.2523 204.649C99.6878 162.887 88.7208 143.25 88.7891 124.406C88.8985 94.6912 92.1531 87.0334 99.5511 66.6992L99.5784 66.6855Z" />
+              <path fill="#89866D" d="M155.097 105.549C155.467 93.0775 149.122 76.0389 164.82 99.4089C176.567 116.885 180.313 172.308 179.042 185.258C178.796 187.733 174.064 191.344 164.068 196.061C153.224 201.176 148.643 203.514 148.862 183.33C148.944 175.467 154.332 131.202 155.097 105.549Z" />
+              <path fill="#62744D" d="M157.887 63.4856C165.066 74.8082 177.114 99.6688 181.189 115.012C185.701 131.982 187.534 156.897 188.067 169.847C188.313 176.042 189.352 178.134 192.88 174.948C201.208 167.413 210.808 155.352 217.194 135.811C219.724 128.085 218.302 114.984 212.121 105.781C200.511 88.4966 179.561 68.5179 162.728 60.8191C155.152 57.3594 157.518 62.8976 157.887 63.4856Z" />
+              <path fill="#B4B865" d="M148.397 2.94792C131.618 -2.04333 128.815 0.97877 127.447 10.0998C125.013 26.3589 135.037 33.415 142.736 36.0543C169.784 45.3393 180.286 53.9134 197.038 69.9947C211.916 84.2711 229.337 115.791 226.589 91.5187C224.072 69.311 216.114 53.298 199.403 35.4252C185.25 20.2874 164.437 7.72037 148.383 2.94792H148.397Z" />
+            </svg>
+            <span>A <strong>Roots &amp; Fruit</strong> system</span>
+          </p>
+          <a href="https://github.com/Roots-and-Fruit/design-system-template"
+            >Want to create your own design system?</a
+          >
+        </div>
+      </aside>
+
+      <main class="kit-main">
+        <div class="kit-main__inner cds-stack cds-stack--lg">
+          <header class="kit-page-head">
+            <p class="cds-meta">Step 3 of 6</p>
+            <h1>Type</h1>
+            <p class="cds-lede">
+              A display serif for voice, a body sans for clarity, and mono for
+              code. Sizes come from one ladder, and line-height is set per role
+              rather than globally.
+            </p>
+          </header>
+
+          <section class="kit-section">
+            <h2>Families</h2>
+            <div class="cds-grid" style="--cds-grid-min: 17rem">
+              <div class="cds-surface">
+                <h3 data-brand="font-display">Noto Sans</h3>
+                <p>Display and titles. Tracking tightens slightly at large sizes.</p>
+                <p class="kit-caption">--cds-font-display</p>
+              </div>
+              <div class="cds-surface">
+                <h3 style="font-family: var(--cds-font-body)" data-brand="font-body">Noto Sans</h3>
+                <p>Body copy, UI labels, tables, forms, and meta.</p>
+                <p class="kit-caption">--cds-font-body</p>
+              </div>
+              <div class="cds-surface">
+                <h3 style="font-family: var(--cds-font-mono); font-size: var(--cds-text-md)" data-brand="font-mono">JetBrains Mono</h3>
+                <p>Code only. Never marketing body copy.</p>
+                <p class="kit-caption">--cds-font-mono</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Display ladder</h2>
+            <div class="kit-specimen cds-stack cds-stack--sm">
+              <p style="font-family: var(--cds-heading-font); font-size: var(--cds-text-4xl); line-height: var(--cds-leading-display); letter-spacing: var(--cds-tracking-display); font-weight: 700; margin: 0">
+                Hero display
+              </p>
+              <span class="kit-caption">4xl Â· 56px Â· leading-display</span>
+              <p style="font-family: var(--cds-heading-font); font-size: var(--cds-text-3xl); line-height: var(--cds-leading-display); letter-spacing: var(--cds-tracking-display); font-weight: 700; margin: 0">
+                Page title
+              </p>
+              <span class="kit-caption">3xl Â· 48px Â· leading-display</span>
+              <p style="font-family: var(--cds-heading-font); font-size: var(--cds-text-2xl); line-height: var(--cds-leading-display); letter-spacing: var(--cds-tracking-display); font-weight: 700; margin: 0">
+                Section heading
+              </p>
+              <span class="kit-caption">2xl Â· 36px Â· leading-display</span>
+              <p style="font-family: var(--cds-heading-font); font-size: var(--cds-text-xl); line-height: var(--cds-leading-snug); letter-spacing: var(--cds-tracking-display); font-weight: 700; margin: 0; color: var(--cds-primary)">
+                Accent subhead
+              </p>
+              <span class="kit-caption">xl Â· 28px Â· leading-snug Â· primary</span>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Reading</h2>
+            <div class="kit-specimen">
+              <div class="cds-prose">
+                <p class="cds-lede">
+                  A short lead runs at 22px with callout leading. It sets up the
+                  section without competing with the heading above it.
+                </p>
+                <p>
+                  Body copy runs at 18px with 1.6 leading and is capped at 62
+                  characters per line, because the measure is set in
+                  <code>ch</code> rather than pixels. That means the reading
+                  width tracks the font size instead of drifting when someone
+                  bumps the type scale. Emphasis uses
+                  <strong>semibold</strong> before it reaches for bold.
+                </p>
+                <p class="cds-text-muted" style="font-size: var(--cds-text-sm)">
+                  Muted 16px text handles captions, table cells, and helper
+                  copy. It is the floor: nothing readable goes smaller.
+                </p>
+              </div>
+            </div>
+            <p class="kit-caption">.cds-prose Â· measure 62ch Â· content-box</p>
+          </section>
+
+          <section class="kit-section">
+            <h2>Size roles</h2>
+            <div class="cds-table-wrap">
+              <table class="cds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>sm</code></td><td>16px</td><td>Compact UI, labels, table cells</td></tr>
+                  <tr><td><code>md</code></td><td>18px</td><td>Default body and long-form</td></tr>
+                  <tr><td><code>lg</code></td><td>22px</td><td>Short lead</td></tr>
+                  <tr><td><code>xl</code></td><td>28px</td><td>Small display, card titles</td></tr>
+                  <tr><td><code>2xl</code></td><td>36px</td><td>Medium display</td></tr>
+                  <tr><td><code>3xl</code></td><td>48px</td><td>Large display, page titles</td></tr>
+                  <tr><td><code>4xl</code></td><td>56px</td><td>Hero display</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cds-prose">
+              <code>sm</code> is the demo floor. If your product genuinely needs
+              denser chrome, lower the floor in <code>tokens.css</code> once
+              rather than sprinkling one-off sizes through components.
+            </p>
+          </section>
+
+          <section class="kit-section">
+            <h2>Line-height and weight</h2>
+            <div class="cds-grid" style="--cds-grid-min: 19rem">
+              <div class="cds-table-wrap">
+                <table class="cds-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Leading token</th>
+                      <th scope="col">Value</th>
+                      <th scope="col">Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>display</code></td><td>1.1</td><td>2xl to 4xl titles</td></tr>
+                    <tr><td><code>snug</code></td><td>1.15</td><td>xl and short titles</td></tr>
+                    <tr><td><code>body</code></td><td>1.6</td><td>md and lg reading</td></tr>
+                    <tr><td><code>callout</code></td><td>1.5</td><td>Alerts, contained copy</td></tr>
+                    <tr><td><code>ui</code></td><td>1.35</td><td>Compact sm chrome</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cds-table-wrap">
+                <table class="cds-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Weight</th>
+                      <th scope="col">Value</th>
+                      <th scope="col">Use</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>regular</code></td><td>400</td><td>Body copy</td></tr>
+                    <tr><td><code>semibold</code></td><td>700</td><td>Labels, buttons, subheads (maps to bold in the demo)</td></tr>
+                    <tr><td><code>bold</code></td><td>700</td><td>Display titles, meta</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="cds-prose">
+              The demo uses 400 and 700 because Lato has no 600 cut on Google
+              Fonts. Prefer the emphasis weight for UI chrome, and do not
+              introduce 500 or 800 without adding a token for it.
+            </p>
+          </section>
+
+                    <nav class="kit-pager" aria-label="Pagination">
+            <a href="colors.html">&larr; Color</a>
+            <a href="layout.html">Next: Layout &rarr;</a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

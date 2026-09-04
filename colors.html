@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-brand-title="Colors">Colors — WP Product Talk Design System</title>
+    <meta
+      name="description"
+      content="Colour roles, semantic states, and the primary ramp for the design system template."
+    />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/cds.css" />
+    <link rel="stylesheet" href="css/kit.css" />
+  </head>
+  <body>
+    <div class="kit-shell">
+      <aside class="kit-sidebar">
+        <div class="kit-sidebar__brand">
+          <a class="kit-brand" href="index.html">
+            <img src="assets/mark.svg" alt="" width="40" height="40" />
+            <span data-brand="name">WP Product Talk</span>
+          </a>
+          <p class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</p>
+        </div>
+                <nav class="kit-nav" aria-label="What the system does">
+          <a href="index.html">Start</a>
+          <a href="colors.html" aria-current="page">Color</a>
+          <a href="typography.html">Type</a>
+          <a href="layout.html">Layout</a>
+          <a href="sections.html">Sections</a>
+          <a href="the-site.html">The site</a>
+        </nav>
+        <nav class="kit-nav kit-nav--more" aria-label="Builder pages">
+          <a href="components.html">Pieces</a>
+          <a href="media-kit.html">Assets</a>
+          <a href="design-md.html">Contract</a>
+        </nav>
+        <div class="kit-credit">
+          <p class="kit-credit__line">
+            <!-- Roots & Fruit mark: part of the credit, not part of the system. -->
+            <svg class="kit-credit__mark" viewBox="0 0 227 222" aria-hidden="true" focusable="false">
+              <path fill="#B4B865" d="M4.21125 77.5705C12.5801 88.0863 48.7496 81.0849 72.0102 61.8993C96.2827 41.8797 105.787 18.3456 102.012 3.9872C99.3868 -6.00898 54.575 5.49141 32.2033 25.6068C14.4672 41.5515 -4.15764 67.0547 4.21125 77.5705Z" />
+              <path fill="#62744D" d="M6.4677 95.2245C11.8282 93.5288 22.932 91.7784 29.0582 91.2862C31.9983 91.04 32.2034 91.6007 29.2497 94.6501C24.026 100.024 12.8401 111.88 5.42843 117.528C2.98066 119.388 1.43543 117.405 1.32603 115.285C0.5329 111.224 0.820068 105.248 1.21663 101.706C1.95506 98.1098 3.21313 96.2774 6.4677 95.2518V95.2245Z" />
+              <path fill="#62744D" d="M12.9632 129.835C19.7731 112.646 54.4247 87.7444 69.9318 76.5722C72.0377 75.0543 78.7382 71.5536 80.1878 73.9467C86.0132 83.519 74.0478 113.425 68.6463 125.623C62.7115 139.038 51.7445 165.936 41.7346 177.97C39.9432 180.13 37.1673 178.421 35.1298 176.479C25.0379 166.839 18.2963 156.473 14.8229 149.171C12.717 144.74 10.912 134.977 12.9495 129.835H12.9632Z" />
+              <path fill="#89866D" d="M74.1162 135.578C75.9896 131.367 79.6681 129.985 81.1587 137.192C84.1944 151.906 82.9364 178.271 82.5808 189.251C82.4304 193.914 80.051 202.092 74.5128 200.82C70.5335 199.904 64.1474 196.307 61.0159 193.832C57.1733 190.81 56.2708 185.409 56.8998 181.785C58.6092 171.912 70.0001 144.809 74.1162 135.578Z" />
+              <path fill="#505A49" d="M99.5784 66.6855C104.255 53.8313 114.019 53.1613 124.671 60.108C136.049 67.5196 143.542 77.9807 144.691 97.1663C145.512 110.759 143.31 130.136 140.452 158.087C139.057 171.679 140.302 191.002 142.517 204.088C143.16 207.849 127.543 216.573 119.831 220.635C117.164 222.043 113.992 222.112 111.243 220.867C103.435 217.312 88.9806 210.31 90.2523 204.649C99.6878 162.887 88.7208 143.25 88.7891 124.406C88.8985 94.6912 92.1531 87.0334 99.5511 66.6992L99.5784 66.6855Z" />
+              <path fill="#89866D" d="M155.097 105.549C155.467 93.0775 149.122 76.0389 164.82 99.4089C176.567 116.885 180.313 172.308 179.042 185.258C178.796 187.733 174.064 191.344 164.068 196.061C153.224 201.176 148.643 203.514 148.862 183.33C148.944 175.467 154.332 131.202 155.097 105.549Z" />
+              <path fill="#62744D" d="M157.887 63.4856C165.066 74.8082 177.114 99.6688 181.189 115.012C185.701 131.982 187.534 156.897 188.067 169.847C188.313 176.042 189.352 178.134 192.88 174.948C201.208 167.413 210.808 155.352 217.194 135.811C219.724 128.085 218.302 114.984 212.121 105.781C200.511 88.4966 179.561 68.5179 162.728 60.8191C155.152 57.3594 157.518 62.8976 157.887 63.4856Z" />
+              <path fill="#B4B865" d="M148.397 2.94792C131.618 -2.04333 128.815 0.97877 127.447 10.0998C125.013 26.3589 135.037 33.415 142.736 36.0543C169.784 45.3393 180.286 53.9134 197.038 69.9947C211.916 84.2711 229.337 115.791 226.589 91.5187C224.072 69.311 216.114 53.298 199.403 35.4252C185.25 20.2874 164.437 7.72037 148.383 2.94792H148.397Z" />
+            </svg>
+            <span>A <strong>Roots &amp; Fruit</strong> system</span>
+          </p>
+          <a href="https://github.com/Roots-and-Fruit/design-system-template"
+            >Want to create your own design system?</a
+          >
+        </div>
+      </aside>
+
+      <main class="kit-main">
+        <div class="kit-main__inner cds-stack cds-stack--lg">
+          <header class="kit-page-head">
+            <p class="cds-meta">Step 2 of 6</p>
+            <h1>Color</h1>
+            <p class="cds-lede">
+              Roles first. The page wash, ink, and one primary carry almost
+              everything. The accent stays rare, and semantic colours describe
+              state rather than decorate.
+            </p>
+          </header>
+
+          <div class="cds-alert cds-alert--note">
+            <strong>Accent must contrast with primary</strong>
+            The demo pairs cyan with rose (near-complementary) so a rare CTA can
+            cut through a cool page. Amber stays on <code>warning</code> and red
+            on <code>danger</code>, so brand accent never doubles as status.
+            Brand roles and status roles stay separate; see
+            <a href="https://m3.material.io/styles/color/system/roles"
+              >Material Design 3 colour roles</a
+            >
+            and the
+            <a href="https://color.adobe.com/create/color-wheel">Adobe Color wheel</a>
+            for harmony types.
+          </div>
+
+          <section class="kit-section">
+            <h2>Brand</h2>
+            <div class="cds-grid cds-grid--tight">
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-primary" style="background: var(--cds-primary); color: var(--cds-on-primary)"></div>
+                <span class="kit-swatch__name">primary</span>
+                <span class="kit-swatch__note">Links, primary action, subheads</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-primary-deep" style="background: var(--cds-primary-deep); color: var(--cds-on-primary)"></div>
+                <span class="kit-swatch__name">primary-deep</span>
+                <span class="kit-swatch__note">Hover and pressed</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-primary-soft" style="background: var(--cds-primary-soft)"></div>
+                <span class="kit-swatch__name">primary-soft</span>
+                <span class="kit-swatch__note">Soft fills, chips, selected</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-accent" style="background: var(--cds-accent); color: var(--cds-on-accent)"></div>
+                <span class="kit-swatch__name">accent</span>
+                <span class="kit-swatch__note">One CTA per view; contrasts with primary</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-surface-dark" style="background: var(--cds-surface-dark); color: var(--cds-on-dark)"></div>
+                <span class="kit-swatch__name">surface-dark</span>
+                <span class="kit-swatch__note">Dark callout cards, hero bands</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Paper and ink</h2>
+            <div class="cds-grid cds-grid--tight">
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-paper" style="background: var(--cds-paper)"></div>
+                <span class="kit-swatch__name">paper</span>
+                <span class="kit-swatch__note">Default page wash</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-paper-deep" style="background: var(--cds-paper-deep)"></div>
+                <span class="kit-swatch__name">paper-deep</span>
+                <span class="kit-swatch__note">Alternating bands</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-surface" style="background: var(--cds-surface)"></div>
+                <span class="kit-swatch__name">surface</span>
+                <span class="kit-swatch__note">Cards, inputs</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-panel" style="background: var(--cds-panel)"></div>
+                <span class="kit-swatch__name">panel</span>
+                <span class="kit-swatch__note">Grouping without a shadow</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-panel-soft" style="background: var(--cds-panel-soft)"></div>
+                <span class="kit-swatch__name">panel-soft</span>
+                <span class="kit-swatch__note">Notes, code paper, table heads</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-ink" style="background: var(--cds-ink); color: #fff"></div>
+                <span class="kit-swatch__name">ink</span>
+                <span class="kit-swatch__note">Body text</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-ink-deep" style="background: var(--cds-ink-deep); color: #fff"></div>
+                <span class="kit-swatch__name">ink-deep</span>
+                <span class="kit-swatch__note">Headings, ink on accent fills</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-ink-muted" style="background: var(--cds-ink-muted); color: #fff"></div>
+                <span class="kit-swatch__name">ink-muted</span>
+                <span class="kit-swatch__note">Captions, helper text</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Semantic</h2>
+            <p class="cds-prose">
+              State only. Do not borrow <code>danger</code> red for emphasis or
+              <code>success</code> green for brand decoration.
+            </p>
+            <div class="cds-grid cds-grid--tight">
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-success" style="background: var(--cds-success); color: #fff"></div>
+                <span class="kit-swatch__name">success</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-warning" style="background: var(--cds-warning); color: var(--cds-ink-deep)"></div>
+                <span class="kit-swatch__name">warning</span>
+                <span class="kit-swatch__note">Warm state colour, not brand</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-danger" style="background: var(--cds-danger); color: #fff"></div>
+                <span class="kit-swatch__name">danger</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-info" style="background: var(--cds-info); color: #fff"></div>
+                <span class="kit-swatch__name">info</span>
+                <span class="kit-swatch__note">Aliased to primary in the demo</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Primary ramp</h2>
+            <p class="cds-prose">
+              Five steps for charts, illustrations, and progressive emphasis. Use
+              it deliberately, not as general decoration, and keep chart series
+              far enough apart to stay legible at small sizes.
+            </p>
+            <div class="kit-ramp" aria-hidden="true">
+              <span style="background: var(--cds-primary-1)"></span>
+              <span style="background: var(--cds-primary-2)"></span>
+              <span style="background: var(--cds-primary-3)"></span>
+              <span style="background: var(--cds-primary-4)"></span>
+              <span style="background: var(--cds-primary-5)"></span>
+            </div>
+            <p class="kit-caption">--cds-primary-1 â€¦ --cds-primary-5</p>
+          </section>
+
+          <section class="kit-section">
+            <h2>Pairing rules</h2>
+            <div class="cds-alert cds-alert--warning">
+              <strong>Contrast is a gate, not a preference</strong>
+              Body text and button labels need WCAG AA (4.5:1). AA Large (3:1)
+              is for display sizes only (≥18pt / 14pt bold). Text on a filled
+              surface uses its paired <code>on-*</code> token. Recheck the
+              matrix if you change a fill.
+            </div>
+            <div class="cds-table-wrap">
+              <table class="cds-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Fill</th>
+                    <th scope="col">Text token</th>
+                    <th scope="col">Sample</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>primary</code></td>
+                    <td><code>on-primary</code></td>
+                    <td><span style="background: var(--cds-primary); color: var(--cds-on-primary); padding: 0.15rem 0.5rem; border-radius: var(--cds-radius-sm)">Sign in</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>accent</code></td>
+                    <td><code>on-accent</code></td>
+                    <td><span style="background: var(--cds-accent); color: var(--cds-on-accent); padding: 0.15rem 0.5rem; border-radius: var(--cds-radius-sm)">Book a call</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>surface-dark</code></td>
+                    <td><code>on-dark</code></td>
+                    <td><span style="background: var(--cds-surface-dark); color: var(--cds-on-dark); padding: 0.15rem 0.5rem; border-radius: var(--cds-radius-sm)">Callout title</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>primary-soft</code></td>
+                    <td><code>primary-deep</code></td>
+                    <td><span style="background: var(--cds-primary-soft); color: var(--cds-primary-deep); padding: 0.15rem 0.5rem; border-radius: var(--cds-radius-sm)">Selected</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="kit-section">
+            <h2>Accessibility matrix</h2>
+            <p class="cds-prose">
+              Rows are backgrounds. Columns are text colours. Each cell is the
+              live pair plus its WCAG 2 ratio. Ratios are computed from the
+              <code>--cds-*</code> tokens on this page, so a customize run
+              updates the grid. Look at <code>on-primary</code> on
+              <code>primary</code> and <code>primary-deep</code> — that is the
+              primary button at rest and on hover.
+            </p>
+            <div class="kit-a11y-legend" aria-hidden="true">
+              <span><i data-level="aaa"></i> AAA ≥ 7:1</span>
+              <span><i data-level="aa"></i> AA ≥ 4.5:1</span>
+              <span><i data-level="large"></i> AA large only ≥ 3:1</span>
+              <span><i data-level="fail"></i> Fail</span>
+            </div>
+            <div class="kit-a11y-wrap">
+              <table class="kit-a11y" id="kit-a11y-matrix">
+                <caption class="kit-visually-hidden">
+                  Contrast ratios for design kit color tokens
+                </caption>
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="kit-caption">
+              Prefer AAA or AA for body copy, labels, and buttons. AA large is
+              headings and oversized stats only. Fail means pick another pair.
+            </p>
+          </section>
+
+                    <nav class="kit-pager" aria-label="Pagination">
+            <a href="index.html">&larr; Start</a>
+            <a href="typography.html">Next: Type &rarr;</a>
+          </nav>
+        </div>
+      </main>
+    </div>
+      <script src="js/kit-swatches.js"></script>
+      <script src="js/kit-a11y.js"></script>
+  </body>
+</html>

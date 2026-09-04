@@ -1,0 +1,6 @@
+{
+  "$comment": "Generated from brand.json. Theme seeds Site Title / Tagline on first run, and when those options still match the last seed. Do not edit.",
+  "name": "WP Product Talk",
+  "tagline": "Weekly insights for WordPress product owners",
+  "mark": "assets/mark.svg"
+}

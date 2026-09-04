@@ -1,0 +1,71 @@
+{
+  "$comment": "WP Product Talk brand kit. Maintainers: edit this file, then run npm run customize. Do not treat this repo as a template for a different brand.",
+  "name": "WP Product Talk",
+  "tagline": "Weekly insights for WordPress product owners",
+  "description": "Core design system contract for WP Product Talk. Normative for the podcast site, episode pages, marketing surfaces, and related product chrome. Prefer the CSS custom properties in css/tokens.css (--cds-*) when implementing.",
+  "placeholder": false,
+  "mediaKit": {
+    "shortName": "WPPT",
+    "website": "https://wpproducttalk.com/",
+    "contactEmail": "info@wpproducttalk.com",
+    "boilerplate": "WP Product Talk is a weekly live and recorded show for WordPress product founders and operators. Hosts who have run real plugin and SaaS businesses share practical insight on building, pricing, and growing WordPress products.",
+    "oneLiner": "Weekly insights for WordPress product owners."
+  },
+  "fonts": {
+    "displayName": "Noto Sans",
+    "bodyName": "Noto Sans",
+    "monoName": "JetBrains Mono",
+    "displayStack": "\"Noto Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "bodyStack": "\"Noto Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "monoStack": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace",
+    "googleImport": "https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap",
+    "weightRegular": 400,
+    "weightSemibold": 700,
+    "weightBold": 700
+  },
+  "colors": {
+    "paper": "#f5f5f5",
+    "paper-deep": "#e6e6e6",
+    "surface": "#ffffff",
+    "panel": "#e8e6ff",
+    "panel-deep": "#d4d0f5",
+    "panel-soft": "#f4f3ff",
+    "ink": "#394158",
+    "ink-deep": "#38307f",
+    "ink-muted": "#4a5568",
+    "ink-soft": "#4c5667",
+    "rule": "rgba(56, 48, 127, 0.14)",
+    "primary": "#5e53c0",
+    "primary-deep": "#38307f",
+    "primary-soft": "#e8e6ff",
+    "on-primary": "#ffffff",
+    "accent": "#fed000",
+    "accent-soft": "#fff6c2",
+    "on-accent": "#38307f",
+    "primary-1": "#f4f3ff",
+    "primary-2": "#c4bdf0",
+    "primary-3": "#a81de9",
+    "primary-5": "#2a2460",
+    "success": "#13612e",
+    "success-soft": "#d1fae5",
+    "warning": "#f5a524",
+    "warning-soft": "#ffedd5",
+    "danger": "#b82105",
+    "danger-soft": "#fee2e2",
+    "info": "#5e53c0",
+    "info-soft": "#e8e6ff",
+    "surface-dark": "#38307f",
+    "on-dark": "#ffffff",
+    "on-dark-muted": "rgba(255, 255, 255, 0.78)"
+  },
+  "rounded": {
+    "sm": "0.5rem",
+    "md": "0.75rem",
+    "lg": "1.125rem",
+    "pill": "999px"
+  },
+  "knobs": {
+    "buttonRadius": "var(--cds-radius-pill)",
+    "headingFont": "var(--cds-font-display)"
+  }
+}
