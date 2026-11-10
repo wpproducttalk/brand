@@ -6,7 +6,7 @@
     <title data-brand-title="Colors">Colors — WP Product Talk Design System</title>
     <meta
       name="description"
-      content="Colour roles, semantic states, and the primary ramp for WP Product Talk."
+      content="Colour roles, semantic states, and the primary ramp for the design system template."
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/cds.css" />
@@ -17,24 +17,106 @@
       <aside class="kit-sidebar">
         <div class="kit-sidebar__brand">
           <a class="kit-brand" href="index.html">
-            <img src="assets/mark.svg" alt="" width="40" height="40" />
-            <span data-brand="name">WP Product Talk</span>
+            <img src="assets/mark.svg" alt="" width="52" height="52" />
+            <span class="kit-brand__copy">
+              <span class="kit-brand__name" data-brand="name">WP Product Talk</span>
+              <span class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</span>
+            </span>
           </a>
-          <p class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</p>
         </div>
-                                        <nav class="kit-nav" aria-label="What the system does">
-          <a href="index.html">Start</a>
-          <a href="colors.html" aria-current="page">Color</a>
-          <a href="typography.html">Type</a>
-          <a href="layout.html">Layout</a>
-          <a href="components.html">Pieces</a>
-          <a href="sections.html">Pages</a>
-          <a href="the-site.html">The site</a>
+                                <nav class="kit-nav" aria-label="Catalog">
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="index.html">Overview</a>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Brand &amp; assets</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="media-kit.html#media-kit">Media Kit</a>
+            <a href="media-kit.html#logos">Logos &amp; icons</a>
+            <a href="media-kit.html#illustrations">Illustrations</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group is-open">
+          <button class="kit-nav__toggle" type="button" aria-expanded="true">
+            <span>Tokens</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="colors.html" aria-current="location">Color</a>
+            <a href="typography.html">Typography</a>
+            <a href="font-pairs.html">Font pairs</a>
+            <a href="layout.html#space">Space &amp; shape</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Components</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="components.html#inputs">Inputs &amp; controls</a>
+            <a href="components.html#data">Data &amp; display</a>
+            <a href="components.html#navigation">Navigation</a>
+            <a href="components.html#feedback">Feedback &amp; overlays</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Patterns &amp; layout</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="layout.html#primitives">Primitives</a>
+            <a href="layout.html#proximity">Proximity</a>
+            <a href="sections.html#patterns">Content patterns</a>
+            <a href="sections.html#offers">Service offers</a>
+            <a href="sections.html#pages">Page jobs</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Showcase</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="showcase.html#landing">Landing</a>
+            <a href="showcase.html#plugin">Plugin page</a>
+            <a href="showcase.html#article">Article</a>
+            <a href="showcase.html#tool">Tool</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <a class="kit-nav__page" href="design-md.html">DESIGN.md</a>
+        </div>
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="lab/">Cover Generator</a>
+        </div>
         </nav>
-        <nav class="kit-nav kit-nav--more" aria-label="More">
-          <a href="media-kit.html">Assets</a>
-          <a href="design-md.html">Design.md</a>
-        </nav>
+        <a class="kit-yours" href="customize.html">
+          <!-- Lucide palette -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+          <span>Make it your own</span>
+        </a>
+
         <div class="kit-credit">
           <p class="kit-credit__line">
             <!-- Roots & Fruit mark: part of the credit, not part of the system. -->
@@ -59,7 +141,7 @@
       <main class="kit-main">
         <div class="kit-main__inner cds-stack cds-stack--lg">
           <header class="kit-page-head">
-            <p class="cds-meta">Step 2 of 7</p>
+            <p class="cds-meta">Tokens</p>
             <h1>Color</h1>
             <p class="cds-lede">
               Roles first. The page wash, ink, and one primary carry almost
@@ -69,17 +151,11 @@
           </header>
 
           <div class="cds-alert cds-alert--note">
-            <strong>Accent must contrast with primary</strong>
-            This brand pairs violet with gold (near-complementary) so a rare CTA can
-            cut through a cool page. Amber stays on <code>warning</code> and red
-            on <code>danger</code>, so brand accent never doubles as status.
-            Brand roles and status roles stay separate; see
-            <a href="https://m3.material.io/styles/color/system/roles"
-              >Material Design 3 colour roles</a
-            >
-            and the
-            <a href="https://color.adobe.com/create/color-wheel">Adobe Color wheel</a>
-            for harmony types.
+            <strong>Seven official colors</strong>
+            Simply Purple, Majestic Eggplant, White, Explosive Grey, Inca Yellow,
+            Corbeau, and Love Priestess. The CSS still uses role names
+            (<code>primary</code>, <code>accent</code>, and the rest) so components
+            stay stable. Success, warning, and danger stay status colors.
           </div>
 
           <section class="kit-section">
@@ -87,42 +163,39 @@
             <div class="cds-grid cds-grid--tight">
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-primary" style="background: var(--cds-primary); color: var(--cds-on-primary)"></div>
-                <span class="kit-swatch__name">primary</span>
-                <span class="kit-swatch__note">Links, primary action, subheads</span>
+                <span class="kit-swatch__name">Simply Purple</span>
+                <span class="kit-swatch__note">primary. Links and the main action</span>
               </div>
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-primary-deep" style="background: var(--cds-primary-deep); color: var(--cds-on-primary)"></div>
-                <span class="kit-swatch__name">primary-deep</span>
-                <span class="kit-swatch__note">Hover and pressed</span>
-              </div>
-              <div class="kit-swatch">
-                <div class="kit-swatch__chip" data-swatch="--cds-primary-soft" style="background: var(--cds-primary-soft)"></div>
-                <span class="kit-swatch__name">primary-soft</span>
-                <span class="kit-swatch__note">Soft fills, chips, selected</span>
+                <span class="kit-swatch__name">Majestic Eggplant</span>
+                <span class="kit-swatch__note">primary-deep, headings, hero, sidebar</span>
               </div>
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-accent" style="background: var(--cds-accent); color: var(--cds-on-accent)"></div>
-                <span class="kit-swatch__name">accent</span>
-                <span class="kit-swatch__note">One CTA per view; contrasts with primary</span>
+                <span class="kit-swatch__name">Inca Yellow</span>
+                <span class="kit-swatch__note">accent. One high-stakes button</span>
               </div>
               <div class="kit-swatch">
-                <div class="kit-swatch__chip" data-swatch="--cds-surface-dark" style="background: var(--cds-surface-dark); color: var(--cds-on-dark)"></div>
-                <span class="kit-swatch__name">surface-dark</span>
-                <span class="kit-swatch__note">Header chrome, dark callouts, hero bands</span>
+                <div class="kit-swatch__chip" data-swatch="--cds-pink" style="background: var(--cds-pink); color: var(--cds-ink)"></div>
+                <span class="kit-swatch__name">Love Priestess</span>
+                <span class="kit-swatch__note">pink. Large type and fills. Not small text on white</span>
               </div>
-            </div>
-          </section>
-
-          <section class="kit-section">
-            <h2>Brand stripe</h2>
-            <p class="cds-prose">
-              The 5px rule under the live site header. Gold to magenta to blue.
-              A divider under dark chrome, not a wash. Token
-              <code>--cds-brand-stripe</code>, class <code>.cds-brand-stripe</code>.
-            </p>
-            <div class="cds-surface--dark" style="padding: var(--cds-space-5) var(--cds-space-5) 0; border-radius: var(--cds-radius)">
-              <p class="cds-meta" style="margin: 0 0 var(--cds-space-4)">Header chrome</p>
-              <div class="cds-brand-stripe" role="img" aria-label="Brand stripe"></div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-ink" style="background: var(--cds-ink); color: var(--cds-on-dark)"></div>
+                <span class="kit-swatch__name">Corbeau</span>
+                <span class="kit-swatch__note">ink. Body text and the near-black</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-grey" style="background: var(--cds-grey); color: var(--cds-ink)"></div>
+                <span class="kit-swatch__name">Explosive Grey</span>
+                <span class="kit-swatch__note">grey. Rules and quiet chrome. Not body text</span>
+              </div>
+              <div class="kit-swatch">
+                <div class="kit-swatch__chip" data-swatch="--cds-surface" style="background: var(--cds-surface); color: var(--cds-ink)"></div>
+                <span class="kit-swatch__name">White</span>
+                <span class="kit-swatch__note">surface, and text on purple</span>
+              </div>
             </div>
           </section>
 
@@ -157,12 +230,12 @@
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-ink" style="background: var(--cds-ink); color: #fff"></div>
                 <span class="kit-swatch__name">ink</span>
-                <span class="kit-swatch__note">Body text</span>
+                <span class="kit-swatch__note">Corbeau. Body text</span>
               </div>
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-ink-deep" style="background: var(--cds-ink-deep); color: #fff"></div>
                 <span class="kit-swatch__name">ink-deep</span>
-                <span class="kit-swatch__note">Headings, ink on accent fills</span>
+                <span class="kit-swatch__note">Majestic Eggplant. Headings</span>
               </div>
               <div class="kit-swatch">
                 <div class="kit-swatch__chip" data-swatch="--cds-ink-muted" style="background: var(--cds-ink-muted); color: #fff"></div>
@@ -292,7 +365,7 @@
             </p>
           </section>
 
-                                                  <nav class="kit-pager" aria-label="Pagination">
+                                        <nav class="kit-pager" aria-label="Pagination">
             <a href="index.html">&larr; Start</a>
             <a href="typography.html">Next: Type &rarr;</a>
           </nav>
@@ -301,5 +374,6 @@
     </div>
       <script src="js/kit-swatches.js"></script>
       <script src="js/kit-a11y.js"></script>
+      <script src="js/kit-nav.js"></script>
   </body>
 </html>

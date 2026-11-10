@@ -6,7 +6,7 @@
     <title data-brand-title="Pages">Pages — WP Product Talk Design System</title>
     <meta
       name="description"
-      content="Landing jobs composed from Pieces: hero, proof, card grid, split, quote, dark band, CTA, and alert."
+      content="Content patterns, service offers, and the eight page jobs."
     />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/cds.css" />
@@ -17,24 +17,106 @@
       <aside class="kit-sidebar">
         <div class="kit-sidebar__brand">
           <a class="kit-brand" href="index.html">
-            <img src="assets/mark.svg" alt="" width="40" height="40" />
-            <span data-brand="name">WP Product Talk</span>
+            <img src="assets/mark.svg" alt="" width="52" height="52" />
+            <span class="kit-brand__copy">
+              <span class="kit-brand__name" data-brand="name">WP Product Talk</span>
+              <span class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</span>
+            </span>
           </a>
-          <p class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</p>
         </div>
-                                        <nav class="kit-nav" aria-label="What the system does">
-          <a href="index.html">Start</a>
-          <a href="colors.html">Color</a>
-          <a href="typography.html">Type</a>
-          <a href="layout.html">Layout</a>
-          <a href="components.html">Pieces</a>
-          <a href="sections.html" aria-current="page">Pages</a>
-          <a href="the-site.html">The site</a>
+                                <nav class="kit-nav" aria-label="Catalog">
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="index.html">Overview</a>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Brand &amp; assets</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="media-kit.html#media-kit">Media Kit</a>
+            <a href="media-kit.html#logos">Logos &amp; icons</a>
+            <a href="media-kit.html#illustrations">Illustrations</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Tokens</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="colors.html">Color</a>
+            <a href="typography.html">Typography</a>
+            <a href="font-pairs.html">Font pairs</a>
+            <a href="layout.html#space">Space &amp; shape</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Components</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="components.html#inputs">Inputs &amp; controls</a>
+            <a href="components.html#data">Data &amp; display</a>
+            <a href="components.html#navigation">Navigation</a>
+            <a href="components.html#feedback">Feedback &amp; overlays</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group is-open">
+          <button class="kit-nav__toggle" type="button" aria-expanded="true">
+            <span>Patterns &amp; layout</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="layout.html#primitives">Primitives</a>
+            <a href="layout.html#proximity">Proximity</a>
+            <a href="sections.html#patterns">Content patterns</a>
+            <a href="sections.html#offers">Service offers</a>
+            <a href="sections.html#pages">Page jobs</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Showcase</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="showcase.html#landing">Landing</a>
+            <a href="showcase.html#plugin">Plugin page</a>
+            <a href="showcase.html#article">Article</a>
+            <a href="showcase.html#tool">Tool</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <a class="kit-nav__page" href="design-md.html">DESIGN.md</a>
+        </div>
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="lab/">Cover Generator</a>
+        </div>
         </nav>
-        <nav class="kit-nav kit-nav--more" aria-label="More">
-          <a href="media-kit.html">Assets</a>
-          <a href="design-md.html">Design.md</a>
-        </nav>
+        <a class="kit-yours" href="customize.html">
+          <!-- Lucide palette -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+          <span>Make it your own</span>
+        </a>
+
         <div class="kit-credit">
           <p class="kit-credit__line">
             <!-- Roots & Fruit mark: part of the credit, not part of the system. -->
@@ -59,16 +141,360 @@
       <main class="kit-main">
         <div class="kit-main__inner cds-stack cds-stack--lg">
           <header class="kit-page-head">
-            <p class="cds-meta">Step 6 of 7</p>
-            <h1>Pages</h1>
+            <p class="cds-meta">Patterns &amp; layout</p>
+            <h1>Patterns, offers, and page jobs</h1>
             <p class="cds-lede">
-              Eight jobs, composed from Pieces. A hero is Copy, Cluster, and Split,
-              not a new component. Do not invent a ninth. Next is the page.
+              Primitives live on <a href="layout.html#primitives">Layout</a>.
+              These are the organisms and the eight jobs. Do not invent a ninth.
+              A full page is the <a href="showcase.html">showcase</a>.
             </p>
           </header>
 
-          <section class="kit-section" id="hero">
-            <h2>Hero</h2>
+          <section class="kit-section" id="patterns">
+            <p class="cds-meta">Organisms</p>
+            <h2>Content patterns</h2>
+            <p class="cds-lede">Patterns an author drops in as one unit. Fills are classes on the same pattern.</p>
+
+            <h3>Folder tabs</h3>
+            <div class="cds-tabs" style="max-inline-size: 40rem">
+              <div class="cds-tabs__list" role="tablist" aria-label="Settings sections">
+                <button type="button" class="cds-tabs__tab is-current" role="tab" data-cds-tab="agents" aria-selected="true">
+                  <span class="cds-tabs__dot" aria-hidden="true"></span>Agents
+                </button>
+                <button type="button" class="cds-tabs__tab" role="tab" data-cds-tab="settings" aria-selected="false" tabindex="-1">
+                  <span class="cds-tabs__dot" aria-hidden="true"></span>Settings
+                </button>
+                <button type="button" class="cds-tabs__tab" role="tab" data-cds-tab="activity" aria-selected="false" tabindex="-1">
+                  <span class="cds-tabs__dot" aria-hidden="true"></span>Activity
+                </button>
+              </div>
+              <div class="cds-tabs__panel" role="tabpanel" data-cds-panel="agents"><p style="margin:0">The list of connected accounts.</p></div>
+              <div class="cds-tabs__panel" role="tabpanel" data-cds-panel="settings" hidden><p style="margin:0">Limits for the whole workspace.</p></div>
+              <div class="cds-tabs__panel" role="tabpanel" data-cds-panel="activity" hidden><p style="margin:0">A log of recent changes.</p></div>
+            </div>
+
+            <h3>Key takeaways</h3>
+            <aside class="cds-takeaways" style="max-inline-size: 28rem">
+              <h3 class="cds-takeaways__title">Key takeaways</h3>
+              <ol>
+                <li>Lead with one clear action the reader can take this week.</li>
+                <li>Name the constraint before you name the tactic.</li>
+                <li>Keep the list short enough to scan without scrolling twice.</li>
+              </ol>
+            </aside>
+
+            <h3>Citation</h3>
+            <p class="cds-prose">A passage from a document. A person stays a quote.</p>
+            <blockquote class="cds-cite">
+              <p>The column is the measure. The heading inherits that length.</p>
+              <cite>Layout notes</cite>
+            </blockquote>
+
+            <h3>Gallery</h3>
+            <div class="cds-gallery" style="max-inline-size: 40rem">
+              <figure class="cds-gallery__stage">
+                <div class="cds-gallery__head">
+                  <p class="cds-gallery__name">Places</p>
+                </div>
+                <div class="cds-gallery__view">
+                  <button type="button" class="cds-gallery__float" data-cds-gallery="prev" aria-label="Previous">
+                    <span class="cds-icon cds-icon--arrow" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" class="cds-gallery__open" data-cds-gallery="open" aria-label="Open the picture">
+                    <img class="cds-gallery__img" alt="" src="assets/media/card-1.jpg" width="800" height="600" />
+                  </button>
+                  <button type="button" class="cds-gallery__float cds-gallery__float--next" data-cds-gallery="next" aria-label="Next">
+                    <span class="cds-icon cds-icon--arrow" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <figcaption class="cds-gallery__bar">
+                  <span class="cds-gallery__count"></span>
+                  <span class="cds-gallery__caption"></span>
+                  <button type="button" class="cds-btn cds-btn--outline cds-btn--sm" data-cds-gallery="open">Open</button>
+                </figcaption>
+              </figure>
+              <div class="cds-gallery__strip">
+                <button type="button" class="cds-gallery__thumb" aria-current="true"><img src="assets/media/card-1.jpg" alt="A podcast microphone on a boom arm." width="800" height="600" /></button>
+                <button type="button" class="cds-gallery__thumb"><img src="assets/media/card-2.jpg" alt="A condenser microphone in a studio." width="800" height="600" /></button>
+                <button type="button" class="cds-gallery__thumb"><img src="assets/media/card-3.jpg" alt="A handheld microphone." width="800" height="600" /></button>
+              </div>
+              <dialog class="cds-gallery__dialog">
+                <img alt="" />
+                <p class="cds-gallery__dialog-caption"></p>
+                <form method="dialog"><button class="cds-btn cds-btn--ghost cds-btn--sm">Close</button></form>
+              </dialog>
+            </div>
+
+            <h3 id="post">Post card</h3>
+            <p class="cds-prose">Image, category, title, one line, date. The articles index repeats this. The featured story stays a split.</p>
+            <div class="cds-grid" style="--cds-grid-min: 16rem">
+              <article class="cds-post">
+                <img class="cds-post__media" src="assets/media/card-1.jpg" alt="A podcast microphone on a boom arm." width="800" height="600" />
+                <p class="cds-meta">Notes</p>
+                <h3 class="cds-post__title"><a href="#post">A named offer, written down</a></h3>
+                <p>Say what the work is, who it is for, and what they leave with.</p>
+                <p class="cds-meta">April 17, 2026</p>
+              </article>
+              <article class="cds-post">
+                <img class="cds-post__media" src="assets/media/card-2.jpg" alt="A condenser microphone in a studio." width="800" height="600" />
+                <p class="cds-meta">Proof</p>
+                <h3 class="cds-post__title"><a href="#post">A number you can check</a></h3>
+                <p>The metric sits on the page. It is not a slide in a deck.</p>
+                <p class="cds-meta">April 2, 2026</p>
+              </article>
+            </div>
+
+            <h3 id="facts">Fact list</h3>
+            <p class="cds-prose">Label on the left, value on the right. A title bar is the download card. Leave the title off for case-study meta.</p>
+            <div class="cds-cluster" style="align-items: start">
+              <div class="cds-facts">
+                <p class="cds-facts__title">Theme details</p>
+                <dl>
+                  <div><dt>Downloads</dt><dd>12</dd></div>
+                  <div><dt>Version</dt><dd>1.4</dd></div>
+                  <div><dt>Rating</dt><dd>4.9</dd></div>
+                  <div><dt>File size</dt><dd>2 MB</dd></div>
+                </dl>
+              </div>
+              <dl class="cds-facts">
+                <div><dt>Client</dt><dd>Northwind</dd></div>
+                <div><dt>Date</dt><dd>May 2026</dd></div>
+                <div><dt>Services</dt><dd>Brand, type</dd></div>
+                <div><dt>Visit</dt><dd><a href="#facts">example.com</a></dd></div>
+              </dl>
+            </div>
+
+            <h3 id="stats">Stat row</h3>
+            <p class="cds-prose">Four display figures. The paper proof grid on this page stays five, centered, and smaller. This row is the dark band.</p>
+            <div class="cds-surface cds-surface--dark">
+              <div class="cds-stats">
+                <div class="cds-stat">
+                  <p class="cds-stat__value">140+</p>
+                  <p class="cds-meta">Projects</p>
+                </div>
+                <div class="cds-stat">
+                  <p class="cds-stat__value">98%</p>
+                  <p class="cds-meta">Kept</p>
+                </div>
+                <div class="cds-stat">
+                  <p class="cds-stat__value">12</p>
+                  <p class="cds-meta">Years</p>
+                </div>
+                <div class="cds-stat">
+                  <p class="cds-stat__value">4</p>
+                  <p class="cds-meta">People</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="episode">Episode row</h3>
+            <p class="cds-prose">A square cover, a kicker, a title, and one play button. A show page stacks these.</p>
+            <div class="cds-episodes">
+              <article class="cds-episode">
+                <img class="cds-episode__thumb" src="assets/media/hero.jpg" alt="" width="320" height="320" />
+                <div>
+                  <p class="cds-meta cds-episode__kicker">Episode 20 · 45 min</p>
+                  <h3 class="cds-episode__title">The offer, said out loud</h3>
+                  <p>What the work is, who it is for, and what they leave with.</p>
+                  <a class="cds-btn cds-btn--primary cds-btn--sm cds-episode__play" href="#episode"><span class="cds-icon cds-icon--play" aria-hidden="true"></span>Play</a>
+                </div>
+              </article>
+              <article class="cds-episode">
+                <img class="cds-episode__thumb" src="assets/media/split.jpg" alt="" width="320" height="320" />
+                <div>
+                  <p class="cds-meta cds-episode__kicker">Episode 19 · 42 min</p>
+                  <h3 class="cds-episode__title">A number you can count</h3>
+                  <p>The figure on the page, and the notes that match it.</p>
+                  <a class="cds-btn cds-btn--primary cds-btn--sm cds-episode__play" href="#episode"><span class="cds-icon cds-icon--play" aria-hidden="true"></span>Play</a>
+                </div>
+              </article>
+            </div>
+
+            <h3 id="steps">Steps</h3>
+            <p class="cds-prose">A mark on the left, the write-up on the right. The mark is a step number or a year. Same row.</p>
+            <ol class="cds-steps">
+              <li class="cds-step">
+                <p class="cds-step__mark">01</p>
+                <div>
+                  <h3 class="cds-step__title">Book a conversation</h3>
+                  <p>One call to name the offer and the number you are watching.</p>
+                </div>
+              </li>
+              <li class="cds-step">
+                <p class="cds-step__mark">02</p>
+                <div>
+                  <h3 class="cds-step__title">Write the page</h3>
+                  <p>The work, who it is for, and what they leave with. One paragraph is enough.</p>
+                </div>
+              </li>
+              <li class="cds-step">
+                <p class="cds-step__mark">03</p>
+                <div>
+                  <h3 class="cds-step__title">Put the number where they can see it</h3>
+                  <p>It stays on the page. It does not move into a deck.</p>
+                </div>
+              </li>
+            </ol>
+            <ol class="cds-steps">
+              <li class="cds-step">
+                <p class="cds-step__mark">2024</p>
+                <div>
+                  <p>Started with one offer and a single page.</p>
+                </div>
+              </li>
+              <li class="cds-step">
+                <p class="cds-step__mark">2026</p>
+                <div>
+                  <p>The number is on the page, and the notes match it.</p>
+                </div>
+              </li>
+            </ol>
+
+            <h3 id="people">People</h3>
+            <p class="cds-prose">A square slot, a name, a role. Use a photo when you have a portrait. The avatar fills the slot until then. The cluster is one lead picture and two smaller ones.</p>
+            <div class="cds-grid" style="--cds-grid-min: 12rem">
+              <article class="cds-person">
+                <span class="cds-avatar" role="img" aria-label="Jordan Lee">JL</span>
+                <h3 class="cds-person__name">Jordan Lee</h3>
+                <p class="cds-person__role">Notes</p>
+              </article>
+              <article class="cds-person">
+                <span class="cds-avatar" role="img" aria-label="Alex Kim">AK</span>
+                <h3 class="cds-person__name">Alex Kim</h3>
+                <p class="cds-person__role">Proof</p>
+              </article>
+              <article class="cds-person">
+                <span class="cds-avatar" role="img" aria-label="Mina Cole">MC</span>
+                <h3 class="cds-person__name">Mina Cole</h3>
+                <p class="cds-person__role">Type</p>
+              </article>
+            </div>
+            <div class="cds-shots">
+              <img class="cds-shots__lead" src="assets/media/hero.jpg" alt="A studio microphone with headphones." width="960" height="720" />
+              <div class="cds-shots__side">
+                <img src="assets/media/card-1.jpg" alt="A podcast microphone on a boom arm." width="640" height="360" />
+                <img src="assets/media/card-3.jpg" alt="A handheld microphone." width="640" height="360" />
+              </div>
+            </div>
+
+            <h3 id="bento">Bento</h3>
+            <p class="cds-prose">Three equal cells, then two that share the row. A plain card grid does not need this.</p>
+            <div class="cds-bento">
+              <article class="cds-card">
+                <h3 class="cds-card__title">The offer</h3>
+                <p>Name the work, the person, and what they leave with.</p>
+                <img src="assets/media/card-1.jpg" alt="" width="640" height="360" />
+              </article>
+              <article class="cds-card">
+                <h3 class="cds-card__title">The number</h3>
+                <p>A figure they can check without another tool.</p>
+                <img src="assets/media/card-2.jpg" alt="" width="640" height="360" />
+              </article>
+              <article class="cds-card">
+                <h3 class="cds-card__title">The next step</h3>
+                <p>One action. The page says what it is.</p>
+                <img src="assets/media/card-3.jpg" alt="" width="640" height="360" />
+              </article>
+              <article class="cds-card cds-bento__wide">
+                <h3 class="cds-card__title">The notes</h3>
+                <p>What happened between the calls, written where the next person can find it.</p>
+                <img src="assets/media/split.jpg" alt="" width="960" height="540" />
+              </article>
+              <article class="cds-card cds-bento__wide">
+                <h3 class="cds-card__title">The room</h3>
+                <p>The same work, shown. No second system for the pictures.</p>
+                <img src="assets/media/hero.jpg" alt="" width="960" height="540" />
+              </article>
+            </div>
+          </section>
+
+          <section class="kit-section" id="offers">
+            <h2>Service offers</h2>
+            <p class="cds-lede">One engagement, the width of the column. White, panel, and dark. The quote band uses the deep panel, quieter than the soft primary. A stack of these is not a ninth page job.</p>
+            <div class="cds-stack cds-stack--lg">
+              <article class="cds-offer">
+                <div class="cds-offer__main">
+                  <p class="cds-offer__eyebrow">For a founder working alone</p>
+                  <div class="cds-offer__copy">
+                    <h3 class="cds-offer__title">Working sessions</h3>
+                    <p class="cds-offer__lede">A sounding board and a clear next step, for someone building without a team.</p>
+                    <ul>
+                      <li>Weekly sessions for six weeks</li>
+                      <li>Notes between calls</li>
+                    </ul>
+                  </div>
+                  <div class="cds-offer__price">
+                    <p class="cds-offer__amount">€1,200</p>
+                    <p class="cds-offer__cadence">Flat rate · six weeks</p>
+                    <button type="button" class="cds-btn cds-btn--primary cds-btn--sm">Book a call</button>
+                  </div>
+                </div>
+                <div class="cds-offer__band">
+                  <img class="cds-offer__portrait" src="assets/mark.svg" alt="" width="72" height="72" />
+                  <div>
+                    <p class="cds-offer__quote">The work moved in the weeks between the calls.</p>
+                    <p class="cds-offer__by"><span class="cds-offer__name">A founder</span> Studio</p>
+                  </div>
+                </div>
+              </article>
+              <article class="cds-offer cds-offer--panel">
+                <div class="cds-offer__main">
+                  <p class="cds-offer__eyebrow">For a small team</p>
+                  <div class="cds-offer__copy">
+                    <h3 class="cds-offer__title">Team sessions</h3>
+                    <p class="cds-offer__lede">Strategy with the team, and one shippable piece between meetings.</p>
+                    <ul>
+                      <li>Two working sessions a month</li>
+                      <li>A shared channel</li>
+                    </ul>
+                  </div>
+                  <div class="cds-offer__price">
+                    <p class="cds-offer__amount">€2,000</p>
+                    <p class="cds-offer__cadence">Twice a month</p>
+                    <button type="button" class="cds-btn cds-btn--primary cds-btn--sm">Book a call</button>
+                  </div>
+                </div>
+                <div class="cds-offer__band">
+                  <img class="cds-offer__portrait" src="assets/mark.svg" alt="" width="72" height="72" />
+                  <div>
+                    <p class="cds-offer__quote">We left knowing what to build next.</p>
+                    <p class="cds-offer__by"><span class="cds-offer__name">A product lead</span> Studio</p>
+                  </div>
+                </div>
+              </article>
+              <article class="cds-offer cds-offer--dark">
+                <div class="cds-offer__main">
+                  <p class="cds-offer__eyebrow">For a team ready to execute</p>
+                  <div class="cds-offer__copy">
+                    <h3 class="cds-offer__title">Embedded lead</h3>
+                    <p class="cds-offer__lede">Hands-on leadership, one lever at a time, with a cap on concurrent clients.</p>
+                    <ul>
+                      <li>Embedded with the team</li>
+                      <li>Time-boxed</li>
+                    </ul>
+                  </div>
+                  <div class="cds-offer__price">
+                    <p class="cds-offer__amount">From €4,200</p>
+                    <p class="cds-offer__cadence">1, 3, or 6 months</p>
+                    <button type="button" class="cds-btn cds-btn--primary cds-btn--sm">Book a call</button>
+                  </div>
+                </div>
+                <div class="cds-offer__band">
+                  <img class="cds-offer__portrait" src="assets/mark.svg" alt="" width="72" height="72" />
+                  <div>
+                    <p class="cds-offer__quote">They fit the team and brought a different read.</p>
+                    <p class="cds-offer__by"><span class="cds-offer__name">A founder</span> Studio</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="kit-section" id="pages">
+            <p class="cds-meta">Pages</p>
+            <h2>Page jobs</h2>
+            <p class="cds-lede">Eight landing jobs. A hero is Copy plus Split, not a new component.</p>
+            <h3 id="hero">Hero</h3>
             <p class="cds-prose">Pill, display title, lede, one primary, a small proof cluster, media on the right. Paper. Copy column is .cds-copy (proximity, not an even stack). A column without media is still legal. Not a page.</p>
             <div class="kit-specimen">
               <div class="cds-split">
@@ -84,7 +510,7 @@
                     <p class="cds-meta">14-day guarantee</p>
                   </div>
                 </div>
-                <img src="assets/media/hero.jpg" alt="Mountain landscape" width="800" height="600" />
+                  <img class="cds-frame" src="assets/media/hero.jpg" alt="A studio microphone with headphones." width="800" height="600" />
               </div>
             </div>
           </section>
@@ -130,7 +556,7 @@
               </div>
               <div class="cds-surface cds-surface--tint">
                 <h3>Type scale</h3>
-                <p>One sans family for titles and reading. No third family.</p>
+                <p>Display serif for titles. Body sans for reading. No third family.</p>
                 <a class="cds-btn cds-btn--outline cds-btn--sm" href="typography.html">See type</a>
               </div>
               <div class="cds-surface cds-surface--dark">
@@ -143,7 +569,7 @@
 
           <section class="kit-section" id="split">
             <h2>Split</h2>
-            <p class="cds-prose">Copy plus media. .cds-split wraps when a track cannot hold the min. WordPress maps this to core/columns.</p>
+            <p class="cds-prose">Copy plus media. .cds-split wraps when a track cannot hold the min. WordPress maps this to a Switcher Group, not core/columns.</p>
             <div class="kit-specimen" style="background: var(--cds-paper-deep)">
               <div class="cds-split">
                 <div class="cds-copy">
@@ -153,17 +579,52 @@
                     <button type="button" class="cds-btn cds-btn--primary">See the catalog</button>
                   </div>
                 </div>
-                <img src="assets/mark.svg" alt="WP Product Talk mark" width="240" height="240" />
+                <img src="assets/mark.svg" alt="Example Brand mark" width="240" height="240" />
               </div>
             </div>
           </section>
 
           <section class="kit-section" id="quote">
             <h2>Quote</h2>
-            <p class="cds-prose">One attribution. Surface or a row. Not a reviews carousel.</p>
-            <div class="cds-surface cds-stack cds-stack--sm">
-              <p class="cds-lede">The setup was straightforward. When we needed a related fix, the team answered immediately.</p>
-              <p class="cds-meta">Store owner</p>
+            <p class="cds-prose">Words, a mark, and a person. Leave the photo out, the title out, or both, and the row closes up. A document passage is <code>.cds-cite</code>. A row of reviews is <code>.cds-review</code>.</p>
+            <div class="cds-grid cds-grid--two">
+              <figure class="cds-quote">
+                <blockquote>
+                  <p>The setup was straightforward. When we needed a related fix, the team answered immediately.</p>
+                </blockquote>
+                <figcaption class="cds-quote__who">
+                  <span class="cds-quote__id"><span class="cds-quote__name">A store owner</span></span>
+                </figcaption>
+              </figure>
+              <figure class="cds-quote">
+                <blockquote>
+                  <p>The work moved in the weeks between the calls.</p>
+                </blockquote>
+                <figcaption class="cds-quote__who">
+                  <span class="cds-avatar cds-quote__avatar" role="img" aria-label="Alex Kim">AK</span>
+                  <span class="cds-quote__id"><span class="cds-quote__name">Alex Kim</span><span class="cds-quote__role">Proof</span></span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="cds-grid cds-grid--three" style="margin-block-start: var(--cds-space-5)">
+              <article class="cds-review">
+                <p class="cds-review__rating"><span class="cds-review__stars" aria-hidden="true"><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star"></span></span><span class="cds-review__score">4 out of 5</span></p>
+                <h3 class="cds-review__title">Clear and quick</h3>
+                <p class="cds-review__body">We shipped the page from the jobs on this catalog. No second theme.</p>
+                <footer class="cds-review__by"><span class="cds-review__name">Alex Kim</span><time class="cds-review__date" datetime="2026-01-20">January 20, 2026</time></footer>
+              </article>
+              <article class="cds-review">
+                <p class="cds-review__rating"><span class="cds-review__stars" aria-hidden="true"><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span></span><span class="cds-review__score">5 out of 5</span></p>
+                <h3 class="cds-review__title">Easy to hand off</h3>
+                <p class="cds-review__body">The contract named the pieces, so the next screen stayed on brand.</p>
+                <footer class="cds-review__by"><span class="cds-review__name">Sam Ortiz</span><time class="cds-review__date" datetime="2026-02-02">February 2, 2026</time></footer>
+              </article>
+              <article class="cds-review">
+                <p class="cds-review__rating"><span class="cds-review__stars" aria-hidden="true"><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star cds-review__star--on"></span><span class="cds-review__star"></span></span><span class="cds-review__score">4 out of 5</span></p>
+                <h3 class="cds-review__title">One accent, used once</h3>
+                <p class="cds-review__body">The call to action stayed rare. The rest of the page stayed quiet.</p>
+                <footer class="cds-review__by"><span class="cds-review__name">Riley Chen</span><time class="cds-review__date" datetime="2026-03-11">March 11, 2026</time></footer>
+              </article>
             </div>
           </section>
 
@@ -191,9 +652,216 @@
             </div>
           </section>
 
+          <section class="kit-section" id="show">
+            <h2>The show</h2>
+            <p class="cds-prose">
+              Header, hero, episode card, host bio, listen band, archive tools, and footer
+              from the Figma site. Buttons, pills, fields, and the transcript disclosure
+              stay the pieces this kit already had.
+            </p>
+
+            <header class="cds-show-header">
+              <img class="cds-show-header__mark" src="assets/mark.svg" alt="WP Product Talk" />
+              <nav class="cds-show-nav" aria-label="Show">
+                <details>
+                  <summary>Episodes</summary>
+                  <div class="cds-show-menu">
+                    <a href="sections.html#show" aria-current="page">All episodes</a>
+                    <a href="sections.html#show">Product Marketing</a>
+                    <a href="sections.html#show">Business</a>
+                  </div>
+                </details>
+                <a href="sections.html#show">Subscribe</a>
+                <a href="sections.html#show">Blog</a>
+              </nav>
+            </header>
+
+            <section class="cds-show-hero" aria-label="Hero">
+              <div class="cds-soundwave" aria-hidden="true"></div>
+              <h2>A WordPress podcast for product owners, by WordPress product owners.</h2>
+              <div class="cds-host-row" data-host-row>
+                <div class="cds-host-slot" data-host="matt">
+                <div class="cds-host__sheet">
+                <article class="cds-host">
+                  <button type="button" class="cds-host__toggle">
+                    <span class="cds-host__name">Matt Cromwell</span>
+                    <img class="cds-host__photo" src="assets/people/matt-cromwell.png" alt="" />
+                  </button>
+                </article>
+                <div class="cds-host__swap" aria-hidden="true">
+                  <p class="cds-host__bio">Matt is co-founder of GiveWP and Senior Director of Customer Experience at StellarWP.</p>
+                  <ul class="cds-host__social">
+                    <li><a href="https://wpproducttalk.com/" aria-label="Matt Cromwell on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 1h-2.2l-6.7 8.1L8.2 1H1.5l8.1 12.2L1.5 23h2.2l7.1-8.6L15.8 23h6.7z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Matt Cromwell on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.3a2.2 2.2 0 1 0 .1 4.4 2.2 2.2 0 0 0-.1-4.4ZM3 9h3.4v12H3V9Zm6.2 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5V21h-3.4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21H9.2V9Z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Matt Cromwell on WordPress"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2Zm-1.2 15.4-1.6-4.6-1.7 4.6H5.8l3.5-8.6h1.6l1.5 4.4 1.4-4.4h1.6l-3.4 8.6h-1.2Z"/></svg></a></li>
+                  </ul>
+                  <a class="cds-host__cta" href="sections.html#show">See all of Matt's episodes</a>
+                </div>
+                </div>
+                </div>
+                <div class="cds-host-slot" data-host="katie">
+                <div class="cds-host__sheet">
+                <article class="cds-host">
+                  <button type="button" class="cds-host__toggle">
+                    <span class="cds-host__name">Katie Keith</span>
+                    <img class="cds-host__photo" src="assets/people/katie-keith.png" alt="" />
+                  </button>
+                </article>
+                <div class="cds-host__swap" aria-hidden="true">
+                  <p class="cds-host__bio">Katie is CEO and founder of Barn2 Plugins.</p>
+                  <ul class="cds-host__social">
+                    <li><a href="https://wpproducttalk.com/" aria-label="Katie Keith on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 1h-2.2l-6.7 8.1L8.2 1H1.5l8.1 12.2L1.5 23h2.2l7.1-8.6L15.8 23h6.7z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Katie Keith on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.3a2.2 2.2 0 1 0 .1 4.4 2.2 2.2 0 0 0-.1-4.4ZM3 9h3.4v12H3V9Zm6.2 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5V21h-3.4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21H9.2V9Z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Katie Keith on WordPress"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2Zm-1.2 15.4-1.6-4.6-1.7 4.6H5.8l3.5-8.6h1.6l1.5 4.4 1.4-4.4h1.6l-3.4 8.6h-1.2Z"/></svg></a></li>
+                  </ul>
+                  <a class="cds-host__cta" href="sections.html#show">See all of Katie's episodes</a>
+                </div>
+                </div>
+                </div>
+                <div class="cds-host-slot" data-host="zack" data-side="end">
+                <div class="cds-host__sheet">
+                <article class="cds-host">
+                  <button type="button" class="cds-host__toggle">
+                    <span class="cds-host__name">Zack Katz</span>
+                    <img class="cds-host__photo" src="assets/people/zack-katz.png" alt="" />
+                  </button>
+                </article>
+                <div class="cds-host__swap" aria-hidden="true">
+                  <p class="cds-host__bio">Zack is founder of GravityKit.</p>
+                  <ul class="cds-host__social">
+                    <li><a href="https://wpproducttalk.com/" aria-label="Zack Katz on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 1h-2.2l-6.7 8.1L8.2 1H1.5l8.1 12.2L1.5 23h2.2l7.1-8.6L15.8 23h6.7z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Zack Katz on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.3a2.2 2.2 0 1 0 .1 4.4 2.2 2.2 0 0 0-.1-4.4ZM3 9h3.4v12H3V9Zm6.2 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5V21h-3.4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21H9.2V9Z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Zack Katz on WordPress"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2Zm-1.2 15.4-1.6-4.6-1.7 4.6H5.8l3.5-8.6h1.6l1.5 4.4 1.4-4.4h1.6l-3.4 8.6h-1.2Z"/></svg></a></li>
+                  </ul>
+                  <a class="cds-host__cta" href="sections.html#show">See all of Zack's episodes</a>
+                </div>
+                </div>
+                </div>
+                <div class="cds-host-slot" data-host="ian" data-side="end">
+                <div class="cds-host__sheet">
+                <article class="cds-host">
+                  <button type="button" class="cds-host__toggle">
+                    <span class="cds-host__name">Ian Misner</span>
+                    <img class="cds-host__photo" src="assets/people/ian-misner.png" alt="" />
+                  </button>
+                </article>
+                <div class="cds-host__swap" aria-hidden="true">
+                  <p class="cds-host__bio">Ian is co-founder and GM of Kestrel.</p>
+                  <ul class="cds-host__social">
+                    <li><a href="https://wpproducttalk.com/" aria-label="Ian Misner on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.7 10.3 22.4 1h-2.2l-6.7 8.1L8.2 1H1.5l8.1 12.2L1.5 23h2.2l7.1-8.6L15.8 23h6.7z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Ian Misner on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.7 3.3a2.2 2.2 0 1 0 .1 4.4 2.2 2.2 0 0 0-.1-4.4ZM3 9h3.4v12H3V9Zm6.2 0h3.3v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5V21h-3.4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21H9.2V9Z"/></svg></a></li>
+                    <li><a href="https://wpproducttalk.com/" aria-label="Ian Misner on WordPress"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .01 20.01A10 10 0 0 0 12 2Zm-1.2 15.4-1.6-4.6-1.7 4.6H5.8l3.5-8.6h1.6l1.5 4.4 1.4-4.4h1.6l-3.4 8.6h-1.2Z"/></svg></a></li>
+                  </ul>
+                  <a class="cds-host__cta" href="sections.html#show">See all of Ian's episodes</a>
+                </div>
+                </div>
+                </div>
+              </div>
+              <p>We go live every Wednesday at noon ET.</p>
+              <div class="cds-cluster" style="justify-content: center">
+                <a class="cds-btn cds-btn--accent" href="sections.html#show">Watch on YouTube</a>
+                <a class="cds-btn cds-btn--outline" href="sections.html#show">See latest episodes</a>
+              </div>
+            </section>
+
+            <div class="cds-episode-grid">
+              <article class="cds-episode-card">
+                <div class="cds-episode-card__media">
+                  <a class="cds-episode-card__play" href="sections.html#show">Play</a>
+                </div>
+                <p class="cds-episode-card__kicker">Episode 025</p>
+                <h3 class="cds-episode-card__title"><a href="sections.html#show">Turning first-time buyers into loyal customers</a></h3>
+                <p class="cds-episode-card__meta">With Mark Zahra · Aired Oct 21, 2025</p>
+                <p>How to onboard new customers and keep them.</p>
+                <p><a class="cds-btn cds-btn--outline cds-btn--sm" href="sections.html#show">Go to episode</a></p>
+              </article>
+            </div>
+
+            <article class="cds-host-bio">
+              <img src="assets/people/katie-keith.png" alt="" />
+              <div>
+                <p class="cds-meta">Host</p>
+                <h3>Katie Keith</h3>
+                <p>CEO and founder of Barn2 Plugins.</p>
+                <p><a href="sections.html#show">See all episodes with Katie</a></p>
+              </div>
+            </article>
+
+            <section class="cds-listen">
+              <img src="assets/illustrations/microphone.svg" alt="" />
+              <div>
+                <p>This is WP Product Talk. Each week an experienced WordPress product owner talks through what has worked, what has failed, and what they would do again.</p>
+                <ul class="cds-platforms">
+                  <li><a href="https://wpproducttalk.com/">YouTube</a></li>
+                  <li><a href="https://wpproducttalk.com/">Apple Podcasts</a></li>
+                  <li><a href="https://wpproducttalk.com/">Spotify</a></li>
+                  <li><a href="https://wpproducttalk.com/">Pocket Casts</a></li>
+                  <li><a href="https://wpproducttalk.com/">Podchaser</a></li>
+                  <li><a href="https://wpproducttalk.com/">RSS</a></li>
+                </ul>
+              </div>
+            </section>
+
+            <form class="cds-filter-bar" action="sections.html" method="get">
+              <label class="cds-field">
+                <span>Search</span>
+                <input class="cds-input" type="search" name="q" placeholder="Search episodes" />
+              </label>
+              <label class="cds-field">
+                <span>Topic</span>
+                <select class="cds-select cds-select--filter" name="topic">
+                  <option>Any topic</option>
+                  <option>Product marketing</option>
+                </select>
+              </label>
+              <label class="cds-field">
+                <span>Guest</span>
+                <select class="cds-select cds-select--filter" name="guest">
+                  <option>Any guest</option>
+                </select>
+              </label>
+              <button class="cds-btn cds-btn--primary" type="submit">Search</button>
+            </form>
+
+            <nav aria-label="Episodes pages">
+              <ol class="cds-pager">
+                <li><a href="sections.html#show" aria-label="Previous">‹</a></li>
+                <li><a href="sections.html#show" aria-current="page">1</a></li>
+                <li><a href="sections.html#show">2</a></li>
+                <li><a href="sections.html#show">3</a></li>
+                <li><a href="sections.html#show" aria-label="Next">›</a></li>
+              </ol>
+            </nav>
+
+            <footer class="cds-show-footer">
+              <div>
+                <h3>Subscribe and follow</h3>
+                <ul class="cds-platforms">
+                  <li><a href="https://wpproducttalk.com/">YouTube</a></li>
+                  <li><a href="https://wpproducttalk.com/">X</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Links</h3>
+                <ul>
+                  <li><a href="sections.html#show">About</a></li>
+                  <li><a href="sections.html#show">Contact</a></li>
+                  <li><a href="sections.html#show">Editorial policies</a></li>
+                </ul>
+              </div>
+              <div>
+                <h3>Listen</h3>
+                <ul>
+                  <li><a href="https://wpproducttalk.com/">Apple Podcasts</a></li>
+                  <li><a href="https://wpproducttalk.com/">Spotify</a></li>
+                </ul>
+              </div>
+            </footer>
+          </section>
+
           <section class="kit-section" id="alert">
             <h2>Alert</h2>
-            <p class="cds-prose">One status note on a landing. Tones and look live on <a href="components.html#alerts">Pieces</a>. Never a hero.</p>
+            <p class="cds-prose">One status note on a landing. Tones and look live on <a href="components.html#feedback">Feedback</a>. Never a hero.</p>
             <div class="cds-alert cds-alert--info">
               <strong>Heads up.</strong>
               This is a status note, not a hero. Swap the fill if the tone changes.
@@ -222,12 +890,14 @@
             </div>
           </section>
 
-                                                  <nav class="kit-pager" aria-label="Pagination">
-            <a href="components.html">&larr; Pieces</a>
+                                        <nav class="kit-pager" aria-label="Pagination">
+            <a href="components.html">&larr; Components</a>
             <a href="the-site.html">Next: The site &rarr;</a>
           </nav>
         </div>
       </main>
     </div>
+    <script src="js/kit-widgets.js"></script>
+      <script src="js/kit-nav.js"></script>
   </body>
 </html>

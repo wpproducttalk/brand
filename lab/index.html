@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      if (location.pathname.endsWith("/lab")) {
+        history.replaceState(null, "", location.pathname + "/" + location.search + location.hash);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-brand-title="Cover Generator">Cover Generator — WP Product Talk Design System</title>
+    <meta name="description" content="Build WP Product Talk episode covers: title, guests, co-hosts, background, and export a 2560×1440 PNG." />
+    <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/cds.css" />
+    <link rel="stylesheet" href="../css/kit.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div class="kit-shell">
+      <aside class="kit-sidebar">
+        <div class="kit-sidebar__brand">
+          <a class="kit-brand" href="../index.html">
+            <img src="../assets/mark.svg" alt="" width="52" height="52" />
+            <span class="kit-brand__copy">
+              <span class="kit-brand__name" data-brand="name">WP Product Talk</span>
+              <span class="kit-sidebar__subtitle" data-brand="tagline">Weekly insights for WordPress product owners</span>
+            </span>
+          </a>
+        </div>
+                                <nav class="kit-nav" aria-label="Catalog">
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="../index.html">Overview</a>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Brand &amp; assets</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="../media-kit.html#media-kit">Media Kit</a>
+            <a href="../media-kit.html#logos">Logos &amp; icons</a>
+            <a href="../media-kit.html#illustrations">Illustrations</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Tokens</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="../colors.html">Color</a>
+            <a href="../typography.html">Typography</a>
+            <a href="../font-pairs.html">Font pairs</a>
+            <a href="../layout.html#space">Space &amp; shape</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Components</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="../components.html#inputs">Inputs &amp; controls</a>
+            <a href="../components.html#data">Data &amp; display</a>
+            <a href="../components.html#navigation">Navigation</a>
+            <a href="../components.html#feedback">Feedback &amp; overlays</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Patterns &amp; layout</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="../layout.html#primitives">Primitives</a>
+            <a href="../layout.html#proximity">Proximity</a>
+            <a href="../sections.html#patterns">Content patterns</a>
+            <a href="../sections.html#offers">Service offers</a>
+            <a href="../sections.html#pages">Page jobs</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <button class="kit-nav__toggle" type="button" aria-expanded="false">
+            <span>Showcase</span>
+            <svg class="kit-nav__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M4.25 2.25 8 6 4.25 9.75" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="kit-nav__sub">
+            <div class="kit-nav__sub-inner">
+<a href="../showcase.html#landing">Landing</a>
+            <a href="../showcase.html#plugin">Plugin page</a>
+            <a href="../showcase.html#article">Article</a>
+            <a href="../showcase.html#tool">Tool</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-nav__group">
+          <a class="kit-nav__page" href="../design-md.html">DESIGN.md</a>
+        </div>
+                <div class="kit-nav__group">
+          <a class="kit-nav__page" href="./" aria-current="page">Cover Generator</a>
+        </div>
+        </nav>
+        <a class="kit-yours" href="../customize.html">
+          <!-- Lucide palette -->
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+          </svg>
+          <span>Make it your own</span>
+        </a>
+
+        <div class="kit-credit">
+          <p class="kit-credit__line">
+            <!-- Roots & Fruit mark: part of the credit, not part of the system. -->
+            <svg class="kit-credit__mark" viewBox="0 0 227 222" aria-hidden="true" focusable="false">
+              <path fill="#B4B865" d="M4.21125 77.5705C12.5801 88.0863 48.7496 81.0849 72.0102 61.8993C96.2827 41.8797 105.787 18.3456 102.012 3.9872C99.3868 -6.00898 54.575 5.49141 32.2033 25.6068C14.4672 41.5515 -4.15764 67.0547 4.21125 77.5705Z" />
+              <path fill="#62744D" d="M6.4677 95.2245C11.8282 93.5288 22.932 91.7784 29.0582 91.2862C31.9983 91.04 32.2034 91.6007 29.2497 94.6501C24.026 100.024 12.8401 111.88 5.42843 117.528C2.98066 119.388 1.43543 117.405 1.32603 115.285C0.5329 111.224 0.820068 105.248 1.21663 101.706C1.95506 98.1098 3.21313 96.2774 6.4677 95.2518V95.2245Z" />
+              <path fill="#62744D" d="M12.9632 129.835C19.7731 112.646 54.4247 87.7444 69.9318 76.5722C72.0377 75.0543 78.7382 71.5536 80.1878 73.9467C86.0132 83.519 74.0478 113.425 68.6463 125.623C62.7115 139.038 51.7445 165.936 41.7346 177.97C39.9432 180.13 37.1673 178.421 35.1298 176.479C25.0379 166.839 18.2963 156.473 14.8229 149.171C12.717 144.74 10.912 134.977 12.9495 129.835H12.9632Z" />
+              <path fill="#89866D" d="M74.1162 135.578C75.9896 131.367 79.6681 129.985 81.1587 137.192C84.1944 151.906 82.9364 178.271 82.5808 189.251C82.4304 193.914 80.051 202.092 74.5128 200.82C70.5335 199.904 64.1474 196.307 61.0159 193.832C57.1733 190.81 56.2708 185.409 56.8998 181.785C58.6092 171.912 70.0001 144.809 74.1162 135.578Z" />
+              <path fill="#505A49" d="M99.5784 66.6855C104.255 53.8313 114.019 53.1613 124.671 60.108C136.049 67.5196 143.542 77.9807 144.691 97.1663C145.512 110.759 143.31 130.136 140.452 158.087C139.057 171.679 140.302 191.002 142.517 204.088C143.16 207.849 127.543 216.573 119.831 220.635C117.164 222.043 113.992 222.112 111.243 220.867C103.435 217.312 88.9806 210.31 90.2523 204.649C99.6878 162.887 88.7208 143.25 88.7891 124.406C88.8985 94.6912 92.1531 87.0334 99.5511 66.6992L99.5784 66.6855Z" />
+              <path fill="#89866D" d="M155.097 105.549C155.467 93.0775 149.122 76.0389 164.82 99.4089C176.567 116.885 180.313 172.308 179.042 185.258C178.796 187.733 174.064 191.344 164.068 196.061C153.224 201.176 148.643 203.514 148.862 183.33C148.944 175.467 154.332 131.202 155.097 105.549Z" />
+              <path fill="#62744D" d="M157.887 63.4856C165.066 74.8082 177.114 99.6688 181.189 115.012C185.701 131.982 187.534 156.897 188.067 169.847C188.313 176.042 189.352 178.134 192.88 174.948C201.208 167.413 210.808 155.352 217.194 135.811C219.724 128.085 218.302 114.984 212.121 105.781C200.511 88.4966 179.561 68.5179 162.728 60.8191C155.152 57.3594 157.518 62.8976 157.887 63.4856Z" />
+              <path fill="#B4B865" d="M148.397 2.94792C131.618 -2.04333 128.815 0.97877 127.447 10.0998C125.013 26.3589 135.037 33.415 142.736 36.0543C169.784 45.3393 180.286 53.9134 197.038 69.9947C211.916 84.2711 229.337 115.791 226.589 91.5187C224.072 69.311 216.114 53.298 199.403 35.4252C185.25 20.2874 164.437 7.72037 148.383 2.94792H148.397Z" />
+            </svg>
+            <span>A <strong>Roots &amp; Fruit</strong> system</span>
+          </p>
+          <a href="https://github.com/Roots-and-Fruit/design-system-template"
+            >Want to create your own design system?</a
+          >
+        </div>
+      </aside>
+      <main class="kit-main">
+        <div class="kit-main__inner kit-main__inner--wide cds-stack cds-stack--lg">
+          <header class="kit-page-head">
+            <p class="cds-meta">Lab</p>
+            <h1>Episode Cover Generator</h1>
+            <p class="cds-lede">
+              Compose a 16:9 episode cover from show details, co-hosts, guest cutout, and background.
+              Export a 2560×1440 PNG for YouTube and the site.
+            </p>
+          </header>
+
+          <section class="kit-section wppt-lab" aria-label="Cover generator">
+            <div class="wppt-lab__grid">
+              <aside class="wppt-lab__aside">
+                <div class="wppt-lab__sidebar">
+                  <div class="wppt-lab__tabs" role="tablist" aria-label="Cover settings">
+                    <button type="button" class="wppt-lab__tab is-active" role="tab" id="tab-btn-details" aria-selected="true" aria-controls="tab-panel-details" data-tab="details">Details</button>
+                    <button type="button" class="wppt-lab__tab" role="tab" id="tab-btn-background" aria-selected="false" aria-controls="tab-panel-background" data-tab="background" tabindex="-1">Background</button>
+                    <button type="button" class="wppt-lab__tab" role="tab" id="tab-btn-cohosts" aria-selected="false" aria-controls="tab-panel-cohosts" data-tab="cohosts" tabindex="-1">Co-hosts</button>
+                    <button type="button" class="wppt-lab__tab" role="tab" id="tab-btn-guest" aria-selected="false" aria-controls="tab-panel-guest" data-tab="guest" tabindex="-1">Guest</button>
+                  </div>
+
+                  <div class="wppt-lab__tab-panels">
+                    <section class="wppt-lab__tab-panel is-active" role="tabpanel" id="tab-panel-details" aria-labelledby="tab-btn-details">
+                      <div class="wppt-lab__field-row">
+                        <div class="cds-field wppt-lab__field--compact">
+                          <label for="episode">Episode #</label>
+                          <input id="episode" class="cds-input" type="text" value="214" />
+                        </div>
+                        <div class="cds-field">
+                          <label for="date">Air date</label>
+                          <input id="date" class="cds-input" type="text" value="Nov 18, 2026" />
+                        </div>
+                      </div>
+                      <div class="cds-field">
+                        <label for="title">Episode title</label>
+                        <input id="title" class="cds-input" type="text" value="Data-driven product decisions" />
+                      </div>
+                      <div class="cds-field">
+                        <label for="guestName">Guest name</label>
+                        <input id="guestName" class="cds-input" type="text" value="Derek Hinchcliffe" />
+                      </div>
+                    </section>
+
+                    <section class="wppt-lab__tab-panel" role="tabpanel" id="tab-panel-background" aria-labelledby="tab-btn-background" hidden>
+                      <p class="wppt-lab__subhead">Gradient</p>
+                      <p class="wppt-lab__panel-lede">Stripe colors on the card and brand rule.</p>
+                      <div class="wppt-lab__gradients" id="gradientPicker" role="radiogroup" aria-label="Background gradient"></div>
+                      <p class="wppt-lab__subhead">Overlay pattern</p>
+                      <p class="wppt-lab__panel-lede">Texture above the gradient.</p>
+                      <div class="wppt-lab__gradients wppt-lab__patterns" id="patternPicker" role="radiogroup" aria-label="Overlay pattern"></div>
+                    </section>
+
+                    <section class="wppt-lab__tab-panel" role="tabpanel" id="tab-panel-cohosts" aria-labelledby="tab-btn-cohosts" hidden>
+                      <p class="wppt-lab__panel-lede">Tap to include on the card.</p>
+                      <div class="wppt-lab__cohosts" id="cohostPicker" role="group" aria-label="Co-hosts"></div>
+                    </section>
+
+                    <section class="wppt-lab__tab-panel" role="tabpanel" id="tab-panel-guest" aria-labelledby="tab-btn-guest" hidden>
+                      <div class="cds-field">
+                        <label for="guestPhoto">Upload</label>
+                        <input id="guestPhoto" class="cds-input wppt-lab__file" type="file" accept="image/*" />
+                        <p class="wppt-lab__panel-lede">Already a cutout? <strong>Apply photo</strong> only.</p>
+                      </div>
+                      <div class="wppt-lab__guest-actions" id="guestActions">
+                        <button type="button" class="cds-btn cds-btn--secondary" id="btnApplyPhoto">Apply photo</button>
+                        <button type="button" class="cds-btn cds-btn--primary" id="btnCutoutLocal" hidden>Remove background</button>
+                      </div>
+                      <div class="wppt-lab__guest-placement">
+                        <p class="wppt-lab__subhead">Position on cover</p>
+                        <div class="wppt-lab__nudge">
+                          <label class="cds-meta" for="guestX">Left / right</label>
+                          <input id="guestX" class="cds-input wppt-lab__range" type="range" min="-160" max="160" step="4" value="0" />
+                          <output id="guestXVal" class="wppt-lab__nudge-val">0</output>
+                        </div>
+                        <div class="wppt-lab__nudge">
+                          <label class="cds-meta" for="guestY">Up / down</label>
+                          <input id="guestY" class="cds-input wppt-lab__range" type="range" min="-120" max="80" step="4" value="0" />
+                          <output id="guestYVal" class="wppt-lab__nudge-val">0</output>
+                        </div>
+                        <div class="wppt-lab__nudge">
+                          <label class="cds-meta" for="guestScale">Size</label>
+                          <input id="guestScale" class="cds-input wppt-lab__range" type="range" min="55" max="145" step="1" value="100" />
+                          <output id="guestScaleVal" class="wppt-lab__nudge-val">100%</output>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+
+                  <div class="wppt-lab__aside-foot">
+                    <button type="button" class="cds-btn cds-btn--primary wppt-lab__export" id="btnGeneratePng">Generate PNG (2560×1440)</button>
+                    <p id="status" class="wppt-lab__status" role="status">Loading preview…</p>
+                    <details id="debugDrawer" class="wppt-lab__debug" hidden>
+                      <summary class="wppt-lab__debug-summary">Diagnostics (local / ?debug=1)</summary>
+                      <div class="wppt-lab__debug-body">
+                        <div class="wppt-lab__debug-actions">
+                          <button type="button" class="cds-btn cds-btn--secondary wppt-lab__debug-btn" id="btnCopyDebug">Copy JSON report</button>
+                        </div>
+                        <img id="debugCutoutStages" class="wppt-lab__debug-img" alt="Cutout stages preview" hidden />
+                        <pre id="debugLog" class="wppt-lab__debug-pre">No diagnostics recorded yet.</pre>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+              </aside>
+
+              <div id="frames" class="wppt-lab__variants"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="../js/kit-nav.js"></script>
+    <script type="module" src="lab.js"></script>
+  </body>
+</html>

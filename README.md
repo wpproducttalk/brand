@@ -3,11 +3,11 @@
 The brand kit for [WP Product Talk](https://wpproducttalk.com): tokens, type,
 components, a browsable reference site, and a WordPress theme projection.
 
-The reference walk is Start, Color, Type, Layout, Pieces, Pages, then **The site**. Assets and Design.md sit under that walk.
+Rebased onto the current [Roots & Fruit Design System Template](https://github.com/Roots-and-Fruit/design-system-template) on 2026-10-15. This repo is the WP Product Talk identity, not a template for a different brand.
 
 **Live reference:** [brand.wpproducttalk.com](https://brand.wpproducttalk.com/)
 
-Forked from the [Roots & Fruit Design System Template](https://github.com/Roots-and-Fruit/design-system-template). This repo is the WP Product Talk identity, not a template for a different brand.
+**Cover Generator (local):** [`lab/`](lab/) — left nav → Cover Generator. See [`lab/README.md`](lab/README.md).
 
 ## Use it
 
@@ -25,13 +25,15 @@ npx --yes serve .
 
 ## For agents
 
-Point your agent at [`AGENTS.md`](AGENTS.md). Job A is building UI. The contract is [`DESIGN.md`](DESIGN.md). WordPress is a projection: [`WORDPRESS.md`](WORDPRESS.md).
+Point your agent at [`AGENTS.md`](AGENTS.md). Job A is building UI. The contract is [`DESIGN.md`](DESIGN.md). WordPress is a projection: [`WORDPRESS.md`](WORDPRESS.md). After `brand.json` edits, run `npm run customize`.
 
 You do not need a build step to view the site.
 
 ## Marks
 
-Logos and the square mark in `assets/` are WP Product Talk marks. They are **not** MIT-licensed. Use them to identify the show, following the [Media Kit](media-kit.html). Do not recolour, stretch, or invent a missing lockup. There is no light-background wordmark in this kit yet.
+Logos and the icon in `assets/` are WP Product Talk marks. They are **not** MIT-licensed. Use them to identify the show, following the [Media Kit](media-kit.html). Do not recolour, stretch, or invent a missing lockup.
+
+There is still no light-background wordmark (`wordmark.svg`) and no mono lockup (`wordmark-mono.svg`). Use the icon on light paper, and `wordmark-white.svg` on dark bands.
 
 The CSS, HTML, and compiler remain MIT (see [`LICENSE`](LICENSE)).
 

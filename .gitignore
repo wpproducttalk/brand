@@ -8,8 +8,13 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 
-# Maintainer-only notes: internal routing, not part of the public template.
+# Maintainer-only notes: internal routing, not part of the public kit.
 HUB-CONTEXT.md
 STATIC-FORMS.md
 DOGFOOD.md
 _preview/
+.spacefast/
+
+# Licensed Gotham cut from the live site. Local test only. Do not publish the binary.
+assets/fonts/*.woff
+assets/fonts/*.woff2
