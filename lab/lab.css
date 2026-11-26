@@ -20,7 +20,7 @@
 
 @media (min-width: 64rem) {
   .wppt-lab__grid {
-    grid-template-columns: minmax(22rem, 28rem) minmax(0, 1fr);
+    grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
     align-items: start;
   }
 }
@@ -530,4 +530,135 @@
   height: 720px;
   border: 0;
   transform-origin: 0 0;
+  pointer-events: none;
 }
+
+.wppt-lab__drag-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: grab;
+  touch-action: none;
+}
+
+.wppt-lab__drag-layer.is-dragging {
+  cursor: grabbing;
+}
+
+.wppt-lab__safe-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.wppt-lab__safe-guide[hidden] {
+  display: none;
+}
+
+.wppt-lab__safe-guide::after {
+  content: "Guest safe lane";
+  position: absolute;
+  left: 64.06%;
+  right: 1.875%;
+  top: 10%;
+  bottom: 0;
+  border: 2px dashed rgba(254, 208, 0, 0.85);
+  background: rgba(254, 208, 0, 0.08);
+  color: #fed000;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.5rem;
+}
+
+.wppt-lab__dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem;
+  border: 2px dashed var(--cds-rule);
+  border-radius: var(--cds-radius-md);
+  background: var(--cds-paper);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wppt-lab__dropzone:hover,
+.wppt-lab__dropzone:focus-visible,
+.wppt-lab__dropzone.is-dragover {
+  border-color: var(--cds-primary);
+  background: var(--cds-primary-soft);
+  outline: none;
+}
+
+.wppt-lab__file-hidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.wppt-lab__dropzone-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-lab__dropzone-sub {
+  font-size: 0.75rem;
+  color: var(--cds-ink-muted);
+  word-break: break-word;
+}
+
+.wppt-lab__placement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.wppt-lab__mini-actions {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.wppt-lab__mini-btn {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--cds-rule);
+  border-radius: var(--cds-radius-sm, 6px);
+  background: var(--cds-paper);
+  color: var(--cds-ink-deep);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wppt-lab__mini-btn:hover {
+  border-color: var(--cds-primary);
+  color: var(--cds-primary-deep);
+}
+
+.wppt-lab__toggle-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--cds-ink-muted);
+  cursor: pointer;
+}
+
+.wppt-lab__share {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+

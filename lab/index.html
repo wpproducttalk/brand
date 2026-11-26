@@ -200,37 +200,52 @@
 
                     <section class="wppt-lab__tab-panel" role="tabpanel" id="tab-panel-guest" aria-labelledby="tab-btn-guest" hidden>
                       <div class="cds-field">
-                        <label for="guestPhoto">Upload</label>
-                        <input id="guestPhoto" class="cds-input wppt-lab__file" type="file" accept="image/*" />
-                        <p class="wppt-lab__panel-lede">Already a cutout? <strong>Apply photo</strong> only.</p>
+                        <label for="guestPhoto">Guest portrait</label>
+                        <div class="wppt-lab__dropzone" id="guestDropzone" tabindex="0" role="button" aria-label="Drop a guest photo, paste from clipboard, or click to upload">
+                          <input id="guestPhoto" class="wppt-lab__file-hidden" type="file" accept="image/*" />
+                          <span class="wppt-lab__dropzone-title">Drop photo, paste (Ctrl+V), or browse</span>
+                          <span class="wppt-lab__dropzone-sub" id="guestFileName">Previews immediately · PNG, JPG, WebP</span>
+                        </div>
                       </div>
                       <div class="wppt-lab__guest-actions" id="guestActions">
-                        <button type="button" class="cds-btn cds-btn--secondary" id="btnApplyPhoto">Apply photo</button>
-                        <button type="button" class="cds-btn cds-btn--primary" id="btnCutoutLocal" hidden>Remove background</button>
+                        <button type="button" class="cds-btn cds-btn--primary" id="btnCutoutLocal" disabled>Remove background</button>
+                        <button type="button" class="cds-btn cds-btn--secondary" id="btnToggleOriginal" hidden aria-pressed="false">Show original</button>
                       </div>
                       <div class="wppt-lab__guest-placement">
-                        <p class="wppt-lab__subhead">Position on cover</p>
+                        <div class="wppt-lab__placement-head">
+                          <p class="wppt-lab__subhead">Position on cover</p>
+                          <div class="wppt-lab__mini-actions">
+                            <button type="button" class="wppt-lab__mini-btn" id="btnAutoFit">Auto-fit</button>
+                            <button type="button" class="wppt-lab__mini-btn" id="btnResetPlacement">Reset</button>
+                          </div>
+                        </div>
+                        <p class="wppt-lab__panel-lede">Drag directly on the preview or scroll to zoom.</p>
                         <div class="wppt-lab__nudge">
                           <label class="cds-meta" for="guestX">Left / right</label>
-                          <input id="guestX" class="cds-input wppt-lab__range" type="range" min="-160" max="160" step="4" value="0" />
+                          <input id="guestX" class="cds-input wppt-lab__range" type="range" min="-220" max="220" step="2" value="0" />
                           <output id="guestXVal" class="wppt-lab__nudge-val">0</output>
                         </div>
                         <div class="wppt-lab__nudge">
                           <label class="cds-meta" for="guestY">Up / down</label>
-                          <input id="guestY" class="cds-input wppt-lab__range" type="range" min="-120" max="80" step="4" value="0" />
+                          <input id="guestY" class="cds-input wppt-lab__range" type="range" min="-160" max="160" step="2" value="0" />
                           <output id="guestYVal" class="wppt-lab__nudge-val">0</output>
                         </div>
                         <div class="wppt-lab__nudge">
                           <label class="cds-meta" for="guestScale">Size</label>
-                          <input id="guestScale" class="cds-input wppt-lab__range" type="range" min="55" max="145" step="1" value="100" />
+                          <input id="guestScale" class="cds-input wppt-lab__range" type="range" min="50" max="180" step="1" value="100" />
                           <output id="guestScaleVal" class="wppt-lab__nudge-val">100%</output>
                         </div>
+                        <label class="wppt-lab__toggle-row" for="toggleSafeZone">
+                          <input id="toggleSafeZone" type="checkbox" />
+                          <span>Show safe-zone guide</span>
+                        </label>
                       </div>
                     </section>
                   </div>
 
                   <div class="wppt-lab__aside-foot">
                     <button type="button" class="cds-btn cds-btn--primary wppt-lab__export" id="btnGeneratePng">Generate PNG (2560×1440)</button>
+                    <button type="button" class="cds-btn cds-btn--secondary wppt-lab__share" id="btnCopyShareLink">Copy Share Link</button>
                     <p id="status" class="wppt-lab__status" role="status">Loading preview…</p>
                     <details id="debugDrawer" class="wppt-lab__debug" hidden>
                       <summary class="wppt-lab__debug-summary">Diagnostics (local / ?debug=1)</summary>

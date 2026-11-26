@@ -48,7 +48,9 @@ function preventTitleWidow(raw) {
   const segments = text.split(/\s*\|\s*/);
   return segments
     .map((seg) => {
-      const words = seg.trim().split(/\s+/);
+      // Keep hyphenated compound words (e.g. "Data-Driven") together on one line
+      const protectedHyphens = seg.trim().replace(/(?<=\S)-(?=\S)/g, "\u2011");
+      const words = protectedHyphens.split(/\s+/);
       if (words.length >= 4) {
         const last = words[words.length - 1];
         const prev = words[words.length - 2];
@@ -193,15 +195,16 @@ window.addEventListener("message", (event) => {
   if (data.guestOffset) {
     const canvas = document.querySelector("[data-asset-canvas]");
     if (canvas) {
-      const x = Number(data.guestOffset.x) || 0;
-      const y = Number(data.guestOffset.y) || 0;
-      const scale = Number(data.guestOffset.scale);
+      const clamp = (val, min, max, fallback) => {
+        const n = Number(val);
+        return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+      };
+      const x = clamp(data.guestOffset.x, -220, 220, 0);
+      const y = clamp(data.guestOffset.y, -160, 160, 0);
+      const scale = clamp(data.guestOffset.scale, 0.5, 1.8, 1);
       canvas.style.setProperty("--wppt-guest-x", `${x}px`);
       canvas.style.setProperty("--wppt-guest-y", `${y}px`);
-      canvas.style.setProperty(
-        "--wppt-guest-scale",
-        Number.isFinite(scale) && scale > 0 ? String(scale) : "1"
-      );
+      canvas.style.setProperty("--wppt-guest-scale", String(scale));
     }
   }
 
