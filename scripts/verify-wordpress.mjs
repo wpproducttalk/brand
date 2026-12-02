@@ -34,7 +34,15 @@ function json(rel) {
   }
 }
 
-const functions = read("wordpress/cds/functions.php");
+const functionsIncDir = join(root, "wordpress/cds/inc");
+const functionsInc = existsSync(functionsIncDir)
+  ? readdirSync(functionsIncDir)
+      .filter((f) => f.endsWith(".php"))
+      .sort()
+      .map((f) => read(`wordpress/cds/inc/${f}`))
+      .join("\n")
+  : "";
+const functions = read("wordpress/cds/functions.php") + "\n" + functionsInc;
 const hero = read("wordpress/cds/patterns/hero.php");
 const quoteFile = read("wordpress/cds/patterns/quote.php");
 const pageHero = read("wordpress/cds/patterns/page-hero.php");
@@ -144,12 +152,10 @@ if (brandDefaults?.description && themeDescription !== brandDefaults.description
   errors.push("style.css Description does not match brand-defaults.json");
 }
 
-const registerStart = functions.indexOf("function cds_register_block_styles");
-const registerEnd = functions.indexOf("function cds_default_page_content");
-const registerBody =
-  registerStart >= 0 && registerEnd > registerStart
-    ? functions.slice(registerStart, registerEnd)
-    : "";
+const registerMatch = functions.match(
+  /function cds_register_block_styles\b[\s\S]*?\r?\n\}/,
+);
+const registerBody = registerMatch ? registerMatch[0] : "";
 if (!registerBody.includes("cds_brand_defaults")) {
   errors.push("pattern category label must be read from brand-defaults.json");
 }
