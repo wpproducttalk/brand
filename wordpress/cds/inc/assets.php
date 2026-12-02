@@ -10,6 +10,86 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Whether the current view renders platform cards (platform-cards.css).
+ *
+ * @return bool
+ */
+function wppt_page_uses_platform_cards() {
+	if ( ! is_singular() ) {
+		return false;
+	}
+	$post = get_post();
+	if ( ! $post instanceof WP_Post ) {
+		return false;
+	}
+	$content = (string) $post->post_content;
+	return false !== strpos( $content, 'wppt-platform-card' ) ||
+		false !== strpos( $content, 'cds/platform-cards' );
+}
+
+/**
+ * Whether the current view renders episode callouts or the Growth Sponsor card (episode-callouts.css).
+ *
+ * @return bool
+ */
+function wppt_page_uses_episode_callouts() {
+	if ( is_page( 'sponsor' ) || has_block( 'wppt/sponsor-board' ) ) {
+		return true;
+	}
+	if ( is_singular() ) {
+		$post = get_post();
+		if ( $post instanceof WP_Post ) {
+			if (
+				'podcast' === $post->post_type &&
+				function_exists( 'wppt_should_show_growth_sponsor' ) &&
+				wppt_should_show_growth_sponsor( $post )
+			) {
+				return true;
+			}
+			$content = (string) $post->post_content;
+			if (
+				false !== strpos( $content, 'wppt-episode-callout' ) ||
+				false !== strpos( $content, 'wppt-growth-sponsor' )
+			) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+/**
+ * Whether the current view renders an Add to Calendar button.
+ *
+ * @return bool
+ */
+function wppt_page_uses_atcb() {
+	if ( is_admin() ) {
+		return true;
+	}
+	if ( is_singular( 'podcast' ) && function_exists( 'wppt_get_episode_data' ) ) {
+		$ep          = wppt_get_episode_data( get_queried_object_id() );
+		$is_upcoming = ! empty( $ep['is_upcoming'] ) || 'Upcoming Live' === ( $ep['format_badge'] ?? '' );
+		if ( $is_upcoming && ! empty( $ep['air_date_iso'] ) ) {
+			return true;
+		}
+	}
+	if ( is_singular() ) {
+		$post = get_post();
+		if ( $post instanceof WP_Post ) {
+			$content = (string) $post->post_content;
+			if (
+				has_block( 'add-to-calendar/button', $post ) ||
+				false !== strpos( $content, 'add-to-calendar-button' )
+			) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+/**
  * Front-end kit CSS. Skip base.css — theme.json owns element styles.
  */
 function cds_enqueue_styles() {
@@ -31,14 +111,20 @@ function cds_enqueue_styles() {
 	wp_enqueue_style( 'cds-components', $base . 'components.css', array( 'cds-layouts' ), $ver_for( 'assets/css/components.css' ) );
 	wp_enqueue_style( 'cds-block-styles', $base . 'block-styles.css', array( 'cds-components' ), $ver_for( 'assets/css/block-styles.css' ) );
 	wp_enqueue_style( 'cds-site-chrome', $base . 'site-chrome.css', array( 'cds-block-styles' ), $ver_for( 'assets/css/site-chrome.css' ) );
-	wp_enqueue_style( 'cds-platform-cards', $base . 'platform-cards.css', array( 'cds-site-chrome' ), $ver_for( 'assets/css/platform-cards.css' ) );
-	wp_enqueue_style( 'wppt-episode-callouts', $base . 'episode-callouts.css', array( 'cds-platform-cards' ), $ver_for( 'assets/css/episode-callouts.css' ) );
+
+	if ( wppt_page_uses_platform_cards() ) {
+		wp_enqueue_style( 'cds-platform-cards', $base . 'platform-cards.css', array( 'cds-site-chrome' ), $ver_for( 'assets/css/platform-cards.css' ) );
+	}
+
+	if ( wppt_page_uses_episode_callouts() ) {
+		wp_enqueue_style( 'wppt-episode-callouts', $base . 'episode-callouts.css', array( 'cds-site-chrome' ), $ver_for( 'assets/css/episode-callouts.css' ) );
+	}
 
 	if ( is_singular( 'podcast' ) ) {
 		wp_enqueue_style(
 			'wppt-transcript-panel',
 			$base . 'episode-transcript-panel.css',
-			array( 'wppt-episode-callouts' ),
+			array( 'cds-site-chrome' ),
 			$ver_for( 'assets/css/episode-transcript-panel.css' )
 		);
 		$transcript_js = get_theme_file_path( 'assets/js/episode-transcript-panel.js' );
@@ -48,7 +134,10 @@ function cds_enqueue_styles() {
 				get_theme_file_uri( 'assets/js/episode-transcript-panel.js' ),
 				array(),
 				(string) filemtime( $transcript_js ),
-				true
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
 			);
 		}
 	}
@@ -57,7 +146,7 @@ function cds_enqueue_styles() {
 		wp_enqueue_style(
 			'wppt-article-comments',
 			$base . 'article-comments.css',
-			array( 'wppt-episode-callouts' ),
+			array( 'cds-site-chrome' ),
 			$ver_for( 'assets/css/article-comments.css' )
 		);
 	}
@@ -69,7 +158,10 @@ function cds_enqueue_styles() {
 			get_theme_file_uri( 'assets/js/kit-widgets.js' ),
 			array(),
 			(string) filemtime( $widgets ),
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 	}
 
@@ -88,6 +180,17 @@ function cds_enqueue_styles() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'cds_enqueue_styles' );
+
+/**
+ * Dequeue the Add to Calendar Button script on front-end views that do not render it.
+ */
+function wppt_maybe_dequeue_atcb() {
+	if ( wppt_page_uses_atcb() ) {
+		return;
+	}
+	wp_dequeue_script( 'add-to-calendar-button' );
+}
+add_action( 'wp_enqueue_scripts', 'wppt_maybe_dequeue_atcb', 100 );
 
 add_action( 'enqueue_block_assets', 'cds_enqueue_font_pair' );
 
