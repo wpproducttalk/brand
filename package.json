@@ -12,7 +12,7 @@
     "sync:design-md": "node sync-design-md-embed.mjs",
     "compile:wordpress": "node scripts/compile-wordpress.mjs && node scripts/verify-wordpress.mjs",
     "sync:theme": "node scripts/sync-theme.mjs",
-    "verify:rss": "node \"c:/Users/reach/Studio/wppt/wp-content/plugins/wppt-podcast/includes/verify-rss-parity.mjs\"",
+    "verify:rss": "node \"c:/Users/reach/Studio/wppt/scripts/verify-rss-parity.mjs\"",
     "inspect:wp": "node scripts/inspect-dom.mjs",
     "test:a11y": "node --test scripts/contrast.test.mjs scripts/a11y-source.test.mjs scripts/validate-blocks.test.mjs",
     "test:wp": "playwright test"
