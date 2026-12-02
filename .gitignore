@@ -18,3 +18,7 @@ _preview/
 # Licensed Gotham cut from the live site. Local test only. Do not publish the binary.
 assets/fonts/*.woff
 assets/fonts/*.woff2
+
+# Local verification screenshots and Playwright CLI scratch
+.playwright-cli/
+/wordpress/inspect/

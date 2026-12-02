@@ -42,7 +42,7 @@
       "id": "cds/rule",
       "label": "Rule",
       "type": "color",
-      "default": "rgba(56, 48, 127, 0.14)",
+      "default": "#c4c4c4",
       "scope": "global",
       "custom_key": "cdsRule"
     },
@@ -98,7 +98,7 @@
       "id": "cds/layout-content-size",
       "label": "Content size",
       "type": "spacing",
-      "default": "40rem",
+      "default": "60rem",
       "scope": "global",
       "custom_key": "cdsLayoutContentSize"
     },

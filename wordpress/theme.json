@@ -40,7 +40,7 @@
         {
           "slug": "ink",
           "name": "Ink",
-          "color": "#394158"
+          "color": "#171329"
         },
         {
           "slug": "ink-deep",
@@ -280,7 +280,7 @@
       ]
     },
     "layout": {
-      "contentSize": "40rem",
+      "contentSize": "60rem",
       "wideSize": "60rem"
     },
     "custom": {
@@ -290,7 +290,7 @@
         "dark": "#ffffff",
         "dark-muted": "rgba(255, 255, 255, 0.78)"
       },
-      "rule": "rgba(56, 48, 127, 0.14)",
+      "rule": "#c4c4c4",
       "ink-soft": "#4c5667",
       "panel-deep": "#d4d0f5",
       "info": "#5e53c0",
@@ -308,12 +308,12 @@
       },
       "font-weight": {
         "regular": "400",
-        "emphasis": "700",
+        "emphasis": "500",
         "bold": "700"
       },
       "layout": {
         "measure": "62ch",
-        "content-size": "40rem",
+        "content-size": "60rem",
         "wide-size": "60rem"
       },
       "button": {
@@ -538,12 +538,17 @@
       },
       "core/post-content": {
         "spacing": {
-          "blockGap": "var:preset|spacing|space-6"
+          "blockGap": "var:preset|spacing|space-5"
         }
       },
       "core/group": {
         "spacing": {
           "blockGap": "var:preset|spacing|space-5"
+        }
+      },
+      "core/image": {
+        "border": {
+          "radius": "var:preset|border-radius|lg"
         }
       },
       "core/columns": {
@@ -647,6 +652,15 @@
       }
     }
   },
+  "customTemplates": [
+    {
+      "name": "page-canvas",
+      "title": "Canvas",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ],
   "templateParts": [
     {
       "name": "header",
@@ -657,6 +671,11 @@
       "name": "footer",
       "title": "Footer",
       "area": "footer"
+    },
+    {
+      "name": "sidebar-post",
+      "title": "Post rail",
+      "area": "uncategorized"
     }
   ]
 }

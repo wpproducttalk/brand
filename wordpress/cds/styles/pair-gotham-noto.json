@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Gotham + Noto Sans",
+  "settings": {
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "display",
+          "name": "Display",
+          "fontFamily": "\"gotham-bold\", system-ui, sans-serif"
+        },
+        {
+          "slug": "body",
+          "name": "Body",
+          "fontFamily": "\"Noto Sans\", system-ui, sans-serif"
+        },
+        {
+          "slug": "mono",
+          "name": "Mono",
+          "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Consolas, monospace"
+        }
+      ]
+    },
+    "custom": {
+      "font-weight": {
+        "regular": "300",
+        "emphasis": "500",
+        "bold": "400"
+      }
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontWeight": "300"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontWeight": "400"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontWeight": "400"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontWeight": "400"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontWeight": "400"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontWeight": "400"
+        }
+      }
+    }
+  }
+}

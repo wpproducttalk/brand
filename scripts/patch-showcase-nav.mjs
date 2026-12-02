@@ -32,6 +32,7 @@ const pagerNext = {
   "sections.html": ["the-site.html", "The site"],
   "media-kit.html": ["design-md.html", "Design.md"],
   "design-md.html": ["the-site.html", "The site"],
+  "customize.html": ["index.html", "Start"],
 };
 
 const pagerPrev = {
@@ -42,6 +43,7 @@ const pagerPrev = {
   "sections.html": ["components.html", "Pieces"],
   "media-kit.html": ["index.html", "Start"],
   "design-md.html": ["media-kit.html", "Assets"],
+  "customize.html": ["index.html", "Start"],
 };
 
 function links(items, current) {
@@ -88,6 +90,7 @@ const files = [
   "components.html",
   "media-kit.html",
   "design-md.html",
+  "customize.html",
 ];
 
 for (const file of files) {

@@ -1,14 +1,56 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|space-6","bottom":"var:preset|spacing|space-6"}}},"layout":{"type":"default"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--space-6);margin-bottom:var(--wp--preset--spacing--space-6)">
-	<!-- wp:group {"layout":{"type":"constrained","contentSize":"60rem"}} -->
-	<div class="wp-block-group">
-		<!-- wp:post-title {"level":1} /-->
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0">
+	<!-- wp:group {"align":"full","className":"wppt-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-7","bottom":"var:preset|spacing|space-7","left":"var:preset|spacing|space-5","right":"var:preset|spacing|space-5"}}},"layout":{"type":"constrained","contentSize":"78.75rem"}} -->
+	<div class="wp-block-group alignfull wppt-page-hero" style="padding-top:var(--wp--preset--spacing--space-7);padding-right:var(--wp--preset--spacing--space-5);padding-bottom:var(--wp--preset--spacing--space-7);padding-left:var(--wp--preset--spacing--space-5)">
+		<!-- wp:group {"className":"wppt-page-hero__grid","layout":{"type":"default"}} -->
+		<div class="wp-block-group wppt-page-hero__grid">
+			<!-- wp:group {"className":"wppt-page-hero__copy","layout":{"type":"default"}} -->
+			<div class="wp-block-group wppt-page-hero__copy">
+				<!-- wp:group {"className":"wppt-page-hero__top","templateLock":"all","layout":{"type":"flex"}} -->
+				<div class="wp-block-group wppt-page-hero__top"></div>
+				<!-- /wp:group -->
+
+				<!-- wp:post-title {"level":1,"className":"wppt-page-hero__title"} /-->
+
+				<!-- wp:group {"className":"wppt-page-hero__lede-slot","templateLock":"all","layout":{"type":"flex"}} -->
+				<div class="wp-block-group wppt-page-hero__lede-slot"></div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"className":"wppt-episodes-hero__listen","templateLock":"all","layout":{"type":"flex"}} -->
+			<div class="wp-block-group wppt-episodes-hero__listen"></div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:post-content {"style":{"spacing":{"blockGap":"var:preset|spacing|space-6"}},"layout":{"type":"constrained"}} /-->
+	<!-- wp:group {"align":"full","className":"wppt-page-stage","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-7","bottom":"var:preset|spacing|space-8","left":"var:preset|spacing|space-5","right":"var:preset|spacing|space-5"}}},"layout":{"type":"constrained","contentSize":"78.75rem"}} -->
+	<div class="wp-block-group alignfull wppt-page-stage has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--space-7);padding-right:var(--wp--preset--spacing--space-5);padding-bottom:var(--wp--preset--spacing--space-8);padding-left:var(--wp--preset--spacing--space-5)">
+		<!-- wp:group {"className":"cds-article-frame wppt-page-frame","layout":{"type":"default"}} -->
+		<div class="wp-block-group cds-article-frame wppt-page-frame">
+			<!-- wp:group {"className":"wppt-page__main","layout":{"type":"default"}} -->
+			<div class="wp-block-group wppt-page__main">
+				<!-- wp:group {"className":"wppt-page__sheet","layout":{"type":"default"}} -->
+				<div class="wp-block-group wppt-page__sheet">
+					<!-- wp:post-content {"style":{"spacing":{"blockGap":"var:preset|spacing|space-5"}},"layout":{"type":"constrained"}} /-->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"tagName":"aside","className":"wppt-page-rail","templateLock":"all","layout":{"type":"flex"}} -->
+			<aside class="wp-block-group wppt-page-rail"></aside>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:pattern {"slug":"cds/listen-strip"} /-->
 </main>
 <!-- /wp:group -->
 

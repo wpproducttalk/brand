@@ -1,6 +1,8 @@
 {
-  "$comment": "Generated from brand.json. Theme seeds Site Title / Tagline on first run, and when those options still match the last seed. Do not edit.",
+  "$comment": "Generated from brand.json. Theme seeds Site Title / Tagline on first run, and when those options still match the last seed. slug is the install folder. Do not edit.",
   "name": "WP Product Talk",
+  "slug": "wp-product-talk",
+  "description": "Core design system contract for WP Product Talk. Normative for the podcast site, episode pages, marketing surfaces, and related product chrome. Prefer the CSS custom properties in css/tokens.css (--cds-*) when implementing.",
   "tagline": "Weekly insights for WordPress product owners",
   "mark": "assets/mark.svg"
 }

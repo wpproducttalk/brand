@@ -207,57 +207,57 @@ colors:
   pink: &quot;#cb4fd1&quot;
 typography:
   display-xl:
-    fontFamily: Noto Sans, Georgia, Times New Roman, serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 3.5rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-lg:
-    fontFamily: Noto Sans, Georgia, Times New Roman, serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 3rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-md:
-    fontFamily: Noto Sans, Georgia, Times New Roman, serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 2.25rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-sm:
-    fontFamily: Noto Sans, Georgia, Times New Roman, serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.75rem
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: -0.015em
   body-lg:
-    fontFamily: Noto Sans, system-ui, sans-serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.375rem
     fontWeight: 400
     lineHeight: 1.5
   body-md:
-    fontFamily: Noto Sans, system-ui, sans-serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.6
   body-sm:
-    fontFamily: Noto Sans, system-ui, sans-serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.35
   label:
-    fontFamily: Noto Sans, system-ui, sans-serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
     fontWeight: 500
     lineHeight: 1.35
   meta:
-    fontFamily: Noto Sans, system-ui, sans-serif
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0.06em
   code:
-    fontFamily: JetBrains Mono, ui-monospace, Consolas, monospace
+    fontFamily: JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.55
@@ -906,10 +906,13 @@ Pieces in the catalog (Components). Class names live in `css/components.css` and
 - `.cds-search`: label, field, and button on one control. Topic chips are links.
 
 **Show surfaces**
-- `.cds-episode-card`: artwork, number, underlined title, meta, lede, and a play cover on hover.
-- `.cds-host`: four equal portraits on one wash (`--cds-host-wash`), with the soundbar behind them. Hover keeps the portrait where it is and lets the bio grow out from that photo to cover the neighbor. Matt and Katie open to the right. Zack and Ian open to the left. The name stays on the photo.
-- `.cds-host-bio`: round portrait, name, role, and a short bio.
-- `.cds-show-header`, `.cds-show-hero`, `.cds-listen`, `.cds-show-footer`: the page chrome from the Figma site.
+- `.cds-episode-featured` (`.wppt-latest__card`): featured episode spotlight. Top `--cds-brand-stripe` bar on `--cds-radius-sm` surface, `-8px 8px` `--cds-accent` offset artwork frame with optically centered play badge, and three Gestalt copy clusters (tight identity lockup with Inca Yellow episode pill + `lucide:user` / `lucide:calendar` metadata, rule-accented summary, and primary CTA with `--cds-accent` trailing arrow).
+- `.cds-episode-card`: 3-up episode grid card. Framed 16:9 artwork with corner play badge, `--cds-primary-soft` episode pill (`lucide:podcast`), bold title, icon-paired guest and date metadata, summary, and footer-aligned action.
+- `.cds-host`: four co-host panels in a locked-height Flexbox accordion (`.cds-host-row`), with the slender breathing soundwave behind them. Hover or focus widens the active panel in place while the other three stay visible alongside it. Name pills carry a studio status dot that lights up in `--cds-pink` when active, and the bio opens in a fixed-width dark studio drawer on the right.
+- `.cds-host-bio`: surface card with brand-ringed round portrait (or `.cds-host-bio__avatar` monogram badge), role pill, name, short bio, and archive link. `.cds-host-bio--guest` adds a top `--cds-brand-stripe` bar and Inca Yellow guest role pill.
+- `.wppt-episode__player`, `.wppt-episode__notes`, `.wppt-episode__transcript`: single-episode stage and show-notes surfaces with interactive artwork frame, clustered topic pills, audio platform bar, `.cds-takeaways` callout, and transcript disclosure.
+- `.cds-section-head`, `.cds-live-pill`, `.cds-callout-bar`: reusable show molecules for section headers (Inca Yellow icon badge + eyebrow + `h2`), live-cadence status pills (`--cds-pink` glowing dot), and dark horizontal archive conversion bars.
+- `.cds-show-header`, `.cds-show-hero`, `.cds-listen`, `.cds-show-footer`: the page chrome from the show site, with brand-gradient microphone, full-color platform chips, and `--cds-primary-5` footer anchored by a top `--cds-brand-stripe`.
 - `.cds-filter-bar` and `.cds-pager`: archive search and page numbers.
 - Body is Noto Sans 300. Headings are Noto Sans 400. Medium is 500. The Gotham pairing is `gotham-noto` on the Font pairs page, not the default.
 - Love Priestess is `--cds-pink` (`#CB4FD1`). Use it for large type and fills. Corbeau text on that pink passes. Small pink text on white does not.

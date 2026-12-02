@@ -1,6 +1,7 @@
 /**
  * Live WCAG 2 contrast matrix on Color. Reads computed --cds-* values so a
  * fork's brand.json shows up without hardcoding hex.
+ * The pair list in scripts/contrast.mjs is the gate. This grid is the picture.
  */
 (function () {
   var table = document.getElementById("kit-a11y-matrix");
@@ -10,20 +11,23 @@
     "--cds-paper",
     "--cds-paper-deep",
     "--cds-surface",
+    "--cds-grey",
     "--cds-panel",
     "--cds-primary-soft",
     "--cds-primary",
     "--cds-primary-deep",
+    "--cds-pink",
     "--cds-accent",
     "--cds-surface-dark",
+    "--cds-ink",
     "--cds-success",
     "--cds-warning",
     "--cds-danger",
   ];
 
   var foregrounds = [
-    "--cds-ink-deep",
     "--cds-ink",
+    "--cds-ink-deep",
     "--cds-ink-muted",
     "--cds-ink-soft",
     "--cds-on-primary",
@@ -31,11 +35,38 @@
     "--cds-on-dark",
     "--cds-primary",
     "--cds-primary-deep",
+    "--cds-pink",
     "--cds-accent",
+    "--cds-grey",
   ];
+
+  var brandNames = {
+    "--cds-primary": "Simply Purple",
+    "--cds-primary-deep": "Majestic Eggplant",
+    "--cds-surface-dark": "Majestic Eggplant",
+    "--cds-ink-deep": "Majestic Eggplant",
+    "--cds-surface": "White",
+    "--cds-on-primary": "White",
+    "--cds-on-dark": "White",
+    "--cds-grey": "Explosive Grey",
+    "--cds-accent": "Inca Yellow",
+    "--cds-ink": "Corbeau",
+    "--cds-pink": "Love Priestess",
+  };
 
   function shortName(token) {
     return token.replace(/^--cds-/, "");
+  }
+
+  function label(token) {
+    const name = brandNames[token];
+    const role = shortName(token);
+    if (!name) return role;
+    const shared = Object.keys(brandNames).filter(function (key) {
+      return brandNames[key] === name;
+    });
+    if (shared.length === 1) return name;
+    return name + " (" + role + ")";
   }
 
   function parseColor(value) {
@@ -110,7 +141,8 @@
   foregrounds.forEach(function (fgToken) {
     var th = document.createElement("th");
     th.scope = "col";
-    th.textContent = shortName(fgToken);
+    th.textContent = label(fgToken);
+    th.title = shortName(fgToken);
     headRow.appendChild(th);
   });
   thead.appendChild(headRow);
@@ -124,7 +156,8 @@
     chip.className = "kit-a11y__chip";
     chip.style.background = "var(" + bgToken + ")";
     th.appendChild(chip);
-    th.appendChild(document.createTextNode(shortName(bgToken)));
+    th.appendChild(document.createTextNode(label(bgToken)));
+    th.title = shortName(bgToken);
     tr.appendChild(th);
 
     foregrounds.forEach(function (fgToken) {
@@ -145,8 +178,12 @@
       cell.dataset.level = level.key;
       cell.style.background = "var(" + bgToken + ")";
       cell.style.color = "var(" + fgToken + ")";
-      cell.innerHTML =
-        ratio.toFixed(2) + "<small>" + level.label + "</small>";
+      var ratioText = document.createElement("span");
+      ratioText.textContent = ratio.toFixed(2);
+      var levelText = document.createElement("small");
+      levelText.textContent = level.label;
+      cell.appendChild(ratioText);
+      cell.appendChild(levelText);
       cell.title =
         shortName(fgToken) +
         " on " +

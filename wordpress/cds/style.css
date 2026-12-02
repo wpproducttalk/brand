@@ -1,17 +1,17 @@
 /*
-Theme Name: CDS
+Theme Name: WP Product Talk
 Theme URI: https://github.com/Roots-and-Fruit/design-system-template
 Author: Roots & Fruit
 Author URI: https://rootsandfruit.com
-Description: Thin block theme. A WordPress projection of DESIGN.md. Do not hand-edit theme.json.
+Description: Core design system contract for WP Product Talk. Normative for the podcast site, episode pages, marketing surfaces, and related product chrome. Prefer the CSS custom properties in css/tokens.css (--cds-*) when implementing.
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.0
-Version: 0.5.0
+Version: 0.5.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: cds
 Tags: full-site-editing, block-styles
 */
 
-/* Front styles live in theme.json and assets/css/. This file is the theme header. */
+/* Theme Name and Description are stamped from brand.json. Front styles live in theme.json and assets/css/. */

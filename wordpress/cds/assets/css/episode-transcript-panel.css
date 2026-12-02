@@ -1,0 +1,133 @@
+/**
+ * Full-screen episode transcript. The text stays in the first HTML response.
+ * Closed state uses visibility, not display:none and not a closed details element.
+ */
+
+button.wppt-episode__jump-link {
+	appearance: none;
+	background: none;
+	border-block-start: 0;
+	border-inline: 0;
+	font: inherit;
+	cursor: pointer;
+	text-align: inherit;
+}
+
+.wppt-transcript-panel {
+	--wppt-transcript-ms: 280ms;
+	--wppt-transcript-margin: 4rem;
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: grid;
+	place-items: center;
+	padding: var(--wppt-transcript-margin);
+	visibility: hidden;
+	pointer-events: none;
+	background: color-mix(in srgb, var(--cds-ink-deep) 28%, transparent);
+	backdrop-filter: blur(18px);
+	transition: visibility 0s linear var(--wppt-transcript-ms);
+}
+
+.wppt-transcript-panel.is-open {
+	visibility: visible;
+	pointer-events: auto;
+	transition-delay: 0s;
+}
+
+.wppt-transcript-panel:not(.is-open) .wppt-transcript-panel__sheet {
+	content-visibility: hidden;
+}
+
+.wppt-transcript-panel__sheet {
+	position: relative;
+	inline-size: min(78.75rem, 100%);
+	max-block-size: 100%;
+	overflow: auto;
+	border: 1px solid var(--cds-panel-deep);
+	border-radius: calc(var(--cds-radius, 12px) + 4px);
+	background: var(--cds-paper, var(--cds-surface));
+	color: var(--cds-ink);
+	box-shadow:
+		0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset,
+		0 24px 60px color-mix(in srgb, var(--cds-ink-deep) 28%, transparent);
+	transform: translateY(16px);
+	transition: transform var(--wppt-transcript-ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wppt-transcript-panel.is-open .wppt-transcript-panel__sheet {
+	content-visibility: visible;
+	transform: translateY(0);
+}
+
+.wppt-transcript-panel__bar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: flex-start;
+	gap: 1.25rem;
+	padding: 1rem 1.5rem;
+	background: color-mix(in srgb, var(--cds-paper, var(--cds-surface)) 92%, transparent);
+	border-block-end: 1px solid var(--cds-panel-deep);
+	backdrop-filter: blur(10px);
+}
+
+.wppt-transcript-panel__back {
+	appearance: none;
+	flex: 0 0 auto;
+	margin-block-start: 0.15rem;
+	padding: 0.45rem 0.85rem;
+	border: 1px solid var(--cds-panel-deep);
+	border-radius: var(--cds-radius-pill);
+	background: var(--cds-surface);
+	color: var(--cds-primary-deep);
+	font: inherit;
+	font-size: 0.875rem;
+	font-weight: var(--cds-weight-bold);
+	cursor: pointer;
+}
+
+.wppt-transcript-panel__back:hover,
+.wppt-transcript-panel__back:focus-visible {
+	background: var(--cds-primary-deep);
+	color: var(--cds-on-primary);
+}
+
+.wppt-transcript-panel__heading {
+	min-inline-size: 0;
+}
+
+@media (max-width: 40rem) {
+	.wppt-transcript-panel__bar {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+}
+
+.wppt-transcript-panel__kicker {
+	margin: 0;
+	color: var(--cds-primary-deep);
+	font-size: 0.75rem;
+	font-weight: var(--cds-weight-bold);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.wppt-transcript-panel__title {
+	margin: 0.15rem 0 0;
+	font-size: clamp(1.25rem, 2vw, 1.75rem);
+	line-height: 1.25;
+	color: var(--cds-ink-deep);
+}
+
+.wppt-transcript-panel__body {
+	padding: 1.5rem 1.75rem 2.5rem;
+	font-size: 1.0625rem;
+	line-height: 1.7;
+}
+
+html.wppt-transcript-open,
+html.wppt-transcript-open body {
+	overflow: hidden;
+}

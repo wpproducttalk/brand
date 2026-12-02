@@ -1,0 +1,4501 @@
+/* Theme rules WordPress cannot say in theme.json.
+   Header, footer, and the article frame stay in block-styles.css.
+   This file registers the reading measure as a length, keeps a kit
+   button class on the wrapper from drawing a second ring, and styles
+   the Articles archive (templates/home.html & templates/category.html). */
+
+@property --cds-measure {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Kit classes sit on the wrapper. The visible control is the inner link. */
+.wp-block-button.cds-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* Sans-serif fallback guard: even if a third-party font plugin or stale
+   wp_global_styles overrides --wp--preset--font-family--*, body and headings
+   always fall back to a clean sans-serif stack instead of browser serif. */
+:root {
+  --wp--preset--font-family--display: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wp--preset--font-family--body: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --wp--preset--font-family--mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+body {
+  font-family: var(--cds-font-body, "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--cds-font-display, "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+/* —— Articles Archive (templates/home.html & templates/category.html) ———————
+   Built on Core Query Loop, Post Template, and Query Pagination blocks. */
+
+.wppt-articles-hero {
+  position: relative;
+  background-color: var(--cds-panel-soft);
+  background-image: radial-gradient(
+    ellipse 75% 32rem at 25% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 85%, transparent) 0%,
+    transparent 100%
+  );
+  border-block-end: 1px solid var(--cds-panel-deep);
+}
+
+.wppt-articles-hero > .wppt-articles-hero__grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto !important;
+  margin-block: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(24rem, 32rem);
+  gap: var(--cds-space-6) var(--cds-split);
+  align-items: center;
+}
+
+.wppt-articles-hero__grid > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+  min-inline-size: 0;
+}
+
+.wppt-articles-hero__copy {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cds-space-3);
+}
+
+.wppt-articles-hero__copy > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wppt-articles-hero__eyebrow::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2338307f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+}
+
+.wppt-articles-hero__copy > h1.wp-block-query-title {
+  margin-block-start: 0.15rem !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(2.35rem, 3.8vw, var(--cds-text-4xl));
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.08;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+  max-inline-size: none;
+}
+
+.wppt-articles-hero__lede {
+  max-inline-size: 54ch;
+  font-size: var(--cds-text-md);
+  line-height: var(--cds-leading-body);
+  color: var(--cds-ink-muted);
+}
+
+/* Right-hand Newsletter / Show Notes card in the hero */
+.wp-block-group.wppt-articles-hero__subscribe {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.65rem;
+  padding-block-start: calc(1.5rem + 4px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow-md);
+}
+
+.wp-block-group.wppt-articles-hero__subscribe::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-articles-hero__subscribe > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wppt-articles-hero__subscribe-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cds-space-3);
+  margin-block-end: var(--cds-space-4);
+}
+
+.wppt-articles-hero__subscribe-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--cds-radius-sm);
+  background-color: var(--cds-accent);
+  color: var(--cds-on-accent);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--cds-ink-deep) 18%, transparent);
+}
+
+.wppt-articles-hero__subscribe-icon svg {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.wppt-articles-hero__subscribe-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  color: var(--cds-primary-deep);
+}
+
+.wppt-articles-hero__subscribe-lede {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cds-ink-muted);
+}
+
+.wppt-articles-hero__optin {
+  width: 100%;
+  margin: 0;
+}
+
+.wppt-articles-hero__optin-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.wppt-articles-hero__optin-row .cds-input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-panel-deep);
+  background: var(--cds-panel-soft);
+  color: var(--cds-ink);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.wppt-articles-hero__optin-row .cds-input:focus {
+  outline: none;
+  background: var(--cds-surface);
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-focus);
+}
+
+.wppt-articles-hero__optin-row .cds-btn {
+  flex: 0 0 auto;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--cds-radius-pill);
+  border: 0;
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-semibold);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.wppt-articles-hero__optin-row .cds-btn:hover,
+.wppt-articles-hero__optin-row .cds-btn:focus-visible {
+  background: var(--cds-primary);
+}
+
+.wppt-articles-hero__subscribe-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+  font-size: 0.78125rem;
+  font-weight: var(--cds-weight-medium);
+  color: var(--cds-ink-muted);
+}
+
+.wppt-articles-hero__subscribe-foot::before {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: var(--cds-radius-pill);
+  background-color: var(--cds-pink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-pink) 24%, transparent);
+}
+
+/* —— Main Articles Index Stage & Toolbar ——————————————————————————————————— */
+.wppt-articles-stage {
+  transition: opacity 150ms ease;
+}
+
+.wppt-articles-stage.is-loading {
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.wppt-articles-stage > .wppt-articles-index {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto !important;
+  margin-block: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wppt-articles-index > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: 0 !important;
+  margin-block: 0 !important;
+}
+
+.wppt-articles-index [hidden] {
+  display: none !important;
+}
+
+/* Filter bar: no horizontal rule line below the pills */
+.wp-block-group.wppt-articles-toolbar,
+.wppt-articles-toolbar {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cds-space-4);
+  padding: 0 !important;
+  margin: 0 0 var(--cds-space-5) !important;
+  border: 0 !important;
+}
+
+.wppt-articles-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+a.wppt-filter-pill,
+button.wppt-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-panel-deep);
+  background: var(--cds-surface);
+  color: var(--cds-ink-deep);
+  font-family: var(--cds-font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-semibold);
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+a.wppt-filter-pill:hover,
+button.wppt-filter-pill:hover {
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  border-color: var(--cds-primary);
+  text-decoration: none;
+}
+
+a.wppt-filter-pill.is-active,
+a.wppt-filter-pill[aria-current="page"],
+button.wppt-filter-pill.is-active,
+button.wppt-filter-pill[aria-pressed="true"] {
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  border-color: var(--cds-primary-deep);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-filter-pill__icon {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: 0 0 auto;
+  color: var(--cds-primary);
+}
+
+a.wppt-filter-pill.is-active .wppt-filter-pill__icon,
+a.wppt-filter-pill[aria-current="page"] .wppt-filter-pill__icon,
+button.wppt-filter-pill.is-active .wppt-filter-pill__icon,
+button.wppt-filter-pill[aria-pressed="true"] .wppt-filter-pill__icon {
+  color: var(--cds-accent);
+}
+
+.wppt-filter-pill__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.5rem;
+  padding-inline: 0.4rem;
+  padding-block: 0.05rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  color: var(--cds-primary-deep);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+a.wppt-filter-pill:hover .wppt-filter-pill__count,
+button.wppt-filter-pill:hover .wppt-filter-pill__count {
+  background: var(--cds-surface);
+  color: var(--cds-primary-deep);
+}
+
+a.wppt-filter-pill.is-active .wppt-filter-pill__count,
+a.wppt-filter-pill[aria-current="page"] .wppt-filter-pill__count,
+button.wppt-filter-pill.is-active .wppt-filter-pill__count,
+button.wppt-filter-pill[aria-pressed="true"] .wppt-filter-pill__count {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--cds-on-dark);
+}
+
+.wppt-articles-status {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-semibold);
+  color: var(--cds-ink-muted);
+}
+
+/* —— Core Query Loop Resets inside Articles Index —————————————————————————— */
+.wppt-lead-query,
+.wppt-feed-query {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin: 0 !important;
+}
+
+.wppt-lead-query > .wp-block-post-template,
+.wppt-feed-query > .wp-block-post-template {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.wppt-lead-query > .wp-block-post-template > li.wp-block-post,
+.wppt-feed-query > .wp-block-post-template > li.wp-block-post {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* —— Lead Article Spotlight (.wppt-card--lead) —————————————————————————————
+   Matches exact 78.75rem content max-width of the hero and article cards. */
+.wp-block-group.wppt-card.wppt-card--lead,
+.wppt-card.wppt-card--lead {
+  box-sizing: border-box !important;
+  position: relative;
+  overflow: hidden;
+  width: 100% !important;
+  max-inline-size: 100% !important;
+  margin: 0 0 var(--cds-space-7) !important;
+  padding: clamp(1.75rem, 3.2vw, 2.65rem) !important;
+  padding-block-start: calc(clamp(1.75rem, 3.2vw, 2.65rem) + var(--cds-brand-stripe-width, 5px)) !important;
+  background: linear-gradient(135deg, var(--cds-surface-dark) 0%, var(--cds-primary-5) 100%);
+  color: var(--cds-on-dark);
+  border: 1px solid var(--cds-primary-3);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow-md);
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-space-6);
+  align-items: stretch;
+}
+
+.wp-block-group.wppt-card.wppt-card--lead.has-takeaways,
+.wppt-card.wppt-card--lead.has-takeaways {
+  grid-template-columns: minmax(0, 1.22fr) minmax(20rem, 0.92fr);
+  gap: var(--cds-space-6) var(--cds-split);
+}
+
+.wppt-card.wppt-card--lead::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--cds-brand-stripe-width, 5px);
+  background: var(--cds-brand-stripe);
+  z-index: 2;
+}
+
+.wppt-card.wppt-card--lead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../mark-on-light.svg") no-repeat 103% 118% / 22rem auto;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.wppt-card__lead-main,
+.wppt-card__lead-aside {
+  position: relative;
+  z-index: 1;
+  margin: 0 !important;
+  min-inline-size: 0;
+}
+
+.wp-block-group.wppt-card__lead-main,
+.wppt-card__lead-main {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cds-space-4);
+}
+
+.wppt-card__lead-main > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wp-block-group.wppt-card__lead-eyebrow,
+.wppt-card__lead-eyebrow {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.wppt-card__lead-eyebrow > * {
+  margin: 0 !important;
+}
+
+.wppt-card__lead-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--cds-accent);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+}
+
+.wppt-meta-icon,
+.wppt-btn-icon {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: 0 0 auto;
+}
+
+.wppt-articles-index .wppt-card.wppt-card--lead .wppt-card__lead-title {
+  margin: 0 !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.12;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-on-dark);
+}
+
+.wppt-articles-index .wppt-card.wppt-card--lead .wppt-card__lead-title a {
+  color: var(--cds-on-dark);
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.wppt-articles-index .wppt-card.wppt-card--lead .wppt-card__lead-title a:hover,
+.wppt-articles-index .wppt-card.wppt-card--lead .wppt-card__lead-title a:focus-visible {
+  color: var(--cds-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.14em;
+}
+
+.wppt-card.wppt-card--lead .wppt-card__lead-excerpt,
+.wppt-card.wppt-card--lead .wppt-card__lead-excerpt p {
+  margin: 0 !important;
+  max-inline-size: 60ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wppt-card.wppt-card--lead .wppt-card__lead-excerpt {
+  padding-inline-start: var(--cds-space-4);
+  border-inline-start: 3px solid var(--cds-accent);
+}
+
+.wp-block-group.wppt-card__lead-foot,
+.wppt-card__lead-foot {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cds-space-4) var(--cds-space-5);
+  margin-block-start: auto !important;
+  padding-block-start: var(--cds-space-3);
+}
+
+.wppt-card__lead-foot > * {
+  margin: 0 !important;
+}
+
+a.wppt-card__lead-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+  box-shadow: var(--cds-shadow);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+a.wppt-card__lead-cta:hover,
+a.wppt-card__lead-cta:focus-visible {
+  background: #ffe042;
+  color: var(--cds-on-accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+a.wppt-card__lead-cta .wppt-btn-icon {
+  transition: transform 0.18s ease;
+}
+
+a.wppt-card__lead-cta:hover .wppt-btn-icon,
+a.wppt-card__lead-cta:focus-visible .wppt-btn-icon {
+  transform: translateX(3px);
+}
+
+.wp-block-group.wppt-card__lead-meta,
+.wppt-card__lead-meta {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cds-on-dark-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+.wppt-card__lead-meta > * {
+  margin: 0 !important;
+}
+
+.wppt-card__lead-meta .wp-block-post-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cds-on-dark-muted);
+  font-size: 0.9375rem;
+}
+
+.wppt-card__lead-meta .wp-block-post-date::before {
+  content: "·";
+  margin-inline-end: 0.1rem;
+  color: var(--cds-on-dark-muted);
+}
+
+.wppt-card__author,
+.wp-block-post-author-name.wppt-card__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: var(--cds-weight-semibold);
+  font-size: inherit;
+}
+
+.wppt-card--lead .wppt-card__author {
+  color: var(--cds-on-dark);
+}
+
+.wp-block-avatar.wppt-card__author-avatar,
+.wppt-card__author-avatar {
+  display: inline-flex;
+  margin: 0 !important;
+}
+
+.wp-block-avatar.wppt-card__author-avatar img,
+img.wppt-card__author-avatar {
+  display: block;
+  inline-size: 1.5rem !important;
+  block-size: 1.5rem !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: 20% 10%;
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  border: 1.5px solid var(--cds-accent);
+}
+
+.wppt-card--essay .wp-block-avatar.wppt-card__author-avatar img,
+.wppt-card--essay img.wppt-card__author-avatar {
+  inline-size: 1.35rem !important;
+  block-size: 1.35rem !important;
+  border-color: var(--cds-primary);
+}
+
+.wppt-card__readtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Right-hand "In this article" aside inside the Lead Spotlight */
+.wppt-card__lead-aside {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.35rem 1.5rem;
+  background: rgba(17, 13, 34, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--cds-radius-sm);
+}
+
+.wppt-card__lead-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 var(--cds-space-3);
+  color: var(--cds-accent);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+}
+
+ol.wppt-keytakeaways {
+  list-style: none;
+  counter-reset: wppt-takeaway;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+ol.wppt-keytakeaways > li {
+  counter-increment: wppt-takeaway;
+  position: relative;
+  padding-inline-start: 2rem;
+  padding-block: 0.15rem;
+  border-inline-start: 2px solid var(--cds-primary);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cds-ink);
+}
+
+ol.wppt-keytakeaways > li::before {
+  content: counter(wppt-takeaway, decimal-leading-zero);
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  inset-block-start: 0.15rem;
+  font-family: var(--cds-font-display);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  color: var(--cds-primary-deep);
+}
+
+.wppt-card__lead-aside ol.wppt-keytakeaways > li {
+  border-inline-start-color: var(--cds-accent);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wppt-card__lead-aside ol.wppt-keytakeaways > li::before {
+  color: var(--cds-accent);
+}
+
+.wppt-card__lead-aside ol.wppt-keytakeaways > li > strong:first-child {
+  color: var(--cds-on-dark);
+}
+
+/* —— "More articles" section divider ——————————————————————————————————————— */
+.wp-block-group.wppt-articles-subhead,
+.wppt-articles-subhead {
+  display: flex !important;
+  align-items: center;
+  gap: var(--cds-space-4);
+  margin: 0 0 var(--cds-space-5) !important;
+  padding: 0 !important;
+}
+
+.wppt-articles-subhead__label {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  color: var(--cds-primary-deep);
+}
+
+.wppt-articles-subhead__rule {
+  flex: 1 1 auto;
+  block-size: 1px;
+  background: var(--cds-panel-deep);
+}
+
+/* —— Scannable Editorial Article Cards (.wppt-card--essay) ————————————————— */
+.wp-block-post-template.wppt-articles-feed,
+.wppt-articles-feed {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--cds-space-4) !important;
+}
+
+.wp-block-group.wppt-card.wppt-card--essay,
+.wppt-card.wppt-card--essay {
+  box-sizing: border-box !important;
+  position: relative;
+  width: 100% !important;
+  max-inline-size: 100% !important;
+  margin: 0 !important;
+  padding: 1.5rem 1.65rem !important;
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.wppt-card.wppt-card--essay:hover,
+.wppt-card.wppt-card--essay:focus-within {
+  border-color: var(--cds-primary);
+  box-shadow: inset 4px 0 0 var(--cds-primary), var(--cds-shadow-md);
+}
+
+.wp-block-group.wppt-card__essay-row,
+.wppt-card__essay-row {
+  display: grid !important;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  gap: var(--cds-space-5);
+  align-items: start;
+  margin: 0 !important;
+}
+
+.wppt-card__essay-row > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wppt-card__topic-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  margin-block-start: 0.15rem;
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  border: 1px solid var(--cds-panel-deep);
+}
+
+.wppt-card__topic-tile--insights {
+  background: var(--cds-accent-soft);
+  color: var(--cds-on-accent);
+  border-color: color-mix(in srgb, var(--cds-accent) 65%, var(--cds-ink-deep));
+}
+
+.wppt-card__topic-tile--debate {
+  background: color-mix(in srgb, var(--cds-pink) 14%, var(--cds-surface));
+  color: var(--cds-primary-deep);
+  border-color: color-mix(in srgb, var(--cds-pink) 38%, transparent);
+}
+
+.wppt-card__topic-svg {
+  display: block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.wp-block-group.wppt-card__essay-main,
+.wppt-card__essay-main {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.wppt-card__essay-main > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wp-block-group.wppt-card__essay-meta,
+.wppt-card__essay-meta {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
+
+.wppt-card__essay-meta > * {
+  margin: 0 !important;
+}
+
+.wppt-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.68rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.wppt-cat-pill--insights {
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+}
+
+.wppt-cat-pill--debate {
+  background: color-mix(in srgb, var(--cds-pink) 16%, var(--cds-surface));
+  color: var(--cds-primary-deep);
+  border: 1px solid color-mix(in srgb, var(--cds-pink) 35%, transparent);
+}
+
+.wp-block-group.wppt-card__essay-byline,
+.wppt-card__essay-byline {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cds-ink-muted);
+  font-size: 0.875rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+.wppt-card__essay-byline > * {
+  margin: 0 !important;
+}
+
+.wppt-card__essay-byline .wp-block-post-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--cds-ink-muted);
+  font-size: 0.875rem;
+}
+
+.wppt-card__essay-byline .wp-block-post-date::before {
+  content: "·";
+  margin-inline-end: 0.1rem;
+  color: var(--cds-ink-muted);
+}
+
+.wppt-card--essay .wppt-card__author {
+  color: var(--cds-ink-deep);
+}
+
+.wppt-articles-index .wppt-card__essay-title {
+  margin: 0.1rem 0 0 !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: var(--cds-leading-snug);
+  letter-spacing: var(--cds-tracking-display);
+}
+
+.wppt-articles-index .wppt-card__essay-title a {
+  color: var(--cds-ink-deep);
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.wppt-articles-index .wppt-card__essay-title a:hover,
+.wppt-articles-index .wppt-card__essay-title a:focus-visible {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.14em;
+}
+
+.wppt-card.wppt-card--essay .wppt-card__essay-excerpt,
+.wppt-card.wppt-card--essay .wppt-card__essay-excerpt p {
+  margin: 0 !important;
+  max-inline-size: 66ch;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--cds-ink);
+}
+
+/* Interactive section preview disclosure inside each article card (no trailing caret) */
+.wppt-card__peek {
+  margin-block-start: 0.35rem !important;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  border: 1.5px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wppt-card__peek:not([open]):hover {
+  border-color: var(--cds-primary);
+  background: var(--cds-primary-soft);
+}
+
+.wppt-card__peek[open] {
+  inline-size: min(100%, 48rem);
+  border-radius: var(--cds-radius-sm);
+}
+
+.wppt-card__peek-summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.9rem;
+  font-size: 0.84375rem;
+  font-weight: var(--cds-weight-semibold);
+  color: var(--cds-primary-deep);
+  cursor: pointer;
+  list-style: none;
+}
+
+.wppt-card__peek[open] .wppt-card__peek-summary {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+}
+
+.wppt-card__peek-summary::-webkit-details-marker,
+.wppt-card__peek-summary::marker,
+.wppt-card__peek-summary::before,
+.wppt-card__peek-summary::after {
+  display: none !important;
+  content: none !important;
+}
+
+.wppt-card__peek-panel {
+  padding: 0.85rem 1rem;
+  border-block-start: 1px solid var(--cds-panel-deep);
+  background: var(--cds-surface);
+  border-radius: 0 0 var(--cds-radius-sm) var(--cds-radius-sm);
+}
+
+/* Trailing circular arrow button on each article row */
+a.wppt-card__essay-go {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1.5px solid var(--cds-panel-deep);
+  color: var(--cds-primary-deep);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.wppt-card__go-icon {
+  display: block;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+.wppt-card.wppt-card--essay:hover a.wppt-card__essay-go,
+.wppt-card.wppt-card--essay:focus-within a.wppt-card__essay-go {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-accent);
+  transform: translateX(2px);
+}
+
+/* —— Core Query Pagination (.wppt-pagination) ——————————————————————————————— */
+.wp-block-query-pagination.wppt-pagination,
+.wppt-pagination {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cds-space-3);
+  margin-block-start: var(--cds-space-6) !important;
+  padding-block-start: var(--cds-space-5);
+  border-block-start: 1px solid var(--cds-panel-deep);
+}
+
+.wppt-pagination .wp-block-query-pagination-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wppt-pagination .page-numbers,
+.wppt-pagination .wp-block-query-pagination-previous,
+.wppt-pagination .wp-block-query-pagination-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-inline-size: 2.4rem;
+  block-size: 2.4rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-panel-deep);
+  background: var(--cds-surface);
+  color: var(--cds-ink-deep);
+  font-family: var(--cds-font-body);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.wppt-pagination a.page-numbers:hover,
+.wppt-pagination a.wp-block-query-pagination-previous:hover,
+.wppt-pagination a.wp-block-query-pagination-next:hover {
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  border-color: var(--cds-primary);
+  text-decoration: none;
+}
+
+.wppt-pagination .page-numbers.current {
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  border-color: var(--cds-primary-deep);
+  box-shadow: var(--cds-shadow);
+}
+
+@media (max-width: 60rem) {
+  .wppt-articles-hero > .wppt-articles-hero__grid,
+  .wp-block-group.wppt-card.wppt-card--lead.has-takeaways,
+  .wppt-card.wppt-card--lead.has-takeaways {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .wp-block-group.wppt-card.wppt-card--lead,
+  .wppt-card.wppt-card--lead,
+  .wp-block-group.wppt-card.wppt-card--essay,
+  .wppt-card.wppt-card--essay {
+    padding: var(--cds-space-4) !important;
+  }
+
+  .wp-block-group.wppt-card__essay-row,
+  .wppt-card__essay-row {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: var(--cds-space-3);
+  }
+
+  .wppt-card__topic-tile {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  a.wppt-card__essay-go {
+    display: none;
+  }
+
+  .wppt-articles-hero__optin-row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.wppt-filter-pill,
+  button.wppt-filter-pill,
+  .wppt-card.wppt-card--essay,
+  .wppt-articles-index .wppt-card__essay-title a,
+  a.wppt-card__essay-go,
+  a.wppt-card__lead-cta,
+  a.wppt-card__lead-cta .wppt-btn-icon {
+    transition: none;
+  }
+
+  .wppt-card.wppt-card--essay:hover a.wppt-card__essay-go,
+  .wppt-card.wppt-card--essay:focus-within a.wppt-card__essay-go,
+  a.wppt-card__lead-cta:hover .wppt-btn-icon,
+  a.wppt-card__lead-cta:focus-visible .wppt-btn-icon {
+    transform: none;
+  }
+}
+
+/* —— All Episodes Archive (/episodes/ & topic/speaker/guest archives) ———————
+   Distinct audio/video entity grammar: 16:9 episode cover thumbnails with
+   gold play-button badge and runtime overlay, Featured Guest + Co-Host avatar
+   chips, episode number badges, format chips, and watch/listen actions. */
+
+.wppt-episodes-hero {
+  position: relative;
+  background-color: var(--cds-panel-soft);
+  background-image: radial-gradient(
+    ellipse 75% 32rem at 25% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 85%, transparent) 0%,
+    transparent 100%
+  );
+  border-block-end: 1px solid var(--cds-panel-deep);
+}
+
+.wppt-episodes-hero > .wppt-episodes-hero__grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto !important;
+  margin-block: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(24rem, 32rem);
+  gap: var(--cds-space-6) var(--cds-split);
+  align-items: center;
+}
+
+.wppt-episodes-hero__grid > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+  min-inline-size: 0;
+}
+
+.wppt-episodes-hero__copy {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cds-space-3);
+}
+
+.wppt-episodes-hero__copy > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wppt-episodes-hero__copy > h1.wp-block-query-title {
+  margin-block-start: 0.15rem !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(2.35rem, 3.8vw, var(--cds-text-4xl));
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.08;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+  max-inline-size: none;
+}
+
+.wppt-episodes-hero__lede {
+  max-inline-size: 54ch;
+  font-size: var(--cds-text-md);
+  line-height: var(--cds-leading-body);
+  color: var(--cds-ink-muted);
+}
+
+/* Right-hand "Where to Listen & Watch" card in the Episodes & Articles heroes */
+.wp-block-group.wppt-episodes-hero__listen {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.85rem;
+  padding-block-start: calc(1.75rem + 5px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow-md);
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.wp-block-group.wppt-episodes-hero__listen::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-episodes-hero__listen > * {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.wppt-episodes-hero__listen-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.wppt-episodes-hero__listen-head .wppt-articles-hero__subscribe-icon {
+  inline-size: 2.65rem;
+  block-size: 2.65rem;
+}
+
+.wppt-episodes-hero__listen-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+
+.wppt-episodes-hero__platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.75rem;
+}
+
+.wppt-episodes-hero__platform {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem 0.55rem 0.6rem;
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-panel-soft);
+  border: 1.5px solid var(--cds-panel-deep);
+  color: var(--cds-ink-deep);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.03);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.wppt-episodes-hero__platform-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.95rem;
+  block-size: 1.95rem;
+  border-radius: 0.4rem;
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+}
+
+.wppt-episodes-hero__platform-icon img {
+  display: block;
+  block-size: 1.1rem;
+  inline-size: auto;
+  max-inline-size: 1.35rem;
+  object-fit: contain;
+}
+
+.wppt-episodes-hero__platform-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wppt-episodes-hero__platform-arrow {
+  flex: 0 0 auto;
+  display: block;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  color: var(--cds-primary);
+  opacity: 0.55;
+  transition: transform 150ms ease, opacity 150ms ease, color 150ms ease;
+}
+
+.wppt-episodes-hero__platform:hover,
+.wppt-episodes-hero__platform:focus-visible {
+  background: var(--cds-surface);
+  border-color: var(--cds-primary);
+  color: var(--cds-primary-deep);
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-episodes-hero__platform:hover .wppt-episodes-hero__platform-arrow,
+.wppt-episodes-hero__platform:focus-visible .wppt-episodes-hero__platform-arrow {
+  opacity: 1;
+  color: var(--cds-primary-deep);
+  transform: translateX(2px);
+}
+
+.wppt-episodes-hero__listen-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--cds-panel-soft);
+}
+
+.wppt-episodes-hero__listen-foot .wppt-articles-hero__subscribe-foot {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--cds-ink-deep);
+  font-weight: var(--cds-weight-semibold);
+}
+
+.wppt-episodes-hero__listeners {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--cds-accent) 65%, var(--cds-ink-deep));
+  color: var(--cds-ink-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+/* Co-host & Guest archive: shareable studio press card.
+   Compact portrait anchored far left, info + optional co-host blurb to the right,
+   top brand gradient stripe, and one-click copy-link share button. */
+.wppt-guest-hero {
+  background-image:
+    radial-gradient(
+      ellipse 70% 26rem at 15% 0%,
+      color-mix(in srgb, var(--cds-primary-soft) 90%, transparent) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 50% 20rem at 88% 100%,
+      color-mix(in srgb, var(--cds-accent-soft) 55%, transparent) 0%,
+      transparent 100%
+    );
+}
+
+.wppt-guest-hero > .wppt-episodes-hero__grid {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--cds-radius-lg);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  box-shadow: var(--cds-shadow);
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: clamp(1.35rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.wppt-guest-hero > .wppt-episodes-hero__grid::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: var(--cds-brand-stripe-width, 5px);
+  background: var(--cds-brand-stripe);
+  pointer-events: none;
+}
+
+.wppt-guest-hero > .wppt-episodes-hero__grid::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1rem;
+  inset-inline-end: -1rem;
+  inline-size: 18rem;
+  block-size: 6rem;
+  background: url("../illustrations/soundwave.svg") no-repeat right bottom / contain;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.wppt-guest-hero:not(:has(.wppt-guest-hero__portrait)) > .wppt-episodes-hero__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wppt-guest-hero .wppt-guest-hero__portrait {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  margin: 0;
+  padding-inline-start: 0.45rem;
+  padding-block-end: 0.45rem;
+  background: transparent;
+  overflow: visible;
+}
+
+.wppt-guest-hero .wppt-guest-hero__frame {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--cds-radius);
+  overflow: hidden;
+  background-color: var(--cds-ink-deep);
+  border: 2px solid var(--cds-ink-deep);
+  box-shadow: -7px 7px 0 var(--cds-accent), var(--cds-shadow);
+}
+
+.wppt-guest-hero .wppt-guest-hero__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 0;
+  background: var(--cds-panel-soft);
+}
+
+.wppt-guest-hero .wppt-episodes-hero__copy {
+  position: relative;
+  z-index: 1;
+  gap: 0.65rem;
+}
+
+.wppt-guest-hero .wppt-guest-hero__bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.wppt-guest-hero .wppt-guest-hero__bar > * {
+  margin: 0;
+}
+
+.wppt-guest-hero .wppt-guest-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wppt-guest-hero .wppt-guest-hero__stat {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.wppt-guest-hero .wppt-guest-hero__stat--accent {
+  background: var(--cds-accent-soft);
+  border-color: color-mix(in srgb, var(--cds-accent) 65%, var(--cds-ink-deep));
+  color: var(--cds-ink-deep);
+}
+
+.wppt-guest-hero .wppt-episodes-hero__copy > h1.wp-block-query-title {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+}
+
+.wppt-guest-hero .wppt-episodes-hero__lede {
+  max-inline-size: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--cds-ink);
+}
+
+.wppt-guest-hero .wppt-episodes-hero__lede p {
+  margin: 0;
+}
+
+.wppt-guest-hero .wppt-episodes-hero__lede p + p {
+  margin-block-start: 0.55rem;
+}
+
+.wppt-cohost-hero:has(.wppt-cohost-hero__blurb) .wppt-episodes-hero__lede {
+  font-weight: var(--cds-weight-medium);
+  color: var(--cds-ink-deep);
+}
+
+.wppt-cohost-hero__blurb {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 68ch;
+  color: var(--cds-ink-muted);
+  font-size: 0.96875rem;
+  line-height: 1.65;
+}
+
+.wppt-cohost-hero__blurb p {
+  margin: 0;
+}
+
+.wppt-cohost-hero__blurb p + p {
+  margin-block-start: 0.65rem;
+}
+
+.wppt-cohost-hero__blurb a {
+  color: var(--cds-primary-deep);
+  font-weight: var(--cds-weight-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-primary-2);
+  text-underline-offset: 2px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.wppt-cohost-hero__blurb a:hover,
+.wppt-cohost-hero__blurb a:focus-visible {
+  color: var(--cds-primary);
+  text-decoration-color: var(--cds-primary);
+}
+
+.wppt-guest-hero .wppt-guest-hero__social {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--cds-panel);
+}
+
+.wppt-guest-hero .cds-host__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wppt-guest-hero .cds-host__social a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-primary-deep);
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.wppt-guest-hero .cds-host__social a::before {
+  content: "";
+  inline-size: var(--wppt-icon-size, 1.15rem);
+  block-size: var(--wppt-icon-size, 1.15rem);
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-image: var(--wppt-icon);
+  mask-image: var(--wppt-icon);
+}
+
+.wppt-guest-hero .cds-host__social a[data-network="x"] { --wppt-icon: url("../social/x.svg"); --wppt-icon-size: 0.95rem; }
+
+.wppt-guest-hero .cds-host__social a[data-network="linkedin"] { --wppt-icon: url("../social/linkedin.svg"); }
+
+.wppt-guest-hero .cds-host__social a[data-network="youtube"] { --wppt-icon: url("../social/youtube.svg"); }
+
+.wppt-guest-hero .cds-host__social a[data-network="mastodon"] { --wppt-icon: url("../social/mastodon.svg"); }
+
+.wppt-guest-hero .cds-host__social a[data-network="site"] { --wppt-icon: url("../social/website.svg"); --wppt-icon-size: 1.2rem; }
+
+.wppt-guest-hero .cds-host__social a[data-network="wporg"] { --wppt-icon: url("../social/wordpress.svg"); }
+
+.wppt-home-hero .cds-host__social a[data-network="site"] { --wppt-icon: url("../social/website.svg"); --wppt-icon-size: 1.2rem; }
+
+.wppt-guest-hero .cds-host__social a:hover,
+.wppt-guest-hero .cds-host__social a:focus-visible {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+  transform: translateY(-1px);
+}
+
+.wppt-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-inline-start: auto;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-primary-deep);
+  font-family: var(--cds-font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-semibold);
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.wppt-share-btn__icon {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.wppt-share-btn:hover,
+.wppt-share-btn:focus-visible {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+  transform: translateY(-1px);
+}
+
+.wppt-share-btn:hover .wppt-share-btn__icon,
+.wppt-share-btn:focus-visible .wppt-share-btn__icon {
+  color: var(--cds-accent);
+}
+
+.wppt-share-btn.is-copied {
+  background: var(--cds-success-bg);
+  border-color: var(--cds-success);
+  color: var(--cds-success);
+}
+
+.wppt-share-btn.is-copied .wppt-share-btn__icon {
+  color: var(--cds-success);
+}
+
+@media (max-width: 60rem) {
+  .wppt-episodes-hero.wppt-guest-hero > .wppt-episodes-hero__grid {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .wppt-episodes-hero.wppt-guest-hero > .wppt-episodes-hero__grid {
+    grid-template-columns: 1fr;
+    padding: 1.35rem;
+  }
+
+  .wppt-guest-hero .wppt-guest-hero__portrait {
+    max-inline-size: 11.5rem;
+  }
+}
+
+/* —— Main Episodes Stage & Toolbar —————————————————————————————————————————— */
+.wppt-episodes-stage {
+  transition: opacity 150ms ease;
+}
+
+.wppt-episodes-stage.is-loading {
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.wppt-episodes-stage > .wppt-episodes-index {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto !important;
+  margin-block: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wppt-episodes-index > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: 0 !important;
+  margin-block: 0 !important;
+}
+
+.wp-block-group.wppt-episodes-toolbar,
+.wppt-episodes-toolbar {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cds-space-4);
+  padding: 0 !important;
+  margin: 0 0 var(--cds-space-5) !important;
+  border: 0 !important;
+}
+
+.wppt-ep-lead-query,
+.wppt-ep-feed-query {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin: 0 !important;
+}
+
+.wppt-ep-lead-query > .wp-block-post-template,
+.wppt-ep-feed-query > .wp-block-post-template {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.wppt-ep-lead-query > .wp-block-post-template > li.wp-block-post,
+.wppt-ep-feed-query > .wp-block-post-template > li.wp-block-post {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* —— Shared 16:9 Episode Media Frame (.wppt-ep-thumb) ——————————————————————— */
+.wppt-ep-thumb {
+  position: relative;
+  display: block;
+  border-radius: var(--cds-radius-sm);
+  overflow: hidden;
+  background-color: var(--cds-ink-deep);
+  border: 2px solid var(--cds-ink-deep);
+  box-shadow: -7px 7px 0 var(--cds-accent), var(--cds-shadow);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.wppt-ep-thumb--row {
+  box-shadow: -5px 5px 0 var(--cds-accent), var(--cds-shadow);
+}
+
+.wppt-ep-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0 !important;
+}
+
+.wppt-ep-thumb:hover,
+.wppt-ep-thumb:focus-visible {
+  transform: translate(2px, -2px);
+  box-shadow: -9px 9px 0 var(--cds-accent), var(--cds-shadow-md);
+}
+
+.wppt-ep-thumb__play {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-end: 0.7rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--cds-radius-pill);
+  background-color: var(--cds-accent);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1.15rem 1.15rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2338307f' stroke='%2338307f' stroke-width='1.2' stroke-linejoin='round' d='M8 5.5v13L18 12z'/%3E%3C/svg%3E");
+  border: 2px solid var(--cds-ink-deep);
+  box-shadow: var(--cds-shadow);
+  transition: transform 180ms ease;
+}
+
+.wppt-ep-thumb--row .wppt-ep-thumb__play {
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  inset-block-start: 0.55rem;
+  inset-inline-end: 0.55rem;
+  background-size: 1rem 1rem;
+}
+
+.wppt-ep-thumb:hover .wppt-ep-thumb__play,
+.wppt-ep-thumb:focus-visible .wppt-ep-thumb__play {
+  transform: scale(1.08);
+}
+
+.wppt-ep-thumb__duration {
+  position: absolute;
+  inset-block-end: 0.6rem;
+  inset-inline-end: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: var(--cds-radius-pill);
+  background: rgba(23, 19, 41, 0.88);
+  color: var(--cds-on-dark);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.wppt-ep-thumb__duration .wppt-meta-icon {
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  color: var(--cds-accent);
+}
+
+.wppt-ep-thumb__duration--live {
+  background: var(--cds-pink);
+  color: var(--cds-on-dark);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* —— Lead Episode Broadcast Stage (.wppt-ep-lead) ——————————————————————————— */
+.wp-block-group.wppt-ep-lead,
+.wppt-ep-lead {
+  box-sizing: border-box !important;
+  position: relative;
+  overflow: hidden;
+  width: 100% !important;
+  max-inline-size: 100% !important;
+  margin: 0 0 var(--cds-space-7) !important;
+  padding: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+  padding-block-start: calc(clamp(1.75rem, 3.2vw, 2.5rem) + var(--cds-brand-stripe-width, 5px)) !important;
+  background: linear-gradient(135deg, var(--cds-surface-dark) 0%, var(--cds-primary-5) 100%);
+  color: var(--cds-on-dark);
+  border: 1px solid var(--cds-primary-3);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow-md);
+  display: grid !important;
+  grid-template-columns: minmax(19rem, 0.96fr) minmax(0, 1.15fr);
+  gap: var(--cds-space-6) var(--cds-split);
+  align-items: center;
+}
+
+.wppt-ep-lead::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--cds-brand-stripe-width, 5px);
+  background: var(--cds-brand-stripe);
+  z-index: 2;
+}
+
+.wppt-ep-lead::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../mark-on-light.svg") no-repeat 103% 118% / 22rem auto;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.wppt-ep-lead__media,
+.wppt-ep-lead__body {
+  position: relative;
+  z-index: 1;
+  margin: 0 !important;
+  min-inline-size: 0;
+}
+
+.wppt-ep-lead__media {
+  padding-inline-start: 0.45rem;
+  padding-block-end: 0.45rem;
+}
+
+.wppt-ep-lead__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.wppt-ep-lead__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.wppt-ep-format-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--cds-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--cds-on-dark);
+  font-size: 0.78125rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+}
+
+.wppt-ep-format-pill.is-upcoming {
+  background: color-mix(in srgb, var(--cds-pink) 34%, rgba(255, 255, 255, 0.1));
+  border-color: var(--cds-pink);
+}
+
+.wppt-ep-lead__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: var(--cds-on-dark-muted);
+  font-size: 0.875rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+.wppt-ep-lead__date .wppt-meta-icon {
+  color: var(--cds-accent);
+}
+
+.wppt-episodes-index .wppt-ep-lead__title {
+  margin: 0 !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.14;
+  letter-spacing: var(--cds-tracking-display);
+}
+
+.wppt-episodes-index .wppt-ep-lead__title a {
+  color: var(--cds-on-dark);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.wppt-episodes-index .wppt-ep-lead__title a:hover,
+.wppt-episodes-index .wppt-ep-lead__title a:focus-visible {
+  color: var(--cds-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.14em;
+}
+
+.wppt-ep-lead__excerpt {
+  margin: 0 !important;
+  max-inline-size: 60ch;
+  padding-inline-start: var(--cds-space-4);
+  border-inline-start: 3px solid var(--cds-accent);
+  font-size: 1.0625rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.wppt-ep-lead__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--cds-space-3) var(--cds-space-5);
+  margin-block-start: 0.35rem;
+}
+
+/* —— Guest & Co-Host Avatar Chips (.wppt-ep-people-row) ————————————————————— */
+.wppt-ep-people-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wppt-ep-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.24rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-ink-deep);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.wppt-ep-person--guest {
+  background: var(--cds-accent-soft);
+  border-color: color-mix(in srgb, var(--cds-accent) 65%, var(--cds-ink-deep));
+  color: var(--cds-ink-deep);
+}
+
+.wppt-ep-lead .wppt-ep-person--host {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--cds-on-dark);
+}
+
+.wppt-ep-lead .wppt-ep-person--guest {
+  background: rgba(254, 208, 0, 0.18);
+  border-color: var(--cds-accent);
+  color: var(--cds-on-dark);
+}
+
+.wppt-ep-person:hover,
+.wppt-ep-person:focus-visible {
+  border-color: var(--cds-primary);
+  text-decoration: none;
+}
+
+.wppt-ep-person__avatar {
+  display: block;
+  inline-size: 1.4rem !important;
+  block-size: 1.4rem !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  object-position: 20% 10%;
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  border: 1.5px solid var(--cds-primary);
+}
+
+.wppt-ep-person--guest .wppt-ep-person__avatar {
+  border-color: var(--cds-accent);
+}
+
+.wppt-ep-person__initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-radius: 50%;
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  font-size: 0.6875rem;
+  font-weight: var(--cds-weight-bold);
+}
+
+.wppt-ep-person__role {
+  padding: 0.08rem 0.42rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  font-size: 0.65rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* —— Topic Pills on Episode Cards ——————————————————————————————————————————— */
+.wppt-ep-topics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wppt-ep-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wppt-ep-topic-pill:hover,
+.wppt-ep-topic-pill:focus-visible {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  text-decoration: none;
+}
+
+.wppt-ep-lead .wppt-ep-topic-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--cds-on-dark);
+}
+
+.wppt-ep-lead .wppt-ep-topic-pill:hover {
+  background: var(--cds-accent);
+  border-color: var(--cds-accent);
+  color: var(--cds-on-accent);
+}
+
+/* —— "More episodes" Divider & Feed Rows (.wppt-ep-row) ————————————————————— */
+.wp-block-group.wppt-episodes-subhead,
+.wppt-episodes-subhead {
+  display: flex !important;
+  align-items: center;
+  gap: var(--cds-space-4);
+  margin: 0 0 var(--cds-space-5) !important;
+  padding: 0 !important;
+}
+
+.wp-block-post-template.wppt-episodes-feed,
+.wppt-episodes-feed {
+  display: flex !important;
+  flex-direction: column;
+  gap: var(--cds-space-4) !important;
+}
+
+.wp-block-group.wppt-ep-row,
+.wppt-ep-row {
+  box-sizing: border-box !important;
+  position: relative;
+  overflow: hidden;
+  width: 100% !important;
+  max-inline-size: 100% !important;
+  margin: 0 !important;
+  padding: 1.4rem 1.65rem !important;
+  padding-block-start: calc(1.4rem + 4px) !important;
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.wppt-ep-row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-ep-row:hover,
+.wppt-ep-row:focus-within {
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-shadow-md);
+}
+
+.wppt-ep-row__grid {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: var(--cds-space-5);
+  align-items: center;
+}
+
+.wppt-ep-row__grid > .wppt-ep-thumb--row {
+  margin-inline-start: 0.35rem;
+  margin-block-end: 0.35rem;
+}
+
+.wppt-ep-row__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-inline-size: 0;
+}
+
+.wppt-ep-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  width: 100%;
+}
+
+.wppt-ep-num-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.wppt-ep-format-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.wppt-ep-format-chip.is-upcoming {
+  background: color-mix(in srgb, var(--cds-pink) 16%, var(--cds-surface));
+  color: var(--cds-primary-deep);
+  border: 1px solid color-mix(in srgb, var(--cds-pink) 38%, transparent);
+}
+
+.wppt-ep-row__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cds-ink-muted);
+  font-size: 0.84375rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+.wppt-ep-row__date .wppt-meta-icon {
+  color: var(--cds-primary);
+}
+
+.wppt-ep-row__meta > .wppt-ep-topics {
+  margin-inline-start: auto;
+}
+
+.wppt-episodes-index .wppt-ep-row__title {
+  margin: 0.05rem 0 0 !important;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.25rem, 1.85vw, 1.5rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: var(--cds-leading-snug);
+  letter-spacing: var(--cds-tracking-display);
+}
+
+.wppt-episodes-index .wppt-ep-row__title a {
+  color: var(--cds-ink-deep);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.wppt-episodes-index .wppt-ep-row__title a:hover,
+.wppt-episodes-index .wppt-ep-row__title a:focus-visible {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.14em;
+}
+
+.wppt-ep-row__excerpt {
+  margin: 0 !important;
+  max-inline-size: 68ch;
+  font-size: 0.96875rem;
+  line-height: 1.55;
+  color: var(--cds-ink);
+}
+
+.wppt-ep-row__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem var(--cds-space-4);
+  width: 100%;
+  margin-block-start: 0.25rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--cds-panel-soft);
+}
+
+a.wppt-ep-row__cta {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1.5px solid var(--cds-primary-deep);
+  color: var(--cds-primary-deep);
+  font-size: 0.875rem;
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+a.wppt-ep-row__cta:hover,
+a.wppt-ep-row__cta:focus-visible {
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+  text-decoration: none;
+}
+
+a.wppt-ep-row__cta .wppt-btn-icon {
+  transition: transform 160ms ease;
+}
+
+a.wppt-ep-row__cta:hover .wppt-btn-icon,
+a.wppt-ep-row__cta:focus-visible .wppt-btn-icon {
+  color: var(--cds-accent);
+  transform: translateX(3px);
+}
+
+@media (max-width: 60rem) {
+  .wppt-episodes-hero > .wppt-episodes-hero__grid,
+  .wp-block-group.wppt-ep-lead,
+  .wppt-ep-lead {
+    grid-template-columns: 1fr;
+  }
+
+  .wppt-ep-row__grid {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 44rem) {
+  .wppt-ep-row__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wppt-episodes-hero__platforms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wppt-ep-row__meta > .wppt-ep-topics {
+    margin-inline-start: 0;
+  }
+}
+
+/* —— Header Episodes Submenu Hover Bridge Fix ———————————————————————————————
+   Core block-styles.css shifts the submenu down by 0.45rem (`inset-block-start: calc(100% + 0.45rem)`),
+   leaving an 8px dead zone where `box-shadow` does not capture pointer events.
+   Move the submenu up flush (`100%`) and add a real invisible hit-area bridge
+   on `::after` so moving the cursor diagonally from "Episodes" into the menu
+   never drops `:hover`. */
+header .wppt-header .wppt-nav.wp-block-navigation .wp-block-navigation__submenu-container,
+.wppt-header .wppt-nav.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container {
+  inset-block-start: calc(100% + 0.25rem) !important;
+}
+
+header .wppt-header .wppt-nav.wp-block-navigation .wp-block-navigation__submenu-container::after,
+.wppt-header .wppt-nav.wp-block-navigation:not(.has-background) .wp-block-navigation__submenu-container::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.9rem;
+  inset-inline: -0.75rem;
+  block-size: 0.95rem;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* —— Single Blog Post / Article (`templates/single.html` & `parts/sidebar-post.html`) ——
+   Founder essay editorial personality: dark/tint radial hero stage, category + back pill,
+   author portrait + read-time byline, gold-accented excerpt lede, offset gold-framed
+   featured cover card, lifted brand-striped essay sheet, sticky "In this article" TOC +
+   co-host bio rail, prev/next switcher, and 3-up "More from the Blog" cards. */
+
+body.single-post .cds-article-hero.wppt-article-hero {
+  position: relative;
+  background-color: var(--cds-panel-soft);
+  background-image: radial-gradient(
+    ellipse 78% 34rem at 22% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 88%, transparent) 0%,
+    transparent 100%
+  );
+  border-block-end: 1px solid var(--cds-panel-deep);
+}
+
+body.single-post .wppt-article-hero > .wppt-article-hero__shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto;
+  margin-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-space-6) var(--cds-split);
+  align-items: center;
+}
+
+body.single-post .wppt-article-hero > .wppt-article-hero__shell.has-media {
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 36rem);
+}
+
+body.single-post .wppt-article-hero__shell > * {
+  margin-block: 0;
+  margin-inline: 0;
+  min-inline-size: 0;
+}
+
+body.single-post .wppt-article-hero__copy.is-style-cds-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cds-space-4);
+  width: 100%;
+}
+
+body.single-post .wppt-article-hero__copy.is-style-cds-copy > * {
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+/* Top nav row: All Articles back link + Category pill, left-aligned */
+body.single-post .wppt-article-hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem 0.85rem;
+  width: 100%;
+}
+
+body.single-post .wppt-article-hero__sep {
+  display: inline-block;
+  inline-size: 1px;
+  block-size: 1rem;
+  background: var(--cds-panel-deep);
+}
+
+body.single-post a.wppt-article-hero__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.82rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-panel-deep);
+  background: var(--cds-surface);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+body.single-post a.wppt-article-hero__cat:hover,
+body.single-post a.wppt-article-hero__cat:focus-visible {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  text-decoration: none;
+}
+
+body.single-post .wppt-article-hero__back {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+body.single-post .wppt-article-hero__back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cds-primary-deep);
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+body.single-post .wppt-article-hero__back a:hover,
+body.single-post .wppt-article-hero__back a:focus-visible {
+  color: var(--cds-ink-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* H1 Title */
+body.single-post .wppt-article-hero .wp-block-post-title {
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.1;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+  max-inline-size: 24ch;
+}
+
+/* Author + Date + Reading Time Byline (plain editorial text, no bubble) */
+body.single-post .wppt-article-hero .cds-byline.is-style-cds-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--cds-ink-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+body.single-post .wppt-article-hero .cds-byline .wp-block-avatar {
+  margin: 0;
+  line-height: 0;
+}
+
+body.single-post .wppt-article-hero .cds-byline .wp-block-avatar img {
+  display: block;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 20% 10%;
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  border: 1.5px solid var(--cds-surface);
+  box-shadow: 0 0 0 1px var(--cds-panel-deep);
+}
+
+body.single-post .wppt-article-hero .cds-byline .wp-block-post-author-name {
+  margin: 0;
+  font-weight: var(--cds-weight-semibold);
+  color: var(--cds-ink-deep);
+}
+
+body.single-post .wppt-article-hero__date,
+body.single-post .wppt-article-hero__readtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  color: var(--cds-ink-muted);
+  font-size: 0.875rem;
+  font-weight: var(--cds-weight-medium);
+}
+
+body.single-post .wppt-article-hero__date .wppt-meta-icon,
+body.single-post .wppt-article-hero__readtime .wppt-meta-icon {
+  color: var(--cds-primary);
+}
+
+body.single-post .wppt-article-hero__dot {
+  color: color-mix(in srgb, var(--cds-ink-muted) 55%, transparent);
+}
+
+/* Excerpt Deck */
+body.single-post .wppt-article-hero .wppt-article-hero__lede,
+body.single-post .wppt-article-hero .wppt-article-hero__lede p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--cds-weight-regular);
+  line-height: 1.58;
+  color: var(--cds-ink-muted);
+  max-inline-size: 58ch;
+}
+
+/* Right-hand Featured Cover Card (uncropped natural ratio) */
+body.single-post .wppt-article-hero__media {
+  padding: 0;
+}
+
+body.single-post .wppt-article-hero__art {
+  margin: 0;
+  border-radius: var(--cds-radius-sm);
+  overflow: hidden;
+  background-color: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  box-shadow: var(--cds-shadow-md);
+}
+
+body.single-post .wppt-article-hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+/* —— Main Article Reading Stage & 2-Column Frame ——————————————————————————— */
+body.single-post .wppt-article-stage {
+  background-image: radial-gradient(
+    ellipse 70% 28rem at 50% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 50%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+body.single-post .cds-article-frame.wppt-article-frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto;
+  margin-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(20rem, 24rem);
+  gap: var(--cds-split);
+  align-items: start;
+}
+
+body.single-post .cds-article-frame.wppt-article-frame > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+body.single-post .wppt-article__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-space-5);
+  min-inline-size: 0;
+}
+
+body.single-post .wppt-article__main > * {
+  margin: 0;
+}
+
+/* Lifted Brand-Striped Essay Sheet (mirrors `.wppt-episode__notes`) */
+body.single-post .wppt-article__sheet {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 3.4vw, 2.85rem);
+  padding-block-start: calc(clamp(1.75rem, 3.4vw, 2.85rem) + 5px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article__sheet::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: var(--cds-brand-stripe);
+}
+
+body.single-post .wppt-article__sheet > .wp-block-post-content {
+  width: 100%;
+  max-inline-size: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+body.single-post .wppt-article__sheet > .wp-block-post-content > * {
+  margin-block: 0;
+  margin-inline: 0;
+  max-inline-size: 100%;
+  width: 100%;
+}
+
+/* Editorial Typography & Rhythm Inside the Essay Sheet */
+body.single-post .wppt-article__sheet .wp-block-post-content p {
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--cds-ink);
+  max-inline-size: 66ch;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content > p:first-of-type {
+  font-size: 1.21875rem;
+  line-height: 1.65;
+  color: var(--cds-ink-deep);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content a:not(.wp-element-button) {
+  color: var(--cds-primary-deep);
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cds-primary) 50%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content a:not(.wp-element-button):hover,
+body.single-post .wppt-article__sheet .wp-block-post-content a:not(.wp-element-button):focus-visible {
+  color: var(--cds-ink-deep);
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content h2 {
+  scroll-margin-block-start: 6.5rem;
+  position: relative;
+  margin-block-start: 1.25rem;
+  padding-block-top: 1.35rem;
+  border-block-start: 1px solid var(--cds-panel-soft);
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content h2::before {
+  content: "";
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 4px;
+  margin-block-end: 0.65rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-brand-stripe);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content h3 {
+  scroll-margin-block-start: 6.5rem;
+  margin-block-start: 0.75rem;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.25;
+  color: var(--cds-primary-deep);
+}
+
+/* Lists inside the essay */
+body.single-post .wppt-article__sheet .wp-block-post-content :is(ul, ol):not(.wp-block-social-links, .wppt-keytakeaways) {
+  padding-inline-start: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-inline-size: 65ch;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content :is(ul, ol):not(.wp-block-social-links, .wppt-keytakeaways) li {
+  font-size: 1.09375rem;
+  line-height: 1.65;
+  color: var(--cds-ink);
+  padding-inline-start: 0.25rem;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content :is(ul, ol):not(.wp-block-social-links, .wppt-keytakeaways) li::marker {
+  color: var(--cds-primary);
+  font-weight: var(--cds-weight-bold);
+}
+
+/* Pullquotes & Blockquotes — Pop Editorial Card Treatment */
+body.single-post .wppt-article__sheet .wp-block-post-content blockquote.wp-block-quote {
+  box-sizing: border-box;
+  position: relative;
+  margin-block: 0.5rem;
+  padding: 1.45rem 1.75rem 1.45rem 3.5rem;
+  background: linear-gradient(135deg, var(--cds-panel-soft) 0%, var(--cds-surface) 100%);
+  border: 1.5px solid var(--cds-primary-deep);
+  border-inline-start: 6px solid var(--cds-primary);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: -5px 5px 0 var(--cds-accent), var(--cds-shadow);
+  color: var(--cds-ink-deep);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content blockquote.wp-block-quote::before {
+  content: "“";
+  position: absolute;
+  inset-block-start: 0.55rem;
+  inset-inline-start: 0.95rem;
+  font-family: var(--cds-font-display);
+  font-size: 3.1rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1;
+  color: var(--cds-primary);
+  opacity: 0.85;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content blockquote.wp-block-quote p {
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--cds-weight-bold);
+  font-style: normal;
+  line-height: 1.42;
+  color: var(--cds-ink-deep);
+  max-inline-size: 56ch;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content blockquote.wp-block-quote p em {
+  font-style: normal;
+}
+
+/* Figures, Charts, Screenshots & Galleries inside Essay */
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-image {
+  box-sizing: border-box;
+  margin-block: 0.5rem;
+  padding: 0.75rem;
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-image img {
+  display: block;
+  max-inline-size: 100%;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--cds-radius-sm) - 2px);
+  background: var(--cds-surface);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-Gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--cds-space-4);
+}
+
+/* Responsive 16:9 YouTube Video & Social Embeds */
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-embed.is-type-video {
+  box-sizing: border-box;
+  margin-block: 0.5rem;
+  padding-inline-start: 0.45rem;
+  padding-block-end: 0.45rem;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-embed.is-type-video .wp-block-embed__wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--cds-radius-sm);
+  overflow: hidden;
+  background: var(--cds-ink-deep);
+  border: 2px solid var(--cds-ink-deep);
+  box-shadow: -7px 7px 0 var(--cds-accent), var(--cds-shadow-md);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-embed.is-type-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Tables inside Essay */
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-table {
+  box-sizing: border-box;
+  margin-block: 0.5rem;
+  overflow-x: auto;
+  background: var(--cds-surface);
+  border: 1.5px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96875rem;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-table th {
+  text-align: start;
+  padding: 0.85rem 1.1rem;
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+  font-family: var(--cds-font-display);
+  font-weight: var(--cds-weight-bold);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-table td {
+  padding: 0.8rem 1.1rem;
+  border-block-start: 1px solid var(--cds-panel-deep);
+  color: var(--cds-ink);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content figure.wp-block-table tbody tr:nth-child(even) td {
+  background: var(--cds-panel-soft);
+}
+
+/* Code Blocks (Code Block Pro & Core Code) */
+body.single-post .wppt-article__sheet .wp-block-post-content .wp-block-kevinbatdorf-code-block-pro {
+  box-sizing: border-box;
+  margin-block: 0.5rem;
+  border-radius: var(--cds-radius-sm);
+  overflow: hidden;
+  border: 1.5px solid var(--cds-ink-deep);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content .wp-block-kevinbatdorf-code-block-pro pre.shiki {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+}
+
+/* Legacy Kadence Row / Column / Accordion Fallbacks in Older Posts */
+body.single-post .wppt-article__sheet .wp-block-post-content .kt-inside-inner-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content .wp-block-kadence-accordion .kt-accordion-pane {
+  margin-block-start: 0.5rem;
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-panel-soft);
+  overflow: hidden;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content .wp-block-kadence-accordion .kt-blocks-accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.25rem;
+  border: 0;
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  font-family: var(--cds-font-display);
+  font-size: 1rem;
+  font-weight: var(--cds-weight-bold);
+  text-align: start;
+}
+
+body.single-post .wppt-article__sheet .wp-block-post-content .wp-block-kadence-accordion .kt-accordion-panel-inner {
+  padding: 1.1rem 1.25rem;
+  max-block-size: 28rem;
+  overflow-y: auto;
+  background: var(--cds-surface);
+  border-block-start: 1px solid var(--cds-panel-deep);
+}
+
+/* —— Sticky Complementary Article Rail (`parts/sidebar-post.html`) —————————— */
+body.single-post .cds-article-frame.wppt-article-frame > aside {
+  position: sticky;
+  inset-block-start: 5.75rem;
+  align-self: start;
+  width: 100%;
+}
+
+body.single-post .cds-article-frame.wppt-article-frame > aside > .wppt-article-rail.is-style-cds-panel {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-space-4);
+}
+
+body.single-post .wppt-article-rail__card {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.6rem;
+  padding-block-start: calc(1.5rem + 4px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article-rail__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+body.single-post .wppt-article-rail__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.1rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--cds-panel-soft);
+}
+
+body.single-post .wppt-article-rail__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  border: 1.5px solid var(--cds-ink-deep);
+  box-shadow: 0 2px 0 rgba(23, 19, 41, 0.14);
+}
+
+body.single-post .wppt-article-rail__badge svg {
+  display: block;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+body.single-post .wppt-article-rail__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+
+body.single-post .wppt-article-rail__kicker {
+  margin: 0;
+  font-size: 0.71875rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  color: var(--cds-primary);
+}
+
+body.single-post .wppt-article-rail__title {
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  color: var(--cds-ink-deep);
+}
+
+body.single-post ol.wppt-article-rail__list {
+  gap: 0.75rem;
+}
+
+body.single-post ol.wppt-article-rail__list > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0;
+  border-inline-start: 0;
+}
+
+body.single-post ol.wppt-article-rail__list > li::before {
+  content: counter(wppt-takeaway, decimal-leading-zero);
+  position: static;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.9rem;
+  block-size: 1.9rem;
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-primary-soft);
+  border: 1px solid var(--cds-panel-deep);
+  font-family: var(--cds-font-display);
+  font-size: 0.84375rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--cds-primary-deep);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+body.single-post ol.wppt-article-rail__list > li:has(a:hover)::before,
+body.single-post ol.wppt-article-rail__list > li:has(a:focus-visible)::before {
+  background: var(--cds-primary-deep);
+  border-color: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+}
+
+body.single-post ol.wppt-article-rail__list > li > span,
+body.single-post a.wppt-article-rail__toc-link {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: block;
+  padding-block-start: 0.22rem;
+  color: var(--cds-ink);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-medium);
+  line-height: 1.42;
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+body.single-post a.wppt-article-rail__toc-link strong {
+  color: var(--cds-primary-deep);
+  font-weight: var(--cds-weight-bold);
+}
+
+body.single-post a.wppt-article-rail__toc-link:hover,
+body.single-post a.wppt-article-rail__toc-link:focus-visible {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+  transform: translateX(2px);
+}
+
+body.single-post .wppt-article-rail__summary {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--cds-ink-muted);
+}
+
+/* Author Bio Card in the Rail */
+body.single-post .wppt-article-rail__author .wppt-article-rail__avatar {
+  box-sizing: border-box;
+  margin: 0;
+  inline-size: 4.75rem !important;
+  block-size: 4.75rem !important;
+  width: 4.75rem !important;
+  height: 4.75rem !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50%;
+  border: 2px solid var(--cds-primary-deep);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  box-shadow: var(--cds-shadow);
+}
+
+body.single-post .wppt-article-rail__author .wppt-article-rail__avatar img {
+  display: block;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-inline-size: none !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: 18% 8%;
+  transform: scale(1.22);
+  transform-origin: 35% 22%;
+  border-radius: 0;
+}
+
+/* —— Previous / Next Article Switcher (`.wppt-article-nav`) ———————————————— */
+body.single-post .wppt-article-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--cds-space-4);
+  width: 100%;
+}
+
+body.single-post a.wppt-article-nav__card {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.35rem 1.5rem;
+  padding-block-start: calc(1.35rem + 4px);
+  background: var(--cds-surface);
+  border: 1.5px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+body.single-post a.wppt-article-nav__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+body.single-post a.wppt-article-nav__card--next {
+  align-items: flex-end;
+  text-align: end;
+}
+
+body.single-post a.wppt-article-nav__card:hover,
+body.single-post a.wppt-article-nav__card:focus-visible {
+  border-color: var(--cds-primary-deep);
+  box-shadow: -5px 5px 0 var(--cds-accent), var(--cds-shadow-md);
+  transform: translate(1.5px, -1.5px);
+  text-decoration: none;
+}
+
+body.single-post .wppt-article-nav__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-primary-soft);
+  font-size: 0.71875rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  color: var(--cds-primary-deep);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+body.single-post a.wppt-article-nav__card:hover .wppt-article-nav__dir,
+body.single-post a.wppt-article-nav__card:focus-visible .wppt-article-nav__dir {
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+}
+
+body.single-post .wppt-article-nav__title {
+  font-family: var(--cds-font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.3;
+  color: var(--cds-ink-deep);
+}
+
+body.single-post a.wppt-article-nav__card:hover .wppt-article-nav__title,
+body.single-post a.wppt-article-nav__card:focus-visible .wppt-article-nav__title {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2px;
+}
+
+body.single-post .wppt-article-nav__cat {
+  font-size: 0.8125rem;
+  color: var(--cds-ink-muted);
+}
+
+/* —— "More from the Blog" 3-Up Grid (`.wppt-article-more`) —————————————————— */
+body.single-post .wppt-article-more > .wppt-article-more__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-space-5);
+}
+
+body.single-post .wppt-article-more__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cds-space-5);
+}
+
+body.single-post .wppt-article-more__card {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  padding-block-start: calc(1.5rem + 4px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+body.single-post .wppt-article-more__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+body.single-post .wppt-article-more__card:hover,
+body.single-post .wppt-article-more__card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-shadow-md);
+}
+
+body.single-post .wppt-article-more__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+body.single-post .wppt-article-more__head .wppt-card__topic-tile {
+  flex: 0 0 auto;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  margin: 0.08rem 0 0;
+}
+
+body.single-post .wppt-article-more__card-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: 1.1rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.28;
+  letter-spacing: var(--cds-tracking-display);
+}
+
+body.single-post .wppt-article-more__card-title a {
+  color: var(--cds-ink-deep);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+body.single-post .wppt-article-more__card-title a:hover,
+body.single-post .wppt-article-more__card-title a:focus-visible {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.14em;
+}
+
+body.single-post .wppt-article-more__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84375rem;
+  color: var(--cds-ink-muted);
+}
+
+body.single-post .wppt-article-more__author {
+  font-weight: var(--cds-weight-semibold);
+  color: var(--cds-ink-deep);
+}
+
+body.single-post .wppt-article-more__excerpt {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--cds-ink-muted);
+}
+
+body.single-post a.wppt-article-more__cta {
+  margin-block-start: auto;
+  padding-block-start: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1.5px solid var(--cds-primary-deep);
+  color: var(--cds-primary-deep);
+  font-size: 0.875rem;
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+body.single-post a.wppt-article-more__cta:hover,
+body.single-post a.wppt-article-more__cta:focus-visible {
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-primary);
+  text-decoration: none;
+}
+
+body.single-post a.wppt-article-more__cta:hover .wppt-btn-icon,
+body.single-post a.wppt-article-more__cta:focus-visible .wppt-btn-icon {
+  color: var(--cds-accent);
+  transform: translateX(3px);
+}
+
+@media (max-width: 64rem) {
+  body.single-post .wppt-article-hero > .wppt-article-hero__shell.has-media,
+  body.single-post .cds-article-frame.wppt-article-frame {
+    grid-template-columns: 1fr;
+  }
+
+  body.single-post .cds-article-frame.wppt-article-frame > aside {
+    position: static;
+  }
+
+  body.single-post .wppt-article-more__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  body.single-post .wppt-article__sheet {
+    padding: var(--cds-space-5) var(--cds-space-4);
+    padding-block-start: calc(var(--cds-space-5) + 5px);
+  }
+
+  body.single-post .wppt-article__sheet .wp-block-post-content blockquote.wp-block-quote {
+    padding: 1.25rem 1.15rem 1.25rem 2.75rem;
+  }
+}
+
+/* —— Default Page Template (`templates/page.html`) ———————————————————————————
+   Gives every standard WordPress page (`/about/`, `/editorial-policy/`, etc.)
+   the WP Product Talk stage, lifted brand-striped sheet, sticky Quick Jump +
+   Co-Hosts rail, visual co-host & platform cards, and styled FAQ blocks out of
+   the box. Specimen pages (`is-kit-specimen`) stay unpadded for e2e locks. */
+
+.wppt-page-hero:not(.is-kit-specimen) {
+  position: relative;
+  background-color: var(--cds-panel-soft);
+  background-image: radial-gradient(
+    ellipse 78% 34rem at 22% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 88%, transparent) 0%,
+    transparent 100%
+  );
+  border-block-end: 1px solid var(--cds-panel-deep);
+}
+
+.wppt-page-hero:not(.is-kit-specimen) > .wppt-page-hero__grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto;
+  margin-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(24rem, 32rem);
+  gap: var(--cds-space-6) var(--cds-split);
+  align-items: center;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__grid > * {
+  margin-block: 0;
+  margin-inline: 0;
+  min-inline-size: 0;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--cds-space-4);
+  width: 100%;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__copy > * {
+  margin-block: 0;
+  margin-inline: 0;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-article-hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-article-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  border: 1.5px solid var(--cds-ink-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 rgba(23, 19, 41, 0.14);
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-article-hero__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.82rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-panel-deep);
+  background: var(--cds-surface);
+  color: var(--cds-primary-deep);
+  font-size: 0.75rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wp-block-post-title.wppt-page-hero__title {
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: clamp(2.15rem, 3.6vw, 3.2rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.08;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+  max-inline-size: 22ch;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__lede,
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__lede p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--cds-weight-regular);
+  line-height: 1.6;
+  color: var(--cds-ink);
+  max-inline-size: 58ch;
+}
+
+.wppt-page-hero:not(.is-kit-specimen) .wppt-page-hero__lede {
+  padding-inline-start: var(--cds-space-4);
+  border-inline-start: 4px solid var(--cds-primary);
+}
+
+/* Main Page Reading Stage & 2-Column Frame */
+.wppt-page-stage:not(.is-kit-specimen) {
+  background-image: radial-gradient(
+    ellipse 70% 28rem at 50% 0%,
+    color-mix(in srgb, var(--cds-primary-soft) 50%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.wppt-page-stage:not(.is-kit-specimen) > .cds-article-frame.wppt-page-frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: 78.75rem;
+  margin-inline: auto;
+  margin-block: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(20rem, 24rem);
+  gap: var(--cds-split);
+  align-items: start;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) > .cds-article-frame.wppt-page-frame > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-space-5);
+  min-inline-size: 0;
+}
+
+/* Lifted Brand-Striped Page Sheet */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 3.4vw, 2.85rem);
+  padding-block-start: calc(clamp(1.75rem, 3.4vw, 2.85rem) + 5px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 5px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet > .wp-block-post-content {
+  width: 100%;
+  max-inline-size: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet > .wp-block-post-content > * {
+  margin-block: 0;
+  margin-inline: 0;
+  max-inline-size: 100%;
+  width: 100%;
+}
+
+/* Typography & Section Headings Inside the Page Sheet */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content p {
+  font-size: 1.09375rem;
+  line-height: 1.7;
+  color: var(--cds-ink);
+  max-inline-size: 66ch;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content a:not(.wp-element-button, .wppt-page-person__ep-link, .wppt-page-platform-card, .wppt-ep-topic-pill) {
+  color: var(--cds-primary-deep);
+  font-weight: var(--cds-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cds-primary) 50%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content a:not(.wp-element-button, .wppt-page-person__ep-link, .wppt-page-platform-card, .wppt-ep-topic-pill):hover,
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content a:not(.wp-element-button, .wppt-page-person__ep-link, .wppt-page-platform-card, .wppt-ep-topic-pill):focus-visible {
+  color: var(--cds-ink-deep);
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2.5px;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content h2 {
+  scroll-margin-block-start: 6.5rem;
+  position: relative;
+  margin-block-start: 1.15rem;
+  padding-block-start: 1.35rem;
+  border-block-start: 1px solid var(--cds-panel-soft);
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  letter-spacing: var(--cds-tracking-display);
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content > h2:first-child {
+  margin-block-start: 0;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content h2::before {
+  content: "";
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 4px;
+  margin-block-end: 0.65rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content h3 {
+  scroll-margin-block-start: 6.5rem;
+  margin-block-start: 0.6rem;
+  font-family: var(--cds-font-display);
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.25;
+  color: var(--cds-primary-deep);
+}
+
+/* Standard Lists Inside the Page Sheet */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content :is(ul, ol):not(.wppt-page-people-list, .wppt-page-platforms-list, .wp-block-social-links) {
+  padding-inline-start: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-inline-size: 65ch;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content :is(ul, ol):not(.wppt-page-people-list, .wppt-page-platforms-list, .wp-block-social-links) li {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--cds-ink);
+  padding-inline-start: 0.25rem;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content :is(ul, ol):not(.wppt-page-people-list, .wppt-page-platforms-list, .wp-block-social-links) li::marker {
+  color: var(--cds-primary);
+  font-weight: var(--cds-weight-bold);
+}
+
+/* —— Co-Host & Emeritus Cards List (`.wppt-page-people-list`) ——————————————— */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content ul.wppt-page-people-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-inline-size: 100%;
+}
+
+.wppt-page-person {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+  padding: 1.15rem 1.2rem;
+  padding-block-start: calc(1.15rem + 3px);
+  background: linear-gradient(180deg, var(--cds-surface) 0%, var(--cds-panel-soft) 100%);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.wppt-page-person::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-page-person:hover,
+.wppt-page-person:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-shadow-md);
+}
+
+.wppt-page-person__avatar {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--cds-primary-deep);
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-page-person__avatar img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 18% 8%;
+  transform: scale(1.22);
+  transform-origin: 35% 22%;
+  border-radius: 0;
+}
+
+.wppt-page-person__avatar--initials {
+  border-color: var(--cds-accent);
+  color: var(--cds-on-dark);
+  font-family: var(--cds-font-display);
+  font-size: 1.15rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.wppt-page-person__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  height: 100%;
+}
+
+.wppt-page-person__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
+}
+
+.wppt-page-person__name {
+  font-family: var(--cds-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-person__role {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  font-size: 0.65rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.wppt-page-person__role.is-emeritus {
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wppt-page-person__bio {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.5;
+  color: var(--cds-ink-muted);
+}
+
+a.wppt-page-person__ep-link {
+  margin-block-start: auto;
+  padding-block-start: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cds-primary-deep);
+  font-size: 0.84375rem;
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+a.wppt-page-person__ep-link:hover,
+a.wppt-page-person__ep-link:focus-visible {
+  color: var(--cds-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2px;
+}
+
+a.wppt-page-person__ep-link .wppt-meta-icon {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  transition: transform 150ms ease;
+}
+
+a.wppt-page-person__ep-link:hover .wppt-meta-icon,
+a.wppt-page-person__ep-link:focus-visible .wppt-meta-icon {
+  transform: translateX(3px);
+}
+
+/* —— Podcast Distribution Platform Cards (`.wppt-page-platforms-list`) —————— */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content ul.wppt-page-platforms-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-inline-size: 100%;
+}
+
+.wppt-page-platform-item {
+  margin: 0;
+  padding: 0;
+}
+
+a.wppt-page-platform-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--cds-panel-soft);
+  border: 1.5px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  color: var(--cds-ink-deep);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.04);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+a.wppt-page-platform-card:hover,
+a.wppt-page-platform-card:focus-visible {
+  background: var(--cds-surface);
+  border-color: var(--cds-primary-deep);
+  box-shadow: -4px 4px 0 var(--cds-accent), var(--cds-shadow);
+  transform: translate(1px, -1px);
+  text-decoration: none;
+}
+
+.wppt-page-platform-card__copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+
+.wppt-page-platform-card__title {
+  font-family: var(--cds-font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-platform-card__sub {
+  font-size: 0.78125rem;
+  line-height: 1.3;
+  color: var(--cds-ink-muted);
+}
+
+a.wppt-page-platform-card:hover .wppt-episodes-hero__platform-arrow,
+a.wppt-page-platform-card:focus-visible .wppt-episodes-hero__platform-arrow {
+  opacity: 1;
+  color: var(--cds-primary-deep);
+  transform: translateX(2px);
+}
+
+/* —— Yoast FAQ Block Cards (`.wp-block-yoast-faq-block`) ———————————————————— */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-block-start: 0.25rem;
+  width: 100%;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-section {
+  box-sizing: border-box;
+  position: relative;
+  padding: 1.25rem 1.45rem;
+  background: linear-gradient(135deg, var(--cds-surface) 0%, var(--cds-panel-soft) 100%);
+  border: 1px solid var(--cds-panel-deep);
+  border-inline-start: 4px solid var(--cds-primary);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-section:hover {
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-shadow-md);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-question {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.3;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-question::before {
+  content: "Q";
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  border-radius: 0.35rem;
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  border: 1.5px solid var(--cds-ink-deep);
+  font-family: var(--cds-font-display);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-answer {
+  margin: 0.6rem 0 0;
+  padding-inline-start: 2.3rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--cds-ink);
+  max-inline-size: 62ch;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-answer p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.wppt-page-faq__topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-start: 0.65rem;
+}
+
+/* —— Sticky Right Rail on Default Pages (`aside.wppt-page-rail`) ———————————— */
+.wppt-page-stage:not(.is-kit-specimen) > .cds-article-frame.wppt-page-frame > aside.wppt-page-rail {
+  position: sticky;
+  inset-block-start: 5.75rem;
+  align-self: start;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-space-4);
+}
+
+.wppt-page-rail .wppt-article-rail__card {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.6rem;
+  padding-block-start: calc(1.5rem + 4px);
+  background: var(--cds-surface);
+  border: 1px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-page-rail .wppt-article-rail__card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 4px;
+  background: var(--cds-brand-stripe);
+}
+
+.wppt-page-rail .wppt-article-rail__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 1.1rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--cds-panel-soft);
+}
+
+.wppt-page-rail .wppt-article-rail__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: var(--cds-radius-sm);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  border: 1.5px solid var(--cds-ink-deep);
+  box-shadow: 0 2px 0 rgba(23, 19, 41, 0.14);
+}
+
+.wppt-page-rail .wppt-article-rail__badge svg {
+  display: block;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+}
+
+.wppt-page-rail .wppt-article-rail__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-inline-size: 0;
+}
+
+.wppt-page-rail .wppt-article-rail__kicker {
+  margin: 0;
+  font-size: 0.71875rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: var(--cds-tracking-meta);
+  text-transform: uppercase;
+  color: var(--cds-primary);
+}
+
+.wppt-page-rail .wppt-article-rail__title {
+  margin: 0;
+  font-family: var(--cds-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.2;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-rail .wppt-article-rail__list > li {
+  padding-block: 0.2rem;
+}
+
+.wppt-page-rail a.wppt-article-rail__toc-link {
+  display: block;
+  color: var(--cds-ink);
+  font-size: 0.9375rem;
+  font-weight: var(--cds-weight-medium);
+  line-height: 1.42;
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.wppt-page-rail a.wppt-article-rail__toc-link:hover,
+.wppt-page-rail a.wppt-article-rail__toc-link:focus-visible {
+  color: var(--cds-primary-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+  transform: translateX(2px);
+}
+
+.wppt-page-rail .wppt-article-rail__summary {
+  margin: 0;
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  color: var(--cds-ink-muted);
+}
+
+.wppt-page-rail__host-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-block-start: 0.95rem;
+}
+
+a.wppt-page-rail__host-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem 0.3rem 0.3rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-panel-soft);
+  border: 1px solid var(--cds-panel-deep);
+  color: var(--cds-ink-deep);
+  font-size: 0.78125rem;
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+a.wppt-page-rail__host-chip:hover,
+a.wppt-page-rail__host-chip:focus-visible {
+  background: var(--cds-primary-soft);
+  border-color: var(--cds-primary);
+  text-decoration: none;
+}
+
+a.wppt-page-rail__host-chip img {
+  display: block;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 20% 10%;
+  background: linear-gradient(145deg, var(--cds-primary-deep) 0%, var(--cds-primary) 55%, var(--cds-pink) 100%);
+  border: 1.5px solid var(--cds-primary-deep);
+  flex: 0 0 auto;
+}
+
+a.wppt-page-rail__host-chip span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wppt-page-rail__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin-block-start: 1.1rem;
+  padding-block-start: 0.95rem;
+  border-block-start: 1px solid var(--cds-panel-soft);
+}
+
+a.wppt-page-rail__cta {
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+a.wppt-page-rail__sublink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--cds-primary-deep);
+  font-size: 0.84375rem;
+  font-weight: var(--cds-weight-bold);
+  text-decoration: none;
+}
+
+a.wppt-page-rail__sublink:hover,
+a.wppt-page-rail__sublink:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--cds-accent);
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 64rem) {
+  .wppt-page-hero:not(.is-kit-specimen) > .wppt-page-hero__grid,
+  .wppt-page-stage:not(.is-kit-specimen) > .cds-article-frame.wppt-page-frame {
+    grid-template-columns: 1fr;
+  }
+
+  .wppt-page-stage:not(.is-kit-specimen) > .cds-article-frame.wppt-page-frame > aside.wppt-page-rail {
+    position: static;
+  }
+}
+
+@media (max-width: 44rem) {
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content ul.wppt-page-people-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet {
+    padding: var(--cds-space-5) var(--cds-space-4);
+    padding-block-start: calc(var(--cds-space-5) + 5px);
+  }
+
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .wp-block-post-content .wp-block-yoast-faq-block .schema-faq-answer {
+    padding-inline-start: 0;
+  }
+}
+
+/* —— Gravity Forms & Guest Submission Form (`templates/page.html`) ——————————
+   Overrides Gravity Forms Orbital blue (`#204ce5`) and unstyled controls with
+   WP Product Talk tokens, sizes the circular avatar preview cleanly beside
+   the Name fields, and gives the Submit button the Inca Yellow pop treatment. */
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper.gform-theme {
+  --gf-color-primary: #5e53c0;
+  --gf-color-primary-rgb: 94, 83, 192;
+  --gf-color-primary-contrast: #ffffff;
+  --gf-color-primary-darker: #38307f;
+  --gf-color-primary-lighter: #e8e6ff;
+  --gf-color-in-ctrl-primary: #5e53c0;
+  --gf-color-in-ctrl-primary-darker: #38307f;
+  --gf-ctrl-border-color: #d4d0f5;
+  --gf-ctrl-label-color-primary: #38307f;
+  --gf-ctrl-label-color-secondary: #4a5568;
+  --gf-radius: 0.5rem;
+  box-sizing: border-box;
+  margin-block-start: 0.5rem;
+  padding: 1.75rem;
+  background: linear-gradient(180deg, var(--cds-panel-soft) 0%, var(--cds-surface) 100%);
+  border: 1.5px solid var(--cds-panel-deep);
+  border-radius: var(--cds-radius-sm);
+  box-shadow: var(--cds-shadow);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform_fields {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.35rem 1.25rem;
+  align-items: start;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield {
+  grid-column: span 12;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-third {
+  grid-column: span 4;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-two-thirds {
+  grid-column: span 8;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-half {
+  grid-column: span 6;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--type-textarea {
+  grid-column: span 12;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gform_validation_container,
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--type-honeypot {
+  display: none;
+}
+
+/* Profile avatar preview inside GF HTML field (#field_3_9) */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield--type-html {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield--type-html > div {
+  inline-size: 7.75rem;
+  block-size: 7.75rem;
+  max-inline-size: 7.75rem;
+  max-block-size: 7.75rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--cds-primary-deep);
+  box-shadow: -4px 4px 0 var(--cds-accent), var(--cds-shadow);
+  background-color: var(--cds-surface);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield--type-html img.guest-profile-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield--type-html img.guest-profile-image[src=""] {
+  display: none;
+}
+
+/* Labels, Required Badges & Helper Descriptions */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield_label,
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper legend.gfield_label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.45rem;
+  padding: 0;
+  font-family: var(--cds-font-display);
+  font-size: 0.96875rem;
+  font-weight: var(--cds-weight-bold);
+  line-height: 1.3;
+  color: var(--cds-ink-deep);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield_required {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--cds-radius-pill);
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  font-family: var(--cds-font-body);
+  font-size: 0.6875rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield_required .gfield_required_text {
+  color: inherit;
+  font-size: inherit;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform-field-label--type-sub {
+  display: block;
+  margin-block-start: 0.3rem;
+  font-size: 0.78125rem;
+  font-weight: var(--cds-weight-semibold);
+  color: var(--cds-ink-muted);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield_description {
+  margin-block-start: 0.4rem;
+  padding: 0;
+  font-size: 0.84375rem;
+  line-height: 1.48;
+  color: var(--cds-ink-muted);
+}
+
+/* Complex Two-Column Sub-Fields (First/Last Name, Enter/Confirm Email) */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .ginput_complex.gform-grid-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  width: 100%;
+}
+
+/* Text, Email, URL, File & Textarea Inputs */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"],
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--cds-radius-sm);
+  border: 1.5px solid var(--cds-panel-deep);
+  background-color: var(--cds-surface);
+  color: var(--cds-ink);
+  font-family: var(--cds-font-body);
+  font-size: 0.96875rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(23, 19, 41, 0.03);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper textarea {
+  min-block-size: 7.5rem;
+  resize: vertical;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper :is(
+  input[type="text"],
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"],
+  select,
+  textarea
+):focus {
+  outline: none;
+  border-color: var(--cds-primary);
+  box-shadow: var(--cds-focus);
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper input[type="file"] {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--cds-radius-sm);
+  border: 1.5px dashed var(--cds-primary);
+  background: var(--cds-surface);
+  color: var(--cds-ink);
+  font-family: var(--cds-font-body);
+  font-size: 0.90625rem;
+  cursor: pointer;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper input[type="file"]::file-selector-button {
+  margin-inline-end: 0.75rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--cds-radius-pill);
+  border: 1.5px solid var(--cds-primary-deep);
+  background: var(--cds-primary-soft);
+  color: var(--cds-primary-deep);
+  font-family: var(--cds-font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--cds-weight-bold);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper input[type="file"]::file-selector-button:hover {
+  background: var(--cds-primary-deep);
+  color: var(--cds-on-dark);
+}
+
+/* Submit Button Footer */
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform-footer,
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform_footer {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--cds-panel-deep);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform_button.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.75rem;
+  border-radius: var(--cds-radius-pill);
+  border: 2px solid var(--cds-ink-deep);
+  background: var(--cds-accent);
+  color: var(--cds-on-accent);
+  font-family: var(--cds-font-display);
+  font-size: 1rem;
+  font-weight: var(--cds-weight-bold);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: -4px 4px 0 var(--cds-ink-deep), var(--cds-shadow);
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform_button.button:hover,
+.wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gform_button.button:focus-visible {
+  background: #ffe042;
+  color: var(--cds-on-accent);
+  transform: translate(1.5px, -1.5px);
+  box-shadow: -6px 6px 0 var(--cds-ink-deep), var(--cds-shadow-md);
+}
+
+@media (max-width: 48rem) {
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-third,
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-two-thirds,
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .gfield.gfield--width-half {
+    grid-column: span 12;
+  }
+
+  .wppt-page-stage:not(.is-kit-specimen) .wppt-page__sheet .gform_wrapper .ginput_complex.gform-grid-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+

@@ -1,0 +1,95 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0">
+	<!-- wp:group {"align":"full","className":"wppt-episodes-hero wppt-guest-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-6","bottom":"var:preset|spacing|space-6","left":"var:preset|spacing|space-5","right":"var:preset|spacing|space-5"}}},"layout":{"type":"constrained","contentSize":"78.75rem"}} -->
+	<div class="wp-block-group alignfull wppt-episodes-hero wppt-guest-hero" style="padding-top:var(--wp--preset--spacing--space-6);padding-right:var(--wp--preset--spacing--space-5);padding-bottom:var(--wp--preset--spacing--space-6);padding-left:var(--wp--preset--spacing--space-5)">
+		<!-- wp:group {"className":"wppt-episodes-hero__grid","layout":{"type":"default"}} -->
+		<div class="wp-block-group wppt-episodes-hero__grid">
+			<!-- wp:group {"className":"wppt-guest-hero__portrait","templateLock":"all","layout":{"type":"default"}} -->
+			<div class="wp-block-group wppt-guest-hero__portrait"></div>
+			<!-- /wp:group -->
+
+			<!-- wp:group {"className":"wppt-episodes-hero__copy","layout":{"type":"default"}} -->
+			<div class="wp-block-group wppt-episodes-hero__copy">
+				<!-- wp:group {"className":"wppt-guest-hero__bar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+				<div class="wp-block-group wppt-guest-hero__bar">
+					<!-- wp:paragraph {"className":"wppt-latest__eyebrow wppt-episodes-hero__eyebrow"} -->
+					<p class="wppt-latest__eyebrow wppt-episodes-hero__eyebrow">Featured Guest</p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:group {"className":"wppt-guest-hero__stats","templateLock":"all","layout":{"type":"flex"}} -->
+					<div class="wp-block-group wppt-guest-hero__stats"></div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
+
+				<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1,"className":"wppt-episodes-hero__title"} /-->
+
+				<!-- wp:term-description {"className":"wppt-episodes-hero__lede"} /-->
+
+				<!-- wp:group {"className":"wppt-guest-hero__social","templateLock":"all","layout":{"type":"flex"}} -->
+				<div class="wp-block-group wppt-guest-hero__social"></div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"wppt-episodes-stage","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-6","bottom":"var:preset|spacing|space-8","left":"var:preset|spacing|space-5","right":"var:preset|spacing|space-5"}}},"layout":{"type":"constrained","contentSize":"78.75rem"}} -->
+	<div class="wp-block-group alignfull wppt-episodes-stage has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--space-6);padding-right:var(--wp--preset--spacing--space-5);padding-bottom:var(--wp--preset--spacing--space-8);padding-left:var(--wp--preset--spacing--space-5)">
+		<!-- wp:group {"className":"wppt-episodes-index","layout":{"type":"default"}} -->
+		<div class="wp-block-group wppt-episodes-index">
+			<!-- wp:group {"className":"wppt-episodes-toolbar","templateLock":"all","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+			<div class="wp-block-group wppt-episodes-toolbar"></div>
+			<!-- /wp:group -->
+
+			<!-- wp:query {"queryId":10,"query":{"perPage":1,"pages":1,"offset":0,"postType":"podcast","order":"desc","orderBy":"date","inherit":false},"className":"wppt-ep-lead-query","layout":{"type":"default"}} -->
+			<div class="wp-block-query wppt-ep-lead-query">
+				<!-- wp:post-template {"layout":{"type":"default"}} -->
+					<!-- wp:group {"tagName":"article","className":"wppt-ep-lead","layout":{"type":"default"}} -->
+					<article class="wp-block-group wppt-ep-lead">
+						<!-- wp:post-title {"level":2,"isLink":true} /-->
+					</article>
+					<!-- /wp:group -->
+				<!-- /wp:post-template -->
+			</div>
+			<!-- /wp:query -->
+
+			<!-- wp:group {"className":"wppt-episodes-subhead","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+			<div class="wp-block-group wppt-episodes-subhead">
+				<!-- wp:paragraph {"className":"wppt-articles-subhead__label"} -->
+				<p class="wppt-articles-subhead__label">More episodes</p>
+				<!-- /wp:paragraph -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:query {"queryId":11,"query":{"perPage":8,"pages":0,"offset":0,"postType":"podcast","order":"desc","orderBy":"date","inherit":true},"className":"wppt-ep-feed-query","layout":{"type":"default"}} -->
+			<div class="wp-block-query wppt-ep-feed-query">
+				<!-- wp:post-template {"className":"wppt-episodes-feed","layout":{"type":"default"}} -->
+					<!-- wp:group {"tagName":"article","className":"wppt-ep-row","layout":{"type":"default"}} -->
+					<article class="wp-block-group wppt-ep-row">
+						<!-- wp:post-title {"level":2,"isLink":true} /-->
+					</article>
+					<!-- /wp:group -->
+				<!-- /wp:post-template -->
+
+				<!-- wp:query-pagination {"paginationArrow":"arrow","className":"wppt-pagination","layout":{"type":"flex","justifyContent":"space-between"}} -->
+					<!-- wp:query-pagination-previous {"label":"Newer episodes"} /-->
+					<!-- wp:query-pagination-numbers /-->
+					<!-- wp:query-pagination-next {"label":"Older episodes"} /-->
+				<!-- /wp:query-pagination -->
+			</div>
+			<!-- /wp:query -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:pattern {"slug":"cds/listen-strip"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

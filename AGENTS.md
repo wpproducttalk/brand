@@ -108,9 +108,16 @@ Edit in this order so the pieces stay in sync:
    own (`spacing`, `components`).
 5. Run `npm run customize` or `npm run sync:design-md`. After token or contract
    changes that WordPress should see, run `npm run compile:wordpress` (customize
-   already does this). The thin theme lives in `wordpress/cds/`. Copy it with
-   `node scripts/sync-theme.mjs --dest <wp-content/themes/<slug>>`. `<slug>` is `brand-defaults.json` after compile (Example Brand installs as `example-brand`; a `cds` dest is retargeted). After a visual
-   change, run `npm run test:wp` against a live site (`CDS_WP_BASE_URL`).
+   already does this; it also runs `scripts/verify-wordpress.mjs` for block
+   schema, HTML-to-comment class sync, Core preset collisions, and CSS
+   specificity). The thin theme lives in `wordpress/cds/`. Copy it with
+   `node scripts/sync-theme.mjs --dest <wp-content/themes/<slug>>` (which checks
+   for Site Editor database overrides shadowing the theme; pass
+   `--clean-db-overrides` to reset them). `<slug>` is `brand-defaults.json`
+   after compile (Example Brand installs as `example-brand`; a `cds` dest is
+   retargeted). For fast inner-loop layout checks before the full Playwright
+   suite, run `node scripts/inspect-dom.mjs --url=/ --selector="..."`. After a
+   visual change, run `npm run test:wp` against a live site (`CDS_WP_BASE_URL`).
 
 ## Job D: WordPress projection
 

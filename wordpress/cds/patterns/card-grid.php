@@ -46,7 +46,7 @@
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p>One sans family for titles and reading. No third family.</p>
+			<p>Display serif for titles. Body sans for reading. No third family.</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->

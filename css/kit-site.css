@@ -29,6 +29,7 @@
   padding-inline: var(--cds-space-5);
 }
 
+.site-header,
 .site-wide,
 .site-band > * {
   max-inline-size: 60rem;
@@ -54,31 +55,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--cds-space-4);
-  max-inline-size: none;
-  padding-block: var(--cds-space-5) 0;
-  background: var(--cds-surface-dark);
-  color: var(--cds-on-dark);
-  border-block-end: 0;
-}
-
-.site-header::after {
-  content: "";
-  flex: 1 0 100%;
-  block-size: var(--cds-brand-stripe-width);
-  margin-inline: calc(-1 * var(--cds-space-5));
-  background: var(--cds-brand-stripe);
-}
-
-.site-header .site-brand strong {
-  color: var(--cds-on-dark);
-}
-
-.site-header .site-brand span {
-  color: var(--cds-on-dark-muted);
-}
-
-.site-header .site-nav a {
-  color: var(--cds-on-dark);
+  padding-block: var(--cds-space-5);
+  border-block-end: 1px solid var(--cds-rule);
 }
 
 .site-hero {

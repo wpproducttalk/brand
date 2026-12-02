@@ -1,0 +1,43 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0">
+	<!-- wp:group {"align":"full","className":"wppt-episode-stage","backgroundColor":"paper","style":{"spacing":{"padding":{"top":"var:preset|spacing|space-7","bottom":"var:preset|spacing|space-7","left":"var:preset|spacing|space-5","right":"var:preset|spacing|space-5"}}},"layout":{"type":"constrained","contentSize":"78.75rem"}} -->
+	<div class="wp-block-group alignfull wppt-episode-stage has-paper-background-color has-background" style="padding-top:var(--wp--preset--spacing--space-7);padding-right:var(--wp--preset--spacing--space-5);padding-bottom:var(--wp--preset--spacing--space-7);padding-left:var(--wp--preset--spacing--space-5)">
+		<!-- wp:pattern {"slug":"cds/episode-stage"} /-->
+
+		<!-- wp:group {"className":"wppt-episode","layout":{"type":"default"}} -->
+		<div class="wp-block-group wppt-episode">
+			<!-- wp:group {"className":"cds-stack wppt-episode__main","layout":{"type":"default"}} -->
+			<div class="wp-block-group cds-stack wppt-episode__main">
+				<!-- wp:group {"className":"wppt-episode__notes","layout":{"type":"default"}} -->
+				<div class="wp-block-group wppt-episode__notes">
+					<!-- wp:paragraph {"className":"wppt-latest__eyebrow wppt-episode__eyebrow"} -->
+					<p class="wppt-latest__eyebrow wppt-episode__eyebrow">Episode breakdown</p>
+					<!-- /wp:paragraph -->
+
+					<!-- wp:heading {"level":2} -->
+					<h2 class="wp-block-heading">In this episode</h2>
+					<!-- /wp:heading -->
+
+					<!-- wp:post-content {"layout":{"type":"default"}} /-->
+				</div>
+				<!-- /wp:group -->
+
+				<!-- wp:pattern {"slug":"cds/episode-transcript"} /-->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:pattern {"slug":"cds/episode-people"} /-->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:pattern {"slug":"cds/listen-strip"} /-->
+
+	<!-- wp:pattern {"slug":"cds/episodes-recent"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

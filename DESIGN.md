@@ -15,11 +15,11 @@ colors:
   panel: "#e8e6ff"
   panel-deep: "#d4d0f5"
   panel-soft: "#f4f3ff"
-  ink: "#394158"
+  ink: "#171329"
   ink-deep: "#38307f"
   ink-muted: "#4a5568"
   ink-soft: "#4c5667"
-  rule: "rgba(56, 48, 127, 0.14)"
+  rule: "#c4c4c4"
   success: "#13612e"
   success-soft: "#d1fae5"
   warning: "#f5a524"
@@ -33,59 +33,61 @@ colors:
   on-accent: "#38307f"
   on-dark: "#ffffff"
   on-dark-muted: "rgba(255, 255, 255, 0.78)"
+  grey: "#c4c4c4"
+  pink: "#cb4fd1"
 typography:
   display-xl:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 3.5rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-lg:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 3rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-md:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 2.25rem
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: -0.015em
   display-sm:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.75rem
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.15
     letterSpacing: -0.015em
   body-lg:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.375rem
     fontWeight: 400
     lineHeight: 1.5
   body-md:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.6
   body-sm:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.35
   label:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
-    fontWeight: 700
+    fontWeight: 500
     lineHeight: 1.35
   meta:
-    fontFamily: "Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontFamily: Noto Sans, system-ui, -apple-system, Segoe UI, sans-serif
     fontSize: 1rem
     fontWeight: 700
     lineHeight: 1.35
     letterSpacing: 0.06em
   code:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace"
+    fontFamily: JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.55
@@ -254,10 +256,15 @@ components:
     typography: "{typography.code}"
 layout:
   measure: 62ch
-  content-size: 40rem
+  content-size: 60rem
   wide-size: 60rem
   gutter: "{spacing.5}"
   inset: "{spacing.6}"
+  cluster: "{spacing.3}"
+  stack: "{spacing.5}"
+  grid: "{spacing.5}"
+  section: "{spacing.6}"
+  split: "{spacing.7}"
 elevation:
   sm: "0 2px 14px rgba(15, 23, 42, 0.06)"
   md: "0 10px 32px rgba(15, 23, 42, 0.1)"
@@ -267,53 +274,50 @@ focus:
 
 ## Overview
 
-WP Product Talk is a weekly podcast for WordPress product owners: founders,
-marketers, and operators who want practical insight from people who have run
-real plugin and SaaS businesses. The brand should feel confident, energetic, and
-community-led. It must never look generic “AI purple,” corporate grey, or like a
-status-colour carnival.
+Example Brand is the placeholder identity shipped with this template so the
+system renders and reads as a finished thing on first clone. Replace this
+section with your own brand in two or three sentences: who it serves, how it
+should feel, and what it must never look like.
 
-The identity is violet-led with a bright gold accent: soft lavender paper and
-panels, deep Minsk purple for ink on emphasis, Blue Violet for primary actions,
-and gold used sparingly for high-stakes moments. Type is Noto Sans throughout
-for clarity on screens and episode pages.
+The demo identity is light and easy on the eyes: cool slate paper, navy ink,
+one cyan primary, and a single rose accent used sparingly for contrast. Serif
+for voice, sans for clarity.
 
 This file is normative. Agents and generators must read it before choosing
 colour, type, radius, or components, and must map values to the CSS custom
 properties in `css/tokens.css` (`--cds-*`) rather than inventing parallel ones.
-The human reference site starts at `index.html` and walks Color → Type →
-Layout → Pieces → Pages → The site. Assets and Design.md sit under that walk.
+The human reference site starts at `index.html`. The sidebar groups are Overview, Brand & assets, Tokens, Components, Patterns & layout, Showcase, and DESIGN.md. Those names are the catalog. They are not folders.
 
-Brand feel:
-- Vibrant and clear; purple carries the brand, gold punches through
+Brand feel (replace with yours):
+- Calm, structured, legible; depth stays quiet
 - One primary interactive colour; the accent is rare and intentional
-- Friendly authority for product owners, not hype or enterprise coldness
+- Air over density: prefer another section over a crowded one
 
 Surfaces this system must serve equally well:
-1. Marketing and website pages (wpproducttalk.com)
-2. Episode and show surfaces
-3. Compact admin or plugin-adjacent chrome
-4. Documents, surveys, and reports
+1. Marketing and website pages
+2. Product UI (boards, forms, dashboards)
+3. Compact admin or plugin chrome
+4. Documents and reports
 
 ## How this system is built
 
 Three layers, in order. The reference walk follows them.
 
 1. **Design tokens** — primitive, semantic, and component. Color and type are this layer. See Token layers.
-2. **Every Layout** — intrinsic primitives in `css/layouts.css` (Stack, Cluster, Center, Grid, Split) plus Copy. Mixed marketing copy uses `.cds-copy` (Gestalt proximity), not an even stack. See Layout.
-3. **Compose** — Pieces are those tokens on those primitives. Pages are Pieces composed into landing jobs. The site is one page from that list.
+2. **Every Layout** — intrinsic primitives in `css/layouts.css` (Stack, Cluster, Center, Grid, Split/Switcher, Sidebar, Frame, Box) plus Copy. Mixed marketing copy uses `.cds-copy` (Gestalt proximity), not an even stack. See Layout.
+3. **Compose** — Components put tokens on the primitives. Patterns and the eight page jobs compose those components. Showcase is four pages from that list.
 
-Walk: Start → Color → Type → Layout → Pieces → Pages → The site. Assets and Design.md sit under that walk. Do not treat Pieces and Pages as two catalogs. A control’s look lives under Components; a page job may include that control.
+Catalog: Overview, Brand & assets, Tokens, Components, Patterns & layout, Showcase, DESIGN.md. Atoms, molecules, organisms, and pages are labels on those groups. Do not treat them as folders.
 
 ## Token layers
 
-Tokens come in three layers. Keep these names. Only values change.
+Tokens come in three layers. Keep these names when a brand forks. Only values change.
 
-1. **Primitives** in this kit are the `--cds-primary-1`…`--cds-primary-5` ramp (and `--cds-chart-1`…`4`, which alias brand jobs). There is no separate hue-named scale file. A fork of the template may add private primitives in CSS. Authors do not pick from this layer in a theme.
+1. **Primitives** in this kit are the `--cds-primary-1`…`--cds-primary-5` ramp (and `--cds-chart-1`…`4`, which alias brand jobs). There is no separate hue-named scale file (`cyan-500` and friends). A fork may add private primitives in CSS. Authors do not pick from this layer in a theme.
 2. **Semantic tokens** are jobs: `primary`, `ink`, `ink-deep`, `paper`, `accent`. The `colors:` map in this file is that layer. Pairing colours (`on-primary`, `on-accent`, `on-dark`) sit here too. Compilers and WordPress presets use these names.
 3. **Component tokens** are the `components:` recipes in this file (`button-primary`, `surface`). Hierarchy words (`primary`, `secondary`) belong on components, not on leftover brand colours.
 
-Do not put a hue in the semantic map (`green`, `cream`, `orange`). Authors, `theme.json` slugs, and other surfaces only see the job names.
+Do not put a hue in the semantic map (`green`, `cream`, `orange`). A fork may alias primitives in CSS (`--cds-primary` pointing at a private green). Authors, `theme.json` slugs, and other brands only see the job names.
 
 YAML names in this file are not always the CSS custom-property names. Map them before grepping `tokens.css`:
 
@@ -324,7 +328,13 @@ YAML names in this file are not always the CSS custom-property names. Map them b
 | `elevation.sm` / `elevation.md` | `--cds-shadow` / `--cds-shadow-md` |
 | `focus.ring` | `--cds-focus` |
 | `layout.wide-size` | `--cds-max` |
+| `layout.gutter` | `--cds-gutter` (equals `--cds-space-5`) |
 | `layout.inset` | `--cds-inset` (equals `--cds-space-6`) |
+| `layout.cluster` | `--cds-cluster` (equals `--cds-space-3`) |
+| `layout.stack` | `--cds-stack` (equals `--cds-space-5`) |
+| `layout.grid` | `--cds-grid` (equals `--cds-space-5`) |
+| `layout.section` | `--cds-section` (equals `--cds-space-6`) |
+| `layout.split` | `--cds-split` (equals `--cds-space-7`) |
 | `layout.content-size` | WordPress `theme.json` `contentSize` only. Not a `--cds-*` variable |
 
 `ink-deep` is a rank of ink, not a colour. Do not use `secondary` or `tertiary` as colour names — they collide with `button-secondary`. Muted text is `ink-muted`. A rare second punch is `accent`.
@@ -334,22 +344,36 @@ YAML names in this file are not always the CSS custom-property names. Map them b
 WordPress is a projection of this file, not a second system. The contract is
 [`WORDPRESS.md`](WORDPRESS.md). The compiler writes `wordpress/cds/`. Keep the
 `layout`, `elevation`, and `focus` front-matter groups — customize does not
-own them. `layout.content-size` (40rem) is the article `contentSize`. Landing
-columns use `wide-size` / `--cds-max` (60rem). Neither is a reading `ch`.
+own them. Default pages use the same shell as the header: `content-size` and
+`wide-size` are both 60rem (`--cds-max`). Reading width is `measure` (`ch`)
+on flow text, not a narrower `contentSize`. A 40rem main track is for a
+sidebar template later.
 
-## Fork status
+Gap jobs (`cluster`, `stack`, `grid`, `section`, `split`) are names on the
+existing `spacing` scale, not new spacing presets and not Layer B custom
+tokens. See *Choose a layer*. `space-1`…`space-8` stay the picker. The
+compiler sets Core `blockGap` defaults from those jobs (`buttons` ← cluster,
+`group` and root ← stack, `post-content` ← section). Kit primitives and Core
+grid read the `--cds-*` aliases in CSS. Do not add a second gap picker. If a
+job should breathe more, change the YAML step (5 → 6, or 6 → 7), not a
+one-off margin.
 
-This folder is the public WP Product Talk design system, forked from the
-Design System Template. Palette and fonts live in `brand.json`. Marks are in
-`assets/`. Re-run `npm run customize` only after editing `brand.json`. Leave
-**Token layers** and **WordPress** as-is. Do not hand-edit the generated colour
-/ typography / rounded front matter — customize overwrites those blocks.
+## Make it yours
 
-**Asset gap:** there is no confirmed light-background wordmark
-(`assets/logos/wordmark.svg`) and no mono lockup (`wordmark-mono.svg`). On light
-paper use the square mark. On `surface-dark` bands use
-`assets/logos/wordmark-white.svg`. Do not invent, recolour, or stretch a
-substitute.
+Keep the token names. Change the values via `brand.json`, then the prose.
+
+1. Edit `brand.json` (name, colours, fonts, radii). Set `placeholder` to false.
+2. Run `npm run customize` (applies tokens, fonts, this file's front matter,
+   HTML stamps, and the `design-md.html` embed).
+3. Rewrite Overview, Colors, Typography, and Do's and Don'ts below in your own
+   words. Leave **Token layers** and **WordPress** as-is. Do not hand-edit the
+   generated colour / typography / rounded front matter — customize overwrites
+   those blocks.
+4. Replace `assets/` marks. Run customize again after prose edits.
+5. See `CUSTOMIZE.md` and `AGENTS.md` Job B (entry UI: `customize.html`).
+
+Anything you do not customise stays a visible placeholder rather than a silent
+default, which is intentional.
 
 ## Colors
 
@@ -364,33 +388,28 @@ Semantic roles. Use these names in reasoning; hex values live in front matter.
 | Panel deep | `panel-deep` | Stronger panel, secondary button border and hover |
 | Panel soft | `panel-soft` | Quietest fill: notes, code paper, table headers |
 | Rule | `rule` | Hairline borders |
-| Ink | `ink` | Body text |
-| Ink deep | `ink-deep` | Headings, text on light accent fills |
+| Ink | `ink` | Body text. Official name: Corbeau |
+| Ink deep | `ink-deep` | Headings. Official name: Majestic Eggplant |
 | Ink muted | `ink-muted` | Captions, helper text, secondary copy |
 | Ink soft | `ink-soft` | Meta only, never body copy |
-| Primary | `primary` | Links, primary action, accent subheads |
-| Primary deep | `primary-deep` | Primary hover and pressed |
+| Primary | `primary` | Links and the main action. Official name: Simply Purple |
+| Primary deep | `primary-deep` | Hover, hero, sidebar. Official name: Majestic Eggplant |
 | Primary soft | `primary-soft` | Soft fills, chips, selected states |
-| Accent | `accent` | Rare high-stakes CTA, emphasis rules |
+| Accent | `accent` | Rare high-stakes CTA. Official name: Inca Yellow |
+| Grey | `grey` | Rules and quiet chrome. Official name: Explosive Grey. Not body text |
+| Pink | `pink` | Large type and fills. Official name: Love Priestess. Not small text on white |
 | Accent soft | `accent-soft` | Soft accent fills, never a page wash |
-| On primary / on accent / on dark | `on-*` | Text on those fills. `on-dark-muted` is body on `surface-dark`. Gold CTAs use `on-accent` (deep purple), not white |
-| Surface dark | `surface-dark` | Header chrome, kit sidebar, dark callout cards, hero-adjacent bands |
-| Brand stripe | `--cds-brand-stripe` | 5px gold → magenta → blue rule under dark chrome. Not a wash |
+| On primary / on accent / on dark | `on-*` | Text on those fills. `on-dark-muted` is body on `surface-dark` |
+| Surface dark | `surface-dark` | Dark callout cards and hero bands |
 | Success / Warning / Danger / Info | semantic | Status only, not decoration |
 
 **How primary and accent relate.** Brand colours need a deliberate relationship,
 not a second random favourite. For this kit, **accent must contrast with
-primary** so a rare high-stakes CTA can cut through a violet-led page. The
-common options:
-
-- **Complementary / near-complementary** (opposites or near-opposites): maximum
-  pop. WP Product Talk uses this: Blue Violet primary + gold accent. Warm amber
-  stays on `warning`, and red stays on `danger`, so the brand CTA does not look
-  like a status colour. Gold labels use `on-accent` (deep purple), not white.
-- **Analogous** (neighbours on the wheel): calm and cohesive, but a weak choice
-  for accent if the job of accent is to stand out.
-- **Split-complementary / triadic**: more energy than analogous, slightly less
-  clash than a straight complement. Useful when you need a third brand hue.
+primary** so a rare high-stakes CTA can cut through a purple page. Inca Yellow
+on Majestic Eggplant does that. Warm amber stays on `warning`, and red stays
+on `danger`, so the brand yellow does not look like a status colour.
+A neighbour hue would sit too close to Simply Purple to do that job. Love
+Priestess is the third brand hue, for large type and fills.
 
 Product systems also separate **brand roles** (primary, secondary/accent) from
 **semantic roles** (success, warning, danger, info). Do not let a brand accent
@@ -408,33 +427,39 @@ Rules:
 - Text on a filled surface uses its paired `on-*` token: `on-primary` on primary
   fills, `on-accent` on accent fills, `on-dark` on `surface-dark`. Recheck AA
   whenever you change an accent hue
+- Check WCAG AA (4.5:1) for body text and AA Large (3:1) for display sizes
+  before shipping any text-on-colour pair. The compile gate is the promised
+  pairs in `scripts/contrast.mjs` (body size, 4.5:1): `on-primary` on `primary`
+  and `primary-deep`, `on-accent` on `accent`, `on-dark` on `surface-dark`,
+  `ink` on `paper`, `surface`, and `primary-soft`, `primary-deep` on
+  `primary-soft`, and `ink-muted` on `paper`, `paper-deep`, `surface`, and
+  `panel`. The Color page matrix is the picture of every pair, including pairs
+  that should fail. It is not the gate. Button labels need AA, not AA Large.
+  Include hover (`primary-deep` + `on-primary`)
+- Every `img` has an `alt` attribute. Empty `alt` means decorative: the mark
+  beside the site title, an icon, or a thumbnail whose link text already names
+  it. An informative photo gets a description. Do not leave the attribute off
 - Soft brand fills use `primary-soft` with `ink` (not `ink-muted`). Solid
   `primary` plus `on-primary` is for buttons, not card bodies, in this demo
 - Never promote `accent` into a second theme colour or a large background fill
 - Semantic colours describe state; do not borrow `danger` or `warning` for brand
   emphasis, and do not alias `accent` to `warning`
-- Check WCAG AA (4.5:1) for body text and AA Large (3:1) for display sizes
-  before shipping any text-on-colour pair. The Color page has a live
-  accessibility matrix scored from these tokens; button labels need AA, not
-  AA Large. Include hover (`primary-deep` + `on-primary`)
 - The `primary-1`…`primary-5` ramp is for charts, illustrations, and
   progressive emphasis, not random decoration. `--cds-primary-4` aliases
   `primary`. `--cds-chart-1`…`4` alias `primary`, `accent`, `success`, and
   `ink-muted`.
-- `info` is an alias of `primary` (Blue Violet). That is intentional: the brand
-  primary already reads informational. Do not invent a second cool hue.
-- The brand stripe is the thin rule under the live site header (gold, magenta,
-  blue). Use `.cds-brand-stripe` or `border-image` at `--cds-brand-stripe-width`
-  (5px). Never as a hero wash, button fill, or page background.
+- `info` ships as an alias of `primary` because the demo primary reads
+  informational. If your primary is warm or playful, set `info` and
+  `info-soft` in `brand.json` and run customize. Do not hand-edit the
+  `@@brand` region.
 
 ## Typography
 
 Three families, one job each:
-- **Display** (`Noto Sans`): titles, section headings, accent subheads.
-  Tracking `--cds-tracking-display`. This brand uses the same sans for display
-  and body. Customize still stamps the family name.
-- **Body sans** (`Noto Sans`): body copy, UI labels, tables, forms, meta.
-  Semibold maps to 700 (Noto Sans 400/700 on Google Fonts for this kit).
+- **Display serif** (`Noto Sans`): titles, section headings, accent subheads.
+  Tracking `--cds-tracking-display`.
+- **Body sans** (`Noto Sans`): body copy, UI labels, tables, forms, meta. The demo
+  maps semibold to 700 because Lato has no 600 cut on Google Fonts.
 - **Mono** (`JetBrains Mono`): code only, never marketing body copy.
 
 Size ladder (`--cds-text-*`):
@@ -468,13 +493,13 @@ display, `--cds-leading-snug` (1.15) for short titles, `--cds-leading-body`
 (1.6) for reading, `--cds-leading-callout` (1.5) for contained copy, and
 `--cds-leading-ui` (1.35) for compact UI.
 
-Weights are 400 and 700 (Noto Sans on Google Fonts for this kit). Prefer the
-emphasis weight for UI chrome before inventing a third weight, and do not
-introduce 500 or 800 without adding a token for it.
+Weights are 400 and 700 in the demo (Lato has no 600 cut). Prefer the
+  emphasis weight for UI chrome before inventing a third weight,
+and do not introduce 500 or 800 without adding a token for it.
 
 Rules:
 - Set reading width with `--cds-measure` in `ch`, never a fixed `px` width
-- Display and body are the same Noto Sans family; do not add a second display face
+- Display serif carries titles; body sans carries paragraphs
 - Sentence case by default; uppercase is for short meta eyebrows with
   `--cds-tracking-meta`
 - One display family and one body family. A third display font is a redesign,
@@ -489,14 +514,15 @@ the intrinsic-layout ideas in *Every Layout* (Pickering & Bell). **Proximity**
 A uniform gap is not proximity. It is a list.
 
 Axioms:
-- **Measure:** no reading line exceeds `--cds-measure`. Flow text is capped;
-  structural shells are not.
-- **Suggestion over prescription:** prefer `max-inline-size`, `min-block-size`,
-  `gap`, and `flex-basis` over fixed `width` and `height`.
+- **Measure:** no reading line exceeds `--cds-measure`. Seed that on flow text (paragraphs, lists, quotes), in `ch`, not as a class authors must remember. Flow text is capped; structural shells are not. The cap is start-aligned in the shell (same left edge as the title). `.cds-center` is the style that centres a measure column. WordPress does this in `block-styles.css`.
+- **Suggestion over prescription:** prefer `max-inline-size`, `min-block-size`, `gap`, and `flex-basis` over fixed `width` and `height`.
 - **One space ratio:** `--cds-ratio` (1.5) seeds space from `1rem` (step 4).
-  Steps 5 to 8 multiply by the ratio; steps 1 to 3 are chrome-only.
+  Steps 5 to 8 multiply by the ratio; steps 1 to 3 are chrome-only. Gap
+  *jobs* (`layout.cluster` / `stack` / `grid` / `section` / `split`) point at
+  those steps. They are not a second scale. One primitive, one gap; row and
+  column are the same number unless a later job splits them.
 - **Boxes:** global `border-box`, logical properties, and `content-box` on
-  reading columns so `ch` measures text rather than text plus padding.
+  reading columns so `ch` measures text rather than text plus padding. A Box has even inset on all sides, or none. Asymmetrical padding is sibling spacing (use Stack gap).
 - **Inset:** framed modules (`.cds-surface`, specimen frames) pad with
   `--cds-inset` (step 6). Do not sit copy against the inner edge.
 
@@ -505,22 +531,42 @@ Primitives in `css/layouts.css`:
 | Class | Job |
 | --- | --- |
 | `.cds-stack` | Even vertical gap. Only when every child is the same kind of thing (stats, tiles). Variants `--sm`, `--md`, `--lg` |
-| `.cds-copy` | Mixed marketing column. Eyebrow hugs the title; title hugs the lede; the button gets more air; proof meta tucks under the action |
-| `.cds-center` | Centred reading column at `--cds-measure`. `.cds-center--gutter` adds `--cds-space-5` inline padding |
-| `.cds-cluster` | Wrapping horizontal group for buttons, pills, tags. `--center` and `--between` for alignment |
+| `.cds-copy` | Mixed marketing column. Eyebrow hugs the title; title hugs the lede; the button gets more air; proof meta tucks under the action. WordPress: Group style Copy |
+| `.cds-box` | Even inset on all sides. Paint (surface, tint, panel, dark) sits on this. WordPress: Group style Box, or a Group with a background |
+| `.cds-center` | Centred reading column at `--cds-measure`. `.cds-center--gutter` adds `--cds-space-5` inline padding. WordPress: Group style Center |
+| `.cds-cluster` | Wrapping horizontal group for buttons, pills, tags. `--center` and `--between` for alignment. WordPress: Group style Cluster |
 | `.cds-grid` | Auto-fitting tiles that wrap at `--cds-grid-min`, no media query. `--tight` uses a smaller min and gap |
 | `.cds-grid--center` | Center each tile in its track. Proof stats. Not cards. |
-| `.cds-grid--five` | Five even tracks. Proof. Stacks to one column when the row cannot hold five. Not auto-fit. |
-| `.cds-split` | Two tracks that wrap. Copy plus media. `align-items: start`. No breakpoint soup |
+| `.cds-grid--five` | Five even tracks. Proof. Named exception: stacks to one column when the row cannot hold five. Not auto-fit (a leftover tile is worse than one breakpoint) |
+| `.cds-split` | Switcher. Two equal tracks that wrap at `--cds-split-min`. WordPress: Group style Switcher. Do not use `core/columns` |
+| `.cds-sidebar` | One fixed track plus a fluid one. Wraps when the content track cannot hold `--cds-sidebar-min`. WordPress: Group style Sidebar. First child is the side. Do not use this class for a post with a complementary rail |
+| `.cds-frame` | Media holds `--cds-frame` (4 / 3) with `object-fit: cover`. Do not prescribe px width and height. WordPress: Image style Frame. Original is for marks and logos |
+
+Gap jobs (aliases of `spacing.*`; one `gap`, not separate row/column tokens):
+
+| YAML | Step today | Job |
+| --- | --- | --- |
+| `cluster` | 3 | Buttons, pills, tags. Tight chrome. |
+| `stack` | 5 | Like items in a column. Default Stack. WordPress `core/group` and `core/post-content` `blockGap`. |
+| `grid` | 5 | Like items in a wrap. Default Grid. Same step as stack until tiles need more air than inset. |
+| `section` | 6 | Between page jobs (intro → grid → band). WordPress: the extra space between consecutive groups in post content, on top of the prose step. Same step as inset, so a row of cards does not breathe more than the padding inside a card. |
+| `split` | 7 | Copy vs media (Switcher), Sidebar, Stack `--lg`. A bigger thought than tile vs tile. |
+
+Do not invent 28px. If tiles feel tighter than their own inset, bump `grid` to 6 (match inset) or 7 (treat the row as a section). If page rows feel tight, bump `section` to 7. Copy stays proximity, not these jobs.
 
 Hierarchy:
 - One job per section: a heading, a short supporting line, then content
-- Space major blocks with `.cds-stack` or steps 5 to 7
+- Space major blocks with `layout.section` or `layout.split` / Stack `--lg`
 - Do not mix ad-hoc child margins with a parent `.cds-stack` gap
 - Hero, Split, CTA, and Dark band copy columns use `.cds-copy`, not a bare `.cds-stack`
+- WordPress two-up marketing uses Group style Switcher (`.cds-split`). Do not use `core/columns` for that job
 - `--cds-max` may wrap shells and specimen grids; paragraphs still obey measure
-- `layout.content-size` is the WordPress article column (40rem). Do not look
-  for `--cds-content-size` in CSS
+- `layout.content-size` is the WordPress page shell (`contentSize`). It matches
+  `wide-size` / `--cds-max` (60rem) so default blocks line up with the header.
+  Do not look for `--cds-content-size` in CSS. A post with a complementary
+  rail is the WordPress `single` template: `.cds-article-hero` (title and
+  excerpt above) then `.cds-article-frame` (body first, rail second,
+  `--cds-sidebar-side` / `--cds-split`). That is not Group style Sidebar.
 
 ## Pages
 
@@ -529,13 +575,21 @@ the walk). Specimens: `sections.html`. WordPress projects the same names as
 patterns in `wordpress/cds/patterns/`. Do not invent a ninth job. A path chooser
 is a three-tile card grid. Header and footer are template parts, not page jobs.
 
+Pieces sit inside a job. Icon, icon row, cover, play control, corner badge,
+logo row, chip, product card, category tile, stacked form, inline form, and
+reel. A reel (`.cds-reel`) is a horizontal scroll-snap row for the three
+carousel-shaped layouts. It is not a slider library, and it does not replace
+the review grid. A footer with a call to action is an inserter pattern. It
+does not replace `parts/footer.html`. Icons are mask classes (`.cds-icon`)
+pointing at `assets/icons/`. Do not put SVG in post content.
+
 | Section | Job | Wash | CTA | Not |
 | --- | --- | --- | --- | --- |
-| Hero | Pill, display title, lede, one primary. Optional proof cluster. Media on the right via `.cds-split`. Copy column is `.cds-copy`. A text stack without media is still legal | `paper` | One primary | A whole page, a Split section (wrong wash), a hero in a bare `.cds-stack` |
+| Hero | Pill, display title, lede, one primary. Optional proof cluster. Media on the right via `.cds-split` (Switcher). Copy column is `.cds-copy`. A text stack without media is still legal | `paper` | One primary | A whole page, a Split section (wrong wash), a hero in a bare `.cds-stack`, a hero built from `core/columns` |
 | Proof | Three or five stats, centered in even tracks, or a logo cluster. No leftover tile | `paper-deep` (viewport wash; numbers sit on `wide`) | None | A feature grid, four tiles wrapping to three, five auto-fitting to four-plus-one, left-aligned stats |
 | Card grid | Three paired fills in `.cds-grid` (surface, `primary-soft` tint, dark). Title, one line, optional meta and a link | `paper` | Outline or text link, not a second primary | A dashboard, three identical whites |
-| Split | Copy plus media via `.cds-split` (WordPress: `core/columns`) | `paper-deep` (viewport wash; split sits on `wide`) | One primary, optional | A blog layout |
-| Quote | One attribution. Compose `.cds-surface` plus `.cds-lede` plus `.cds-meta`. There is no `.cds-quote` class | `paper` | None | A reviews carousel, a blockquote restyle |
+| Split | Copy plus media via `.cds-split` (WordPress: Group style Switcher) | `paper-deep` (viewport wash; split sits on `wide`) | One primary, optional | A blog layout, `core/columns` |
+| Quote | `.cds-quote`. Words, a mark, and a person. Photo and role are optional. A row of reviews is `.cds-review` in `.cds-grid--three`. A document passage is `.cds-cite` | `paper` | None | A reviews carousel |
 | Dark band | Callout strip. `on-dark` title | `surface-dark` (viewport wash; copy on the measure) | One accent max | A second theme |
 | CTA | Short `display-sm` plus one button | `panel` | Primary or accent, not both | Two buttons fighting |
 | Alert | One status note on a landing. Look and tones live under Components (`.cds-alert`). Never a hero | soft status or `primary-soft` | None | A hero, a restated alert system |
@@ -543,16 +597,23 @@ is a three-tile card grid. Header and footer are template parts, not page jobs.
 Page recipes compose sections. `landing` is hero, optional proof, and one card
 grid or split. The hero holds the primary. Use the CTA section when the page
 has no hero button. `article` is measured prose on paper, not this catalog.
+`pricing` is three plans, a guarantee, proof, a short validator, and FAQ. It
+is a page recipe, not a ninth section.
 
 If a request needs a section that is not in this table, say so and compose from
 what is here. Do not add a class or a pattern to cover a one-off.
 
 Washes (`paper-deep`, `surface-dark`) are viewport bands. Inner marketing
 copy sits on `wide` (the same column as the header). Article prose stays on
-the measure / `content`. Do not wrap `post-content` in a second constrained
-group; `alignfull` cannot escape it. Do not mix `content` and `wide` on one
-landing. Do not leave a leftover tile in a proof strip or card grid. Three
-items, three tracks. Five items, five tracks (`.cds-grid--five`). Four items only as two by two or four across on `wide`. Do not auto-fit five into four-plus-one.
+the measure / `content`. A wash that is the last thing on the page flushes
+to the footer (or the next wash). `layout.section` is for unlike siblings —
+a last card vs the footer — not a paper stripe between two full-bleed bands.
+WordPress does this in `block-styles.css`. Do not wrap `post-content` in a
+second constrained group; `alignfull` cannot escape it. Do not mix `content`
+and `wide` on one landing. Do not leave a leftover tile in a proof strip or
+card grid. Three items, three tracks. Five items, five tracks
+(`.cds-grid--five`). Four items only as two by two or four across on `wide`.
+Do not auto-fit five into four-plus-one.
 
 ## Elevation & depth
 
@@ -578,7 +639,7 @@ never remove it.
 
 ## Components
 
-Pieces in the reference walk. Class names live in `css/components.css`, all prefixed `cds-`.
+Pieces in the catalog (Components). Class names live in `css/components.css` and `css/layouts.css`, all prefixed `cds-`.
 
 **Buttons**
 - `button-primary` (`.cds-btn--primary`): the main action. One per section.
@@ -590,6 +651,8 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
   `on-primary`. On `surface-dark`, rest is `on-dark` outline; hover fills
   `surface` with a `primary-deep` label (same pairing as the dark primary
   button). Hover fill must read as a different colour from the tile.
+  On `surface-dark`, the primary itself is inverted (`surface` + `primary-deep`);
+  hover fills `primary-soft` so it is not the same as rest.
 - `button-accent` (`.cds-btn--accent`): at most one high-stakes CTA per view
   (Buy, Book, Submit final). Use `on-accent` for the label. Hover deepens the
   fill so a light label keeps its contrast.
@@ -628,8 +691,7 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 - `surface-soft` (`.cds-surface--soft`): `paper-deep` fill, no shadow. Alternating
   bands inside a long document
 - `surface-tint` (`.cds-surface--tint`): `primary-soft` fill, `ink` body. Soft brand paint, not a second theme
-- `surface-dark`: one dark callout per section at most; muted white body copy.
-  Header chrome and the kit sidebar also use this fill.
+- `surface-dark`: one dark callout per section at most; muted white body copy
 - Do not wrap every block in a shadowed card
 - Do not fill a card with solid `primary` or `accent`; those fills fail AA with `on-*` at body size in this demo
 
@@ -651,6 +713,8 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 
 **Details**
 - `.cds-details` is a disclosure, not a card stack. Same frame as the table
+- Open and closed are the same width: the column (`--cds-max`), not the
+  summary and not the answer. `min-inline-size: 0`. A narrower track may clamp.
 - Summary is the control: label weight, `ink-deep`, a kit chevron (not the
   browser triangle). Open state paints the summary `panel-soft` and a hairline
 - Body copy inside stays `ink`. Do not nest a second surface
@@ -660,10 +724,32 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 - Block `.cds-code` has a `rule` border, soft-wraps, and never hides content
   behind a scrollbar
 
+**Content patterns**
+- `.cds-post`: articles index card. Image, category, title, one line, date. The featured story stays a split.
+- `.cds-facts`: label and value rows. Optional `.cds-facts__title` for a download card. Omit it for case-study meta.
+- `.cds-stats` / `.cds-stat`: four display figures in a row, including on `surface-dark`. The paper proof job stays the five-up grid.
+- `.cds-episode`: square cover, kicker, title, one play link.
+- `.cds-step`: a mark (step number or year) and the write-up. One row covers “how it works” and a short timeline.
+- `.cds-person`: square slot, name, role. A photo when there is a portrait. The avatar fills the slot until then.
+- `.cds-shots`: one lead photo and two smaller ones.
+- `.cds-bento`: three cells, then two that share the next row. A plain card grid does not use this.
+- `.cds-search`: label, field, and button on one control. Topic chips are links.
+
+**Show surfaces**
+- `.cds-episode-featured` (`.wppt-latest__card`): featured episode spotlight. Top `--cds-brand-stripe` bar on `--cds-radius-sm` surface, `-8px 8px` `--cds-accent` offset artwork frame with optically centered play badge, and three Gestalt copy clusters (tight identity lockup with Inca Yellow episode pill + `lucide:user` / `lucide:calendar` metadata, rule-accented summary, and primary CTA with `--cds-accent` trailing arrow).
+- `.cds-episode-card`: 3-up episode grid card. Framed 16:9 artwork with corner play badge, `--cds-primary-soft` episode pill (`lucide:podcast`), bold title, icon-paired guest and date metadata, summary, and footer-aligned action.
+- `.cds-host`: four co-host panels in a locked-height Flexbox accordion (`.cds-host-row`), with the slender breathing soundwave behind them. Hover or focus widens the active panel in place while the other three stay visible alongside it. Name pills carry a studio status dot that lights up in `--cds-pink` when active, and the bio opens in a fixed-width dark studio drawer on the right.
+- `.cds-host-bio`: surface card with brand-ringed round portrait (or `.cds-host-bio__avatar` monogram badge), role pill, name, short bio, and archive link. `.cds-host-bio--guest` adds a top `--cds-brand-stripe` bar and Inca Yellow guest role pill.
+- `.wppt-episode__player`, `.wppt-episode__notes`, `.wppt-episode__transcript`: single-episode stage and show-notes surfaces with interactive artwork frame, clustered topic pills, audio platform bar, `.cds-takeaways` callout, and transcript disclosure.
+- `.cds-section-head`, `.cds-live-pill`, `.cds-callout-bar`: reusable show molecules for section headers (Inca Yellow icon badge + eyebrow + `h2`), live-cadence status pills (`--cds-pink` glowing dot), and dark horizontal archive conversion bars.
+- `.cds-show-header`, `.cds-show-hero`, `.cds-listen`, `.cds-show-footer`: the page chrome from the show site, with brand-gradient microphone, full-color platform chips, and `--cds-primary-5` footer anchored by a top `--cds-brand-stripe`.
+- `.cds-filter-bar` and `.cds-pager`: archive search and page numbers.
+- Body is Noto Sans 300. Headings are Noto Sans 400. Medium is 500. The Gotham pairing is `gotham-noto` on the Font pairs page, not the default.
+- Love Priestess is `--cds-pink` (`#CB4FD1`). Use it for large type and fills. Corbeau text on that pink passes. Small pink text on white does not.
+
 **Brand assets**
-- Marks live in `assets/`. Use the white wordmark when naming the brand on a
-  dark field, and the square icon for favicons, avatars, tight badges, and
-  light paper until a light wordmark exists
+- Marks live in `assets/`. Use the wordmark when naming the brand and the icon
+  for favicons, avatars, and tight badges
 - Do not add shadows, outlines, recolours, or stretch transforms to mark files
 - Prefer SVG on screen; keep raster exports for hosts that require them
 
@@ -672,7 +758,6 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 **Do**
 - Start from `paper` plus `ink` plus `primary`
 - Keep the accent rare and singular
-- Use the brand stripe as a 5px rule under dark chrome, matching the live header
 - Use the space, size, and radius scales exactly
 - Check contrast for body text before shipping
 - Reuse `css/cds.css` (or tokens plus components) instead of new one-off CSS
@@ -683,8 +768,8 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 **Don't**
 - Don't use one even stack gap for a hero, split, or CTA copy column
 - Don't invent hex values, font stacks, or spacing that bypass the tokens
+- Don't add a `<style>` block or a new class when `layouts.css` or `components.css` already names the object. Compose those classes. New CSS is only for behavior the kit has no object for. A specimen may set `font-family` inline, because that family is the content.
 - Don't make the accent a theme colour or a page background
-- Don't use the brand stripe as a wash, a button, or a large fill
 - Don't ship more than one primary button, or more than one accent CTA, per view
 - Don't use pure black or pure white as the default page wash
 - Don't use semantic status colours as decoration
@@ -692,7 +777,7 @@ Pieces in the reference walk. Class names live in `css/components.css`, all pref
 - Don't set paragraph measure in `px`
 - Don't introduce a third display family or a fourth type role
 - Don't create a dark-mode palette unless it is asked for and tokenised here
-- Don't leave a generic kit name on a WP Product Talk surface
+- Don't leave the placeholder brand name in shipped work
 
 ## Agent directives
 
@@ -709,21 +794,23 @@ When generating or editing UI for this brand:
 5. Self-check after UI work: correct page wash, display family on titles, one
    primary action, accent used at most once, focus rings intact.
 6. Use the mark files in `assets/`; never regenerate a lookalike.
-7. Patterns not covered here (modals, tabs, toasts, dark mode) are out of scope
-   until they are added. Improvise with existing tokens and keep the same
-   constraints instead of inventing a new visual language.
-8. This fork is WP Product Talk. If a file still reads like the generic
-   template placeholder, treat that as a leftover and fix it before shipping.
+7. Dialogs, toasts, tabs, quotes, reviews, offers, and galleries are in this file. Use those classes. Dark mode stays out until it is tokenised here.
+8. If this file still reads "Example Brand", say so before generating brand
+   work: the system has not been customised yet.
 9. For a WordPress theme, follow [`WORDPRESS.md`](WORDPRESS.md). Do not invent
    palette slugs, picker unlocks, or recipes the compiler does not emit.
 10. Marketing pages start from the page jobs above. Compose those jobs.
     Hero, Split, CTA, and Dark band copy columns use `.cds-copy`. Do not put
-    mixed copy in a bare `.cds-stack`. Do not invent a layout, a card class, or
-    a ninth page job. Do not wrap
+    mixed copy in a bare `.cds-stack`. A card is `.cds-card`. A service offer is `.cds-offer`. Do not invent a ninth page job. Do not wrap
     `post-content` in a second constrained group. Do not leave a leftover tile.
     Do not mix `content` and `wide` on one landing. Proof stats are centered.
     Proof is three or five even tracks, never a leftover tile. Marketing hero is
-    a split: pill, title, lede, one primary, optional proof cluster, media.
-    Card-grid tiles use three paired fills. Body and outline labels must meet
+    a Switcher: pill, title, lede, one primary, optional proof cluster, media.
+    Do not build two-up marketing with `core/columns`. Image photos use Frame.
+    Marks and logos use Original. Card-grid tiles use three paired fills. Body and outline labels must meet
     WCAG AA against the tile. Outline hover on tint and dark must fill a colour
     that is not the tile. Do not ship three identical whites.
+11. Before writing CSS, search `layouts.css` and `components.css`. Use the class
+    that already does the job. A page `<style>` block that restates a grid, a
+    stack, a card, a pill, or a type size is a miss. New CSS is only for
+    behavior the kit has no object for. A specimen may set `font-family` inline.

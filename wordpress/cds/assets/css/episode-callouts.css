@@ -1,0 +1,408 @@
+/**
+ * Episode callout cards for article CTAs.
+ */
+
+.wppt-episode-callout {
+	--wppt-callout-pulse: color-mix(in srgb, var(--cds-accent) 72%, transparent);
+	--wppt-callout-mark: var(--cds-primary-deep);
+	--wppt-callout-mark-bg: var(--cds-accent);
+	--wppt-callout-edge: var(--cds-primary);
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	text-align: left;
+	max-width: 38rem;
+	margin-block: 1.75rem;
+	margin-inline: 0;
+	padding: 1.35rem 1.4rem 1.45rem;
+	padding-inline-end: 4.75rem;
+	border-radius: calc(var(--cds-radius, 12px) + 2px);
+	border: 1.5px solid color-mix(in srgb, var(--wppt-callout-edge) 42%, var(--cds-panel-deep));
+	background:
+		radial-gradient(
+			120% 90% at 100% 0%,
+			color-mix(in srgb, var(--cds-accent) 28%, transparent) 0%,
+			transparent 52%
+		),
+		linear-gradient(
+			155deg,
+			var(--cds-panel-soft) 0%,
+			var(--cds-panel) 58%,
+			color-mix(in srgb, var(--cds-accent-soft) 55%, var(--cds-panel)) 100%
+		);
+	box-shadow:
+		0 1px 0 color-mix(in srgb, #fff 70%, transparent) inset,
+		0 10px 28px color-mix(in srgb, var(--cds-primary-deep) 10%, transparent);
+	color: var(--cds-ink);
+}
+
+.wppt-episode-callout > * {
+	position: relative;
+	z-index: 1;
+	text-align: left;
+}
+
+.wppt-episode-callout .wppt-episode-callout__mark {
+	position: absolute;
+	z-index: 2;
+	inset-block-start: 0.85rem;
+	inset-inline-end: 0.85rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	display: grid;
+	place-items: center;
+	pointer-events: none;
+}
+
+.wppt-episode-callout__pulse {
+	position: absolute;
+	inset: -0.15rem;
+	border-radius: 999px;
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--cds-accent) 95%, #fff) 0%,
+		var(--wppt-callout-pulse) 55%,
+		transparent 75%
+	);
+	opacity: 0.7;
+	transform: scale(0.78);
+	filter: blur(0.5px);
+	animation: wppt-callout-throb 1.85s ease-in-out infinite;
+}
+
+.wppt-episode-callout__pulse::after {
+	content: "";
+	position: absolute;
+	inset: -0.35rem;
+	border-radius: inherit;
+	border: 2px solid color-mix(in srgb, var(--cds-accent) 75%, transparent);
+	opacity: 0.75;
+	animation: wppt-callout-ring 1.85s ease-in-out infinite;
+}
+
+.wppt-episode-callout__icon {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: 999px;
+	background: var(--wppt-callout-mark-bg);
+	color: var(--wppt-callout-mark);
+	box-shadow:
+		0 0 0 2px color-mix(in srgb, #fff 55%, transparent),
+		0 6px 14px color-mix(in srgb, var(--cds-primary-deep) 18%, transparent);
+}
+
+.wppt-episode-callout__icon svg {
+	width: 1.15rem;
+	height: 1.15rem;
+	display: block;
+}
+
+.wppt-episode-callout__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0 0 0.65rem;
+	padding: 0.22rem 0.65rem;
+	width: fit-content;
+	max-width: 100%;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, var(--cds-primary) 28%, transparent);
+	background: color-mix(in srgb, #fff 72%, var(--cds-panel-soft));
+	color: var(--cds-primary-deep);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.wppt-episode-callout__badge span[aria-hidden="true"] {
+	display: inline-block;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 999px;
+	background: var(--cds-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-accent) 28%, transparent);
+	flex: 0 0 auto;
+}
+
+.wppt-episode-callout h3.wp-block-heading,
+.wppt-episode-callout .wppt-episode-callout__title {
+	margin: 0 0 0.45rem;
+	font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+	line-height: 1.25;
+	color: var(--cds-ink-deep);
+	text-wrap: balance;
+}
+
+.wppt-episode-callout > p:not(.wppt-episode-callout__badge) {
+	margin: 0 0 1rem;
+	max-width: 34ch;
+	color: var(--cds-ink-muted);
+	font-size: 0.98rem;
+	line-height: 1.55;
+}
+
+.wppt-episode-callout .wp-block-buttons {
+	margin: 0;
+}
+
+.wppt-episode-callout .wp-block-button__link {
+	border-radius: 999px;
+	font-weight: 700;
+}
+
+/* Featured / primary CTA */
+.wppt-episode-callout--featured {
+	--wppt-callout-pulse: color-mix(in srgb, var(--cds-accent) 80%, transparent);
+	--wppt-callout-mark-bg: var(--cds-accent);
+	--wppt-callout-mark: var(--cds-primary-deep);
+	--wppt-callout-edge: var(--cds-accent);
+	border-color: color-mix(in srgb, var(--cds-accent) 55%, var(--cds-primary));
+}
+
+/* Secondary listen cards */
+.wppt-episode-callout--listen {
+	--wppt-callout-pulse: color-mix(in srgb, var(--cds-primary) 35%, transparent);
+	--wppt-callout-mark-bg: var(--cds-primary);
+	--wppt-callout-mark: var(--cds-on-primary);
+	--wppt-callout-edge: var(--cds-primary);
+	background:
+		radial-gradient(
+			120% 90% at 100% 0%,
+			color-mix(in srgb, var(--cds-primary) 18%, transparent) 0%,
+			transparent 52%
+		),
+		linear-gradient(
+			155deg,
+			#fff 0%,
+			var(--cds-panel-soft) 55%,
+			var(--cds-panel) 100%
+		);
+}
+
+.wppt-episode-callout--listen .wppt-episode-callout__badge {
+	border-color: color-mix(in srgb, var(--cds-primary) 22%, transparent);
+}
+
+.wppt-episode-callout--listen .wppt-episode-callout__badge span[aria-hidden="true"] {
+	background: var(--cds-primary);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-primary) 18%, transparent);
+}
+
+/* Testing / bonus cards */
+.wppt-episode-callout--test {
+	--wppt-callout-pulse: color-mix(in srgb, var(--cds-pink, #cb4fd1) 40%, transparent);
+	--wppt-callout-mark-bg: color-mix(in srgb, var(--cds-pink, #cb4fd1) 88%, #fff);
+	--wppt-callout-mark: #fff;
+	--wppt-callout-edge: var(--cds-pink, #cb4fd1);
+	background:
+		radial-gradient(
+			120% 90% at 100% 0%,
+			color-mix(in srgb, var(--cds-pink, #cb4fd1) 16%, transparent) 0%,
+			transparent 52%
+		),
+		linear-gradient(
+			155deg,
+			#fff 0%,
+			var(--cds-panel-soft) 60%,
+			color-mix(in srgb, var(--cds-pink, #cb4fd1) 8%, var(--cds-panel)) 100%
+		);
+}
+
+.wppt-episode-callout--test .wppt-episode-callout__badge span[aria-hidden="true"] {
+	background: var(--cds-pink, #cb4fd1);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--cds-pink, #cb4fd1) 20%, transparent);
+}
+
+@keyframes wppt-callout-throb {
+	0%,
+	100% {
+		transform: scale(0.78);
+		opacity: 0.45;
+	}
+	50% {
+		transform: scale(1.28);
+		opacity: 0.95;
+	}
+}
+
+@keyframes wppt-callout-ring {
+	0%,
+	100% {
+		transform: scale(0.88);
+		opacity: 0.25;
+	}
+	50% {
+		transform: scale(1.35);
+		opacity: 0.9;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wppt-episode-callout__pulse,
+	.wppt-episode-callout__pulse::after {
+		animation: none;
+		opacity: 0.5;
+		transform: none;
+	}
+}
+
+@media (max-width: 520px) {
+	.wppt-episode-callout {
+		padding-inline-end: 1.25rem;
+		padding-block-start: 3.5rem;
+	}
+
+	.wppt-episode-callout .wppt-episode-callout__mark {
+		inset-inline-end: 0.75rem;
+		inset-block-start: 0.7rem;
+	}
+}
+
+/* ── Exclusive Growth Sponsor callout (Freemius 2026) ───────────────────── */
+.wppt-growth-sponsor {
+	margin-block: 2.25rem 0.5rem;
+}
+
+.wppt-growth-sponsor__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+	padding: 1.45rem 1.55rem 1.5rem;
+	border-radius: calc(var(--cds-radius, 12px) + 2px);
+	border: 1.5px solid color-mix(in srgb, #6753ff 32%, var(--cds-panel-deep));
+	background:
+		radial-gradient(
+			115% 95% at 100% 0%,
+			color-mix(in srgb, #6753ff 12%, transparent) 0%,
+			transparent 55%
+		),
+		linear-gradient(
+			155deg,
+			#ffffff 0%,
+			var(--cds-panel-soft) 62%,
+			color-mix(in srgb, #e62a97 6%, var(--cds-panel)) 100%
+		);
+	box-shadow:
+		0 1px 0 color-mix(in srgb, #fff 75%, transparent) inset,
+		0 10px 26px color-mix(in srgb, var(--cds-primary-deep) 8%, transparent);
+	color: var(--cds-ink);
+	text-decoration: none;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.wppt-growth-sponsor__card:hover,
+.wppt-growth-sponsor__card:focus-visible {
+	transform: translateY(-2px);
+	border-color: color-mix(in srgb, #6753ff 60%, var(--cds-primary));
+	box-shadow:
+		0 1px 0 color-mix(in srgb, #fff 80%, transparent) inset,
+		0 14px 32px color-mix(in srgb, #6753ff 14%, transparent);
+	text-decoration: none;
+}
+
+.wppt-growth-sponsor__card:focus-visible {
+	outline: 2px solid var(--cds-primary);
+	outline-offset: 3px;
+}
+
+.wppt-growth-sponsor__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+}
+
+.wppt-growth-sponsor__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.24rem 0.7rem;
+	border-radius: 999px;
+	border: 1px solid color-mix(in srgb, #6753ff 28%, transparent);
+	background: color-mix(in srgb, #fff 78%, var(--cds-panel-soft));
+	color: var(--cds-primary-deep);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.wppt-growth-sponsor__badge span[aria-hidden="true"] {
+	display: inline-block;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-radius: 999px;
+	background: #6753ff;
+	box-shadow: 0 0 0 3px color-mix(in srgb, #6753ff 22%, transparent);
+	flex: 0 0 auto;
+}
+
+.wppt-growth-sponsor__cta {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--cds-primary);
+	white-space: nowrap;
+	transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.wppt-growth-sponsor__card:hover .wppt-growth-sponsor__cta {
+	transform: translateX(2px);
+	color: #6753ff;
+}
+
+.wppt-growth-sponsor__brand {
+	display: flex;
+	align-items: center;
+}
+
+.wppt-growth-sponsor__logo {
+	display: block;
+	width: auto;
+	height: 2.15rem;
+	max-width: 100%;
+}
+
+.wppt-growth-sponsor__blurb {
+	margin: 0;
+	color: var(--cds-ink-muted);
+	font-size: 0.96rem;
+	line-height: 1.6;
+}
+
+.wppt-growth-sponsor__thanks {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0.2rem 0 0;
+	padding-top: 0.85rem;
+	border-top: 1px solid color-mix(in srgb, #6753ff 18%, var(--cds-panel-deep));
+	color: var(--cds-ink-deep);
+	font-size: 0.94rem;
+	font-weight: 700;
+	font-style: italic;
+	line-height: 1.45;
+}
+
+.wppt-growth-sponsor__thanks-icon {
+	flex: 0 0 auto;
+	color: #e62a97;
+}
+
+@media (max-width: 520px) {
+	.wppt-growth-sponsor__card {
+		padding: 1.2rem 1.2rem 1.3rem;
+	}
+
+	.wppt-growth-sponsor__logo {
+		height: 1.85rem;
+	}
+}
